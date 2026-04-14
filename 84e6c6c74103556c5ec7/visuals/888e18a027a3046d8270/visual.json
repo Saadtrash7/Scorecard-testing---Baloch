@@ -1,0 +1,110 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "888e18a027a3046d8270",
+  "position": {
+    "x": 810,
+    "y": 309.90147783251228,
+    "z": 28000,
+    "height": 46.551724137931032,
+    "width": 207.48768472906403,
+    "tabOrder": 28000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Special Orders Excluded in Released Target.",
+                    "textStyle": {
+                      "fontSize": "13.3333px"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "expr": {
+              "expr": {
+                "Min": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "Subquery": {
+                          "Query": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "3",
+                                "Entity": "3 - 1 HeadCount",
+                                "Type": 0
+                              }
+                            ],
+                            "Select": [
+                              {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "3"
+                                    }
+                                  },
+                                  "Property": "Headcount - Month Selected"
+                                },
+                                "Name": "3 - 1 HeadCount.Headcount - Month Selected"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "Property": "3 - 1 HeadCount.Headcount - Month Selected"
+                    }
+                  },
+                  "IncludeAllTypes": 1
+                },
+                "Annotations": {
+                  "NaturalLanguage": {
+                    "version": 1,
+                    "kind": "NaturalLanguage",
+                    "annotation": {
+                      "name": "Headcount Month Selected Value",
+                      "utterance": "What is the [headcount - Month Selected] value?"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "Headcount Month Selected Value"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

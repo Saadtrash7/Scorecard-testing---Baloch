@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "b3ad69f407d34a06932c",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 39001,
+    "height": 30.171428571428574,
+    "width": 124.80000000000001,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Week Presented: ",
+                    "textStyle": {
+                      "fontFamily": "Calibri",
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "expr": {
+              "expr": {
+                "Min": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "Subquery": {
+                          "Query": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "3",
+                                "Entity": "3 - 1 HeadCount",
+                                "Type": 0
+                              }
+                            ],
+                            "Select": [
+                              {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "3"
+                                    }
+                                  },
+                                  "Property": "Headcount - Displayed Month"
+                                },
+                                "Name": "3 - 1 HeadCount.Headcount - Displayed Month"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "Property": "3 - 1 HeadCount.Headcount - Displayed Month"
+                    }
+                  },
+                  "IncludeAllTypes": 1
+                },
+                "Annotations": {
+                  "NaturalLanguage": {
+                    "version": 1,
+                    "kind": "NaturalLanguage",
+                    "annotation": {
+                      "name": "Headcount Month Selected Value",
+                      "utterance": "Display  [headcount - displayed month"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "Headcount Month Selected Value"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "0d3414123336464ea982"
+}

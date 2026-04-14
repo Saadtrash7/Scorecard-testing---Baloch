@@ -1,0 +1,177 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "a323c2591be9e3843c88",
+  "position": {
+    "x": 782.85714285714289,
+    "y": 57.142857142857146,
+    "z": 38000,
+    "height": 32.857142857142861,
+    "width": 207.14285714285717,
+    "tabOrder": 36000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Month Presented: ",
+                    "textStyle": {
+                      "fontFamily": "Calibri",
+                      "fontSize": "11pt"
+                    }
+                  },
+                  {
+                    "value": {
+                      "propertyIdentifier": {
+                        "objectName": "values",
+                        "propertyName": "expr"
+                      },
+                      "selector": {
+                        "id": "Value"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "expr": {
+              "expr": {
+                "Min": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "Subquery": {
+                          "Query": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "3",
+                                "Entity": "3 - 1 HeadCount",
+                                "Type": 0
+                              }
+                            ],
+                            "Select": [
+                              {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "3"
+                                    }
+                                  },
+                                  "Property": "Headcount - Displayed Month"
+                                },
+                                "Name": "3 - 1 HeadCount.Headcount - Displayed Month"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "Property": "3 - 1 HeadCount.Headcount - Displayed Month"
+                    }
+                  },
+                  "IncludeAllTypes": 1
+                },
+                "Annotations": {
+                  "NaturalLanguage": {
+                    "version": 1,
+                    "kind": "NaturalLanguage",
+                    "annotation": {
+                      "name": "Headcount Month Selected Value",
+                      "utterance": "Display  [headcount - displayed month"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "Headcount Month Selected Value"
+          }
+        },
+        {
+          "properties": {
+            "expr": {
+              "expr": {
+                "Min": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "Subquery": {
+                          "Query": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "1",
+                                "Entity": "1 - HeadCount",
+                                "Type": 0
+                              }
+                            ],
+                            "Select": [
+                              {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "1"
+                                    }
+                                  },
+                                  "Property": "Headcount - Displayed Month"
+                                },
+                                "Name": "1 - HeadCount.Headcount - Displayed Month"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "Property": "1 - HeadCount.Headcount - Displayed Month"
+                    }
+                  },
+                  "IncludeAllTypes": 1
+                },
+                "Annotations": {
+                  "NaturalLanguage": {
+                    "version": 1,
+                    "kind": "NaturalLanguage",
+                    "annotation": {
+                      "name": "Value",
+                      "utterance": "What is the [headcount - displayed month"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "Value"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
