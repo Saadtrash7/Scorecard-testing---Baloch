@@ -1,0 +1,91 @@
+table '7 - 2 Backorder Item'
+	lineageTag: b006564f-5a65-4bdd-a4d3-806a5a6b6116
+	sourceLineageTag: 5fe1675b-8e20-486d-9f7f-1d6bc1a5052d
+
+	column '2nd Item Number'
+		dataType: string
+		isNullable: false
+		lineageTag: 1e4b297a-d8df-4572-9aa3-8f4917a16b95
+		sourceLineageTag: 226cf512-40ac-44b1-9bd2-47c5010b54aa
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: 2nd Item Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Avg Item Price'
+		dataType: double
+		lineageTag: 00cb884c-3b0d-440e-addc-5a76313832d6
+		sourceLineageTag: a970348a-e632-45b6-bf89-9a710c2e4927
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Avg Item Price
+
+		annotation SummarizationSetBy = User
+
+	column 'Total System BO'
+		dataType: double
+		lineageTag: 262ce788-ba6a-4d68-8b01-410a19f32066
+		sourceLineageTag: d018aa80-4878-469d-962e-80a1d030051e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Total System BO
+
+		annotation SummarizationSetBy = User
+
+	column 'Current Backorder Units'
+		dataType: double
+		lineageTag: bb683812-795a-4852-9906-e72f78833d01
+		sourceLineageTag: 0e432129-9c25-41cb-be1c-a858b2a81d25
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Current Backorder Units
+
+		annotation SummarizationSetBy = User
+
+	column 'System Backorder'
+		dataType: double
+		lineageTag: 8e4c6f77-9f81-4ab9-b781-6f7e979f5699
+		sourceLineageTag: 989395f4-e058-450a-bfac-e1623da22835
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: System Backorder
+
+		annotation SummarizationSetBy = User
+
+	column 'Calculated BO Value'
+		dataType: double
+		lineageTag: 3ae25421-aeb5-4766-a82d-bedc555063fc
+		sourceLineageTag: 6a022f48-f191-475c-88c2-2aee966d6351
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Calculated BO Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Avg Open Days'
+		dataType: double
+		lineageTag: 5b594d92-ee02-401d-9bf2-a77450f3db5c
+		sourceLineageTag: 5bd82401-b885-4247-b80d-05cb202d82e9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Avg Open Days
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: 3de10e8b-6307-4517-ac3c-460ef994b8cd
+		sourceLineageTag: 5ddc99f5-120c-49dd-b35d-447c13cc9806
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	partition '7 - 2 Backorder Item' = entity
+		mode: directQuery
+		source
+			entityName: 7 - 2 Backorder Item
+			expressionSource: 'DirectQuery to AS - A&R TX - Plan'
+

@@ -1,0 +1,83 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Finance & Reliability Data.
+queryGroup '1 - Finance & Reliability'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'New Date Granularity'
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup '4 - Manual Input'
+
+	annotation PBI_QueryGroupOrder = 5
+
+annotation PBI_QueryOrder = ["1-1 - Finished Goods & Leiden Shells","1-12 - QA Releases","All IZ Transactions","QA Sample Release","All I6 Transactions","1-2 - Ops Budget","1-3 - Relief","1-5 - Latest Estimate","1 - 5 - 1 - Latest Estimate Actualized","1-7 Starting Quantities","1-9 Yield Targets","1-9 Yield Targets - Shell Fab","JDE_SKUs","BudgetTypes","CLASS_INDEX","ReliefRateTable","CLASS_INDEX_DICTIONARY","DimDate_JDE_Format","AnnualizedRates","DirectQuery to AS - A&R TX - Plan","DirectQuery to AS - A&R TX - Plan 2","DirectQuery to AS - A&R TX - Shell Fab","5 - Weekly Headcount & OTIF","Headcount Sharepoint","DirectQuery to AS - A&R TX - Yield","DirectQuery to AS - A&R TX - Headcount","MAKE_Actions","DirectQuery to AS - A&R TX - MUV"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_6020e293-4ef1-4d1b-b27b-59a17d3837a7
+ref table BudgetTypes
+ref table '1-1 - Finished Goods & Leiden Shells'
+ref table LocalDateTable_86f4ba58-c34e-4d1e-8687-d8d273307e81
+ref table LocalDateTable_a9e37377-ba99-4b38-876e-d516fe4b95cd
+ref table '1-2 - Ops Budget'
+ref table '1-3 - Relief'
+ref table CLASS_INDEX
+ref table '1-12 - QA Releases'
+ref table '1-9 Yield Targets'
+ref table DimDate_JDE_Format
+ref table '1-4 - BackOrder (Plan)'
+ref table '1-5 - Inventory(Plan)'
+ref table '4 - Linearity Report (Shell Fab)'
+ref table LocalDateTable_8aaea28b-7aa0-4d4e-8595-86083664f530
+ref table LocalDateTable_78c2a2a5-7d70-4712-a3d9-b0cb80036dad
+ref table LocalDateTable_9069cf29-3d7a-4617-9c8f-a8eadc0c3c9a
+ref table LocalDateTable_a3d5f91d-1c8c-4e4f-a6a2-828e82843d61
+ref table '5 - Weekly Headcount & OTIF'
+ref table LocalDateTable_11faa27a-1fff-41f7-807d-f514a0444a6f
+ref table LocalDateTable_b74cd82f-e34e-40ed-9768-2d763e740521
+ref table LocalDateTable_f0b3d09b-6039-466c-b7de-787cb174e0fa
+ref table '1 - 13 - Yield'
+ref table LocalDateTable_0e6580e8-d65e-42b6-a3ef-239600cbb2b2
+ref table LocalDateTable_5bb83e88-c6ac-4ddd-b33d-316b941e7348
+ref table LocalDateTable_f251272c-9f31-4bd4-b484-a104f6219767
+ref table LocalDateTable_d9720234-e740-4a26-a50a-099827b1b0fe
+ref table LocalDateTable_2ca284e8-1fc5-4fd8-a9a4-da937075f358
+ref table LocalDateTable_5684d313-ae25-4c0c-97d9-5094d2ec3f1c
+ref table LocalDateTable_d2c81467-3ace-405a-b7c7-de9b58bffbf0
+ref table LocalDateTable_77190c56-2bda-4623-8a7f-b23293b38164
+ref table '7 - 2 Backorder Item'
+ref table LocalDateTable_e73c452c-237b-45c9-b142-f613af28d366
+ref table LocalDateTable_ff7ca1a5-6be2-44ad-bae0-e146434d54ff
+ref table LocalDateTable_7c07a6ed-0fb9-49f0-a8a8-2b8ce80b8103
+ref table LocalDateTable_0ae42f12-2662-4edd-873f-e66ad79cf2a7
+ref table LocalDateTable_8ffb7cd0-cdd7-447d-9cdb-23cb04fddf76
+ref table '1 - HeadCount'
+ref table '2 - HeadCount_Budget'
+ref table Headcount_Index
+ref table 'Date Parameters'
+ref table 'Date Parameters - Numeric'
+ref table MAKE_Actions
+ref table LocalDateTable_64dbde9f-e062-414f-96b8-f3aadc915826
+ref table View_TX_BI_Defects
+ref table LocalDateTable_72bf5be2-dae9-4abd-8095-08d987d07fc8
+ref table LocalDateTable_ac662654-bb08-43b3-b0f3-f5ff7c884c70
+ref table LocalDateTable_aa7e67d1-9d47-4b90-91a8-eaed666badea
+ref table '1 - MUV'
+ref table '2 - FA Budget'
+ref table LocalDateTable_fc715159-b898-4e04-a4d6-82649e3ba9aa
+ref table LocalDateTable_c0cafdc3-9158-4f0b-acaf-89acd60117a1
+
+ref cultureInfo en-US
+

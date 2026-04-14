@@ -1,0 +1,632 @@
+table '1 - MUV'
+	lineageTag: db2dcd86-4b57-4e6b-90f6-047129921e85
+	sourceLineageTag: 8839782b-746e-485b-9aa3-875ea03c7f44
+
+	measure 'Yield Target Fam' = EXTERNALMEASURE("Yield Target Fam", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 - Measures
+		lineageTag: f3b9c7b9-426c-4200-bd10-903564f105e8
+		sourceLineageTag: e894d638-30d8-4a94-93a4-25129cf8c31c
+		dataCategory: Uncategorized
+
+	measure 'Color Coding - MUV' = EXTERNALMEASURE("Color Coding - MUV", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 1 - Measures
+		lineageTag: 29f03c0a-ff6c-4d58-98a3-1dbd68375e44
+		sourceLineageTag: 15b364a1-c469-4492-994c-10dc9f9f9397
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'MUV Variance' = EXTERNALMEASURE("MUV Variance", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 - Measures
+		lineageTag: 2bd2ac9d-09f9-4d36-905c-29511c62be3a
+		sourceLineageTag: 31518614-91f6-4549-8979-ee0c441f4810
+		dataCategory: Uncategorized
+
+	measure 'BP Daily Budget ($)' = EXTERNALMEASURE("BP Daily Budget ($)", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: 013d6d01-930b-47dc-8081-590822f1ab32
+		sourceLineageTag: ca8c2775-15ff-4ae4-9fd3-eb7dc4c16ac6
+		dataCategory: Uncategorized
+
+	measure Variance = EXTERNALMEASURE("Variance", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		lineageTag: bfc59bb1-e673-4d05-824c-63f704544919
+		sourceLineageTag: a8174a86-30f8-440a-a223-eb9af5ee9596
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MUV act' = EXTERNALMEASURE("MUV act", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3 - Budget Measures
+		lineageTag: 87720e04-3725-439a-8bda-4db2ff8aa8de
+		sourceLineageTag: 4d9ae0f8-6646-478a-996c-7b78ff5b9d69
+		dataCategory: Uncategorized
+
+	measure 'BP Amount (Month)' = EXTERNALMEASURE("BP Amount (Month)", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 1 - Measures
+		lineageTag: d77fd759-ce9c-4ea5-9128-8ebd5007c0b2
+		sourceLineageTag: a4fbb680-a17f-4524-9cc3-0dc195e1636c
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Last Completed Week Number' = EXTERNALMEASURE("Last Completed Week Number", INTEGER, "DirectQuery to AS - A&R TX - MUV")
+		formatString: 0
+		displayFolder: 3 - Budget Measures
+		lineageTag: ea194a55-5900-4a6d-bfe4-5976c06087ee
+		sourceLineageTag: 54176c9e-aa7c-4c9e-8093-b294c55d1753
+		dataCategory: Uncategorized
+
+	measure 'WK Variance' = EXTERNALMEASURE("WK Variance", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3 - Budget Measures
+		lineageTag: da211ba2-19e7-4096-b838-285e88b93a37
+		sourceLineageTag: 4c1b0b4c-a273-4019-8261-25d02ad72aca
+		dataCategory: Uncategorized
+
+	measure 'MTD Variance' = EXTERNALMEASURE("MTD Variance", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3 - Budget Measures
+		lineageTag: 9034d7d8-07be-4a54-9a55-5ad741979f82
+		sourceLineageTag: e4ddcc1c-a736-4b52-a6e3-2b155d3edd53
+		dataCategory: Uncategorized
+
+	measure 'Last Completed Week End (ytd)' = EXTERNALMEASURE("Last Completed Week End (ytd)", DATETIME, "DirectQuery to AS - A&R TX - MUV")
+		formatString: General Number
+		displayFolder: 3 - Budget Measures
+		lineageTag: a49eff14-3798-4c1f-974f-bd2a60d805b5
+		sourceLineageTag: 0fe2a25a-e9b5-45c5-9735-1c34fbec863c
+		dataCategory: Uncategorized
+
+	measure 'Last Completed Week End' = EXTERNALMEASURE("Last Completed Week End", DATETIME, "DirectQuery to AS - A&R TX - MUV")
+		formatString: General Number
+		displayFolder: 3 - Budget Measures
+		lineageTag: 885b0dfb-a903-4de9-bdf1-92e30786cbec
+		sourceLineageTag: f2fb74c3-efaa-46fe-b87d-a09e2102ffa3
+		dataCategory: Uncategorized
+
+	measure 'MTD BP' = EXTERNALMEASURE("MTD BP", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3 - Budget Measures
+		lineageTag: 435f0fbf-3e2c-4466-9386-00f7a4247183
+		sourceLineageTag: cbf139e6-925c-4f2e-9135-47bebad4c02c
+		dataCategory: Uncategorized
+
+	measure 'MTD Act' = EXTERNALMEASURE("MTD Act", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3 - Budget Measures
+		lineageTag: 93090ad5-ffb0-4ba8-8e93-9655ed36eb18
+		sourceLineageTag: b8df1fc2-d07f-456b-9a36-962c3c80b98f
+		dataCategory: Uncategorized
+
+	measure 'Total Value Coloring' = EXTERNALMEASURE("Total Value Coloring", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: CF for Table
+		lineageTag: 30a6a252-e1b4-459c-a255-66bf7401dd5b
+		sourceLineageTag: 52226e8a-2202-4954-874d-5173cc545b70
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'WK Actual' = EXTERNALMEASURE("WK Actual", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3 - Budget Measures
+		lineageTag: 9eb4ec9b-1662-4618-965d-239c110d7370
+		sourceLineageTag: 9e615999-94be-4726-b3ab-f43f65cbd07e
+		dataCategory: Uncategorized
+
+	measure 'WK BP' = EXTERNALMEASURE("WK BP", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3 - Budget Measures
+		lineageTag: 57b15c58-92c1-46d1-8c24-277639b55438
+		sourceLineageTag: 833aa05a-eeab-4c6e-8c6c-b52dadf37698
+		dataCategory: Uncategorized
+
+	measure 'Value Coloring WK (Variance)' = EXTERNALMEASURE("Value Coloring WK (Variance)", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: CF for Table
+		lineageTag: d2b510c8-056a-4f70-b1cc-ea90ccc10daa
+		sourceLineageTag: d9d48dc7-a742-470c-ba64-4298bdef07e7
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Value Coloring MTD (Variance)' = EXTERNALMEASURE("Value Coloring MTD (Variance)", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: CF for Table
+		lineageTag: c644038d-6e0e-4363-9686-9586600bf77b
+		sourceLineageTag: e32e415c-cfd9-4815-b61f-3e7c1d59d367
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Month Card (t)' = EXTERNALMEASURE("Month Card (t)", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 3 - Budget Measures
+		lineageTag: cb6f15c0-ebd8-4f6a-b25f-dd0253867612
+		sourceLineageTag: acaeaa1f-cf82-4fc8-ab3f-7eb0540e0fec
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'SelectedOrDefault Date' = EXTERNALMEASURE("SelectedOrDefault Date", DATETIME, "DirectQuery to AS - A&R TX - MUV")
+		formatString: General Number
+		displayFolder: 3 - Budget Measures
+		lineageTag: d787ff61-cd1d-49cc-b34b-86bcccf2c2be
+		sourceLineageTag: 2e6ed03b-f120-4bbd-b747-43551be3dc39
+		dataCategory: Uncategorized
+
+	measure 'Selected Week End (FY-aware)' = EXTERNALMEASURE("Selected Week End (FY-aware)", DATETIME, "DirectQuery to AS - A&R TX - MUV")
+		formatString: General Number
+		displayFolder: 3 - Budget Measures
+		lineageTag: 178989de-9f7c-4a16-8b3a-406e50425ffb
+		sourceLineageTag: 098eeb13-cc64-4c1f-8de8-52337568d9db
+		dataCategory: Uncategorized
+
+	measure 'Cutoff Fiscal Year act' = EXTERNALMEASURE("Cutoff Fiscal Year act", INTEGER, "DirectQuery to AS - A&R TX - MUV")
+		formatString: 0
+		displayFolder: 3 - Budget Measures
+		lineageTag: 59f85a09-0667-4cb1-854a-5a7f41a5cc84
+		sourceLineageTag: f553877e-51a9-48b0-948a-5dd694a6c4bf
+		dataCategory: Uncategorized
+
+	measure 'FY Start act' = EXTERNALMEASURE("FY Start act", DATETIME, "DirectQuery to AS - A&R TX - MUV")
+		formatString: General Number
+		displayFolder: 3 - Budget Measures
+		lineageTag: 2f62539a-efed-4d8e-9c7f-caadf7b183f6
+		sourceLineageTag: 15a97113-48b2-4c9a-bb8a-54cbfba4debd
+		dataCategory: Uncategorized
+
+	measure 'YTD (Variance)' = EXTERNALMEASURE("YTD (Variance)", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3 - Budget Measures
+		lineageTag: 4cca005b-61f1-4a59-afd8-c867a1ba10b9
+		sourceLineageTag: d0223980-e53a-4ae3-860a-030ce076b6b7
+		dataCategory: Uncategorized
+
+	measure Date_TimeFrame = EXTERNALMEASURE("Date_TimeFrame", STRING, "DirectQuery to AS - A&R TX - MUV")
+		lineageTag: 27b817cc-d689-40b7-bddf-d799a15bc0ed
+		sourceLineageTag: c2a39867-b8ab-4464-9a8a-193743b33ee8
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Week Range (label)' = EXTERNALMEASURE("Week Range (label)", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 3 - Budget Measures
+		lineageTag: 91a9f3e3-1bd6-4fac-9387-c616857ed0e3
+		sourceLineageTag: 790e2c5c-b754-42ed-9e4e-6d4a63ee9bae
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Last Completed Week End ytd act' = EXTERNALMEASURE("Last Completed Week End ytd act", DATETIME, "DirectQuery to AS - A&R TX - MUV")
+		formatString: General Number
+		displayFolder: 3 - Budget Measures
+		lineageTag: bd78d18c-6395-4f1a-afd4-ef8417a1072d
+		sourceLineageTag: d1e481ca-e877-44de-9af7-c617cbb7e86d
+		dataCategory: Uncategorized
+
+	measure 'YTD Actual' = EXTERNALMEASURE("YTD Actual", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3 - Budget Measures
+		lineageTag: bc2363da-8fa8-43f1-b2e0-7461eaa8c82b
+		sourceLineageTag: 5527dc2c-3f24-4d40-839b-da43756800a2
+		dataCategory: Uncategorized
+
+	measure 'Cutoff Date – Responsive' = EXTERNALMEASURE("Cutoff Date – Responsive", DATETIME, "DirectQuery to AS - A&R TX - MUV")
+		formatString: General Number
+		displayFolder: 3 - Budget Measures
+		lineageTag: 7185af8c-1a36-4ca6-a22f-f0e2938e40ca
+		sourceLineageTag: 946bc922-42d0-4e61-8597-e62e2d5bf757
+		dataCategory: Uncategorized
+
+	measure 'Value Coloring YTD (Variance)' = EXTERNALMEASURE("Value Coloring YTD (Variance)", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: CF for Table
+		lineageTag: 8ad38674-a6d5-456d-8353-502e216e7ead
+		sourceLineageTag: 1e303ec4-3bb9-49f8-859e-16189438d3b7
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Month Card (Current Fiscal Month)' = EXTERNALMEASURE("Month Card (Current Fiscal Month)", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 3 - Budget Measures
+		lineageTag: 36330dc9-0f53-4306-a545-9bf84513cab7
+		sourceLineageTag: 09d197f7-3c99-4a6f-979f-9f431371eedf
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Week Range (Current Week)' = EXTERNALMEASURE("Week Range (Current Week)", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 3 - Budget Measures
+		lineageTag: 4e8d114f-73a8-4a66-a8d4-881a0671b159
+		sourceLineageTag: e6172d22-1f9d-4e31-ab4a-6f83446f31da
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'MUV BP (Week)' = EXTERNALMEASURE("MUV BP (Week)", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 3 - Budget Measures
+		lineageTag: 35c9cd38-d0e3-4543-8268-abfab4304bf3
+		sourceLineageTag: 9f8f6497-7932-4ffb-834c-77f523efb39e
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD card' = EXTERNALMEASURE("YTD card", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 3 - Budget Measures
+		lineageTag: b8c5da34-6a33-4985-bac7-c1b297eaa3f3
+		sourceLineageTag: abe2299f-fcbc-4eab-b82a-e9dfd6931664
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Selected Week End (YTD)' = EXTERNALMEASURE("Selected Week End (YTD)", DATETIME, "DirectQuery to AS - A&R TX - MUV")
+		formatString: General Number
+		lineageTag: 00f331b9-3f3d-4b7a-aafe-70f2570594cb
+		sourceLineageTag: da3a436f-16bc-4258-bf30-d9b18b729488
+		dataCategory: Uncategorized
+
+	measure 'Monthly Budget' = EXTERNALMEASURE("Monthly Budget", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		lineageTag: 267ee8d2-1deb-4e1d-beca-c109b41d87cb
+		sourceLineageTag: f4e3da9d-17f1-4885-a820-c0971cbbf0d9
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Actual MUV - Measure' = EXTERNALMEASURE("Actual MUV - Measure", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		lineageTag: e522b858-0bef-4aec-93e4-b731862171a4
+		sourceLineageTag: f6cf3de4-4ee5-4944-b76d-5e9158eaa815
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MUV Color (card)' = EXTERNALMEASURE("MUV Color (card)", STRING, "DirectQuery to AS - A&R TX - MUV")
+		lineageTag: 207fd9e7-df8f-4b6d-aaee-3b647b84f7de
+		sourceLineageTag: 9bcc7e1f-55d2-4a08-b887-92034d3e5130
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Official - Week End Date' = EXTERNALMEASURE("Official - Week End Date", DATETIME, "DirectQuery to AS - A&R TX - MUV")
+		formatString: General Number
+		lineageTag: 73e5b961-f08a-4b79-ad97-ea5f7b4f6d46
+		sourceLineageTag: 2118206a-c5dd-497f-b4d8-6200c04181ff
+		dataCategory: Uncategorized
+
+	measure 'YTD BP' = EXTERNALMEASURE("YTD BP", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 42757200-57d3-482e-a623-ca77806902f9
+		sourceLineageTag: eab51a00-f02a-467e-ad15-41ad96cc620c
+		dataCategory: Uncategorized
+
+	column 'Doc Type'
+		dataType: string
+		lineageTag: 5143ca46-5835-4d04-9b40-9a7e35d31665
+		sourceLineageTag: 560da530-ecb9-4470-a750-d3f669e25d2c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Doc Type
+
+		annotation SummarizationSetBy = User
+
+	column Subsidiary
+		dataType: string
+		lineageTag: 97cc172a-c7ed-4e7a-b63c-a44ea2f00b47
+		sourceLineageTag: ff1a9b1c-e636-43bf-9d75-5188bb45104d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Subsidiary
+
+		annotation SummarizationSetBy = User
+
+	column 'Period Number - General Ledger'
+		dataType: double
+		formatString: 0
+		lineageTag: cdc903bd-2a8f-445e-8dd1-5491e543ac9c
+		sourceLineageTag: 0cad6235-9183-465d-b639-bf7805f84a7e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Period Number - General Ledger
+
+		annotation SummarizationSetBy = User
+
+	column 'Fiscal Year'
+		dataType: double
+		formatString: 0
+		lineageTag: 2926833f-c939-4254-84a4-769fc2876503
+		sourceLineageTag: 79689b08-878c-47e2-be65-3f71b8f8b6ed
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = User
+
+	column Batch_Number
+		dataType: double
+		formatString: 0
+		lineageTag: 73fcf682-48f2-432e-853f-81111844a26e
+		sourceLineageTag: 213eed78-c5f0-441b-b175-0c7bdadfabc8
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Batch_Number
+
+		annotation SummarizationSetBy = User
+
+	column GLMCU
+		dataType: string
+		lineageTag: 7e717b88-41b0-474c-aa88-e300d425ed3e
+		sourceLineageTag: 2c7d4a64-4375-4a77-af76-e87b24d2ffd7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: GLMCU
+
+		annotation SummarizationSetBy = User
+
+	column 'Date - For G/L'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 368c471f-dd37-491e-9955-2a98844c6ae8
+		sourceLineageTag: af09d682-eaf0-4c27-b296-39dda6d495d1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date - For G/L
+
+		annotation SummarizationSetBy = User
+
+	column 'DateTime - For G/L'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 22444d1c-0e81-4c53-9672-0fa6d968ab0f
+		sourceLineageTag: b5470696-fa64-48c8-aec7-23286fef422a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: DateTime - For G/L
+
+		variation Variation
+			isDefault
+			relationship: 9d23fcaa-62d7-4a4d-ab5a-5f5dad6e7557
+			defaultHierarchy: LocalDateTable_fc715159-b898-4e04-a4d6-82649e3ba9aa.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Date Batch'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 8b9b2dfb-fdd3-4173-9183-3a0a823c1e84
+		sourceLineageTag: 1ac35949-3d6e-44e7-a729-99e8c69467c1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date Batch
+
+		variation Variation
+			isDefault
+			relationship: 384e5e4e-d6a1-4e1d-9f1a-a27e1f621fbe
+			defaultHierarchy: LocalDateTable_c0cafdc3-9158-4f0b-acaf-89acd60117a1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Batch Time'
+		dataType: double
+		lineageTag: f041a8da-e3f7-402c-81be-8b24739efebd
+		sourceLineageTag: 9f1c0b28-0446-4cae-9888-840f26874d19
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Batch Time
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Date Batch TimeStamp'
+		dataType: string
+		lineageTag: c4e37997-c1f6-42ed-9510-2d536a17f627
+		sourceLineageTag: f119e545-d70c-4bd3-8a7a-f11445a67dd2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date Batch TimeStamp
+
+		annotation SummarizationSetBy = User
+
+	column Company
+		dataType: string
+		lineageTag: aa06146a-6f09-4efb-ba1d-71544ef9ac93
+		sourceLineageTag: 6f289d08-4e37-4cd1-a5d9-fa236b7e4cc7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = User
+
+	column 'Account Number'
+		dataType: string
+		lineageTag: 1b21f4f8-e635-4f9c-a29c-8521264af257
+		sourceLineageTag: e17691a0-5536-4414-96ec-3d2fe15a976e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Account Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Account ID'
+		dataType: string
+		lineageTag: 95029873-58ff-4b16-a1a0-e7c0f0c54e87
+		sourceLineageTag: 43310cf1-aa95-44ed-803d-ef1537ec41b1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Account ID
+
+		annotation SummarizationSetBy = User
+
+	column Container
+		dataType: string
+		lineageTag: 632406d1-13ce-4878-ad24-0e0bfa2b5c5b
+		sourceLineageTag: 17f4d3de-5a3e-448b-bd45-eca2a8e9ec61
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Container
+
+		annotation SummarizationSetBy = User
+
+	column JDE_Container
+		dataType: string
+		lineageTag: 7a3f0134-bb83-4c15-99a9-81dbfd01b8c1
+		sourceLineageTag: 39b634b9-2ab4-494c-b4c9-eb8ecce0a670
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: JDE_Container
+
+		annotation SummarizationSetBy = User
+
+	column Subledger
+		dataType: string
+		lineageTag: 9967d29c-2d1c-4eb1-8536-bc531a9c5344
+		sourceLineageTag: 99598e23-685e-41ea-80f6-850670fb2b6d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Subledger
+
+		annotation SummarizationSetBy = User
+
+	column 'Object Account'
+		dataType: string
+		lineageTag: 193ca68c-ed26-48d1-b1be-08ca94ad4202
+		sourceLineageTag: 2fc1c2d4-a05b-42b4-b0c6-49df4f838b20
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Object Account
+
+		annotation SummarizationSetBy = User
+
+	column Object_Not_Trimmed
+		dataType: string
+		lineageTag: 05e822c8-0cb9-4516-8b12-e46adeb3522b
+		sourceLineageTag: d3669550-3697-4a40-8d47-508ce19045d8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Object_Not_Trimmed
+
+		annotation SummarizationSetBy = User
+
+	column Amount
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 29167ac6-7cd4-4e8e-bb68-7ab5da028e71
+		sourceLineageTag: de34da39-40d0-4bc6-a364-702a70ebb12a
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = User
+
+	column 'Name - Alpha Explanation'
+		dataType: string
+		lineageTag: 0df1d81e-e57e-428e-92f2-2484e5dd19d6
+		sourceLineageTag: 07613418-aa55-46c5-ac7a-a1798975cde2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Name - Alpha Explanation
+
+		annotation SummarizationSetBy = User
+
+	column 'Name - Remark Explanation'
+		dataType: string
+		lineageTag: 7f7623a9-a0ce-45f3-b00e-e9cf2ea4b1f7
+		sourceLineageTag: 438cabd5-1854-47c5-a3fc-765577876f90
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Name - Remark Explanation
+
+		annotation SummarizationSetBy = User
+
+	column 'EUMDR Flag'
+		dataType: string
+		displayFolder: 2 - Calculated Columns
+		lineageTag: 71a62e8f-9a2b-48ec-9ca5-afd362a36b85
+		sourceLineageTag: 13cbaa27-ab2c-461c-8407-1e83c2560149
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: EUMDR Flag
+
+		annotation SummarizationSetBy = User
+
+	column Outliers
+		dataType: string
+		displayFolder: 2 - Calculated Columns
+		lineageTag: 9daf097b-e847-4bd6-9b35-b96339c63c55
+		sourceLineageTag: fbe08049-4fe0-417d-89e5-f8aae1ba5b0e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Outliers
+
+		annotation SummarizationSetBy = User
+
+	column 'Inventory Adjustment Flag'
+		dataType: string
+		displayFolder: 2 - Calculated Columns
+		lineageTag: faf6f7cd-b313-4eea-9fef-cb4e0e3c1f9b
+		sourceLineageTag: 093661d6-5151-4d96-9d2e-137a8c062158
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Inventory Adjustment Flag
+
+		annotation SummarizationSetBy = User
+
+	column JoinKey
+		dataType: string
+		displayFolder: 2 - Calculated Columns
+		lineageTag: 7def2b7d-0bba-4770-8b7d-51e2531a351b
+		sourceLineageTag: 9a94df90-2664-4852-af99-0320b7b9ce70
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: JoinKey
+
+		annotation SummarizationSetBy = User
+
+	column 'subledger v2'
+		dataType: string
+		displayFolder: 2 - Calculated Columns
+		lineageTag: f5314ea3-291b-4259-a344-eca6d76d4c84
+		sourceLineageTag: 78eac06a-a4e9-40ec-b212-070bb4cf7f2d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: subledger v2
+
+		annotation SummarizationSetBy = User
+
+	column JoinKey_Fixed
+		dataType: string
+		displayFolder: 2 - Calculated Columns
+		lineageTag: 5eab68ab-8442-4fbf-94c6-b1a52cedc737
+		sourceLineageTag: a8f6eb6e-7f76-4202-9297-0571c4a83196
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: JoinKey_Fixed
+
+		annotation SummarizationSetBy = User
+
+	column 'MUV_Family '
+		dataType: string
+		displayFolder: 2 - Calculated Columns
+		lineageTag: d91ac501-0f1a-478d-8dab-84d17ae497c6
+		sourceLineageTag: c62955d2-eef0-4036-b4cb-0cd0d454b6a3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: "MUV_Family "
+
+		annotation SummarizationSetBy = User
+
+	column MUV_Family_Yield
+		dataType: string
+		lineageTag: 068c0384-87bb-476a-a38e-9fceac1411ae
+		sourceLineageTag: 0f2c173c-07c0-4260-84be-4bf4f66bf332
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: MUV_Family_Yield
+
+		annotation SummarizationSetBy = User
+
+	partition '1 - MUV' = entity
+		mode: directQuery
+		source
+			entityName: 1 - MUV
+			expressionSource: 'DirectQuery to AS - A&R TX - MUV'
+

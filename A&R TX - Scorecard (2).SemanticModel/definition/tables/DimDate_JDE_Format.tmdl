@@ -1,0 +1,372 @@
+table DimDate_JDE_Format
+	lineageTag: 30b3090b-b13d-463d-9356-502941a4e426
+
+	measure Earliest_Selected_Date = ```
+			
+			    MIN( 'DimDate_JDE_Format'[Date] ) 
+			```
+		formatString: Long Date
+		displayFolder: 1 - Measures
+		lineageTag: 216109ae-24e2-4669-a1e7-5caf2d907707
+
+	measure 'Latest Selected Date' = ```
+			
+			    MAX( 'DimDate_JDE_Format'[Date] ) 
+			```
+		formatString: Long Date
+		displayFolder: 1 - Measures
+		lineageTag: a9a5a8f0-e24d-452e-a61e-a0af02db1d3f
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 234f8152-e5d3-4fde-8805-9ef091748493
+		summarizeBy: count
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bddc1f64-a2a3-4d61-a001-b25b5a7fbb0d
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 216fddd2-cf2b-42e8-a36b-582e051dc523
+			defaultHierarchy: LocalDateTable_e73c452c-237b-45c9-b142-f613af28d366.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fe3fada-e6ec-4203-95d4-23cd9bf1c05f
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		dataType: int64
+		formatString: 0
+		lineageTag: 68f98c5e-7f2c-49ed-b5e5-af99ba95038a
+		summarizeBy: sum
+		sourceColumn: Weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekDayName
+		dataType: string
+		lineageTag: c8dd9808-ef8c-44d5-99bf-d2f3b68ff814
+		summarizeBy: none
+		sourceColumn: WeekDayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 77ee1898-1629-42db-be3a-6ec0b7df452e
+		summarizeBy: sum
+		sourceColumn: DayOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 30d7f09d-bcff-4159-9808-5753ab0e57a4
+		summarizeBy: sum
+		sourceColumn: WeekOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: a0282237-6a9e-4b45-94ba-ac20ad2da8b7
+		summarizeBy: sum
+		sourceColumn: WeekOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 647ee07b-bc0b-4c90-abb6-fd0e9990c184
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 63784a62-e45d-4fb9-a711-218af7e18aaf
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: cd55a65e-6b04-4619-847a-43d50c3948e7
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterName
+		dataType: string
+		lineageTag: 7b0f8da7-400c-4cff-8785-8a71b71b6f15
+		summarizeBy: none
+		sourceColumn: QuarterName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 14cdfed2-8c3c-493d-919f-0ae8bbc4c8e1
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ec6b7d4-a963-469c-8672-5008e95d9374
+		summarizeBy: sum
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsHoliday
+		dataType: int64
+		formatString: 0
+		lineageTag: bede6bec-d3bd-43d7-91e8-ed233aba43d5
+		summarizeBy: sum
+		sourceColumn: IsHoliday
+
+		annotation SummarizationSetBy = Automatic
+
+	column HolidayName
+		dataType: string
+		lineageTag: 0b8d2b27-e184-43f3-a09a-72d956cfd9aa
+		summarizeBy: none
+		sourceColumn: HolidayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsShutdown
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f04f1f0-3c1c-43a6-961a-2b6990911d0d
+		summarizeBy: sum
+		sourceColumn: IsShutdown
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalMonthName
+		dataType: string
+		lineageTag: 1a81b0b3-b376-4ab2-887f-c3324eaa88bd
+		summarizeBy: none
+		sourceColumn: FiscalMonthName
+		sortByColumn: FiscalMonth
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 39fe2876-e048-4da0-9667-aa7d0737eb5b
+		summarizeBy: sum
+		sourceColumn: FiscalMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a37cb85-5800-4a76-afb0-12189aea0f42
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWorkingDay
+		dataType: int64
+		formatString: 0
+		lineageTag: 13bcff17-63cf-4a69-b19c-61977cbf2fca
+		summarizeBy: sum
+		sourceColumn: IsWorkingDay
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProratedDayOff
+		dataType: int64
+		formatString: 0
+		lineageTag: 60746b91-d2d9-4ea0-b6bb-8e7e5aec5903
+		summarizeBy: sum
+		sourceColumn: ProratedDayOff
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetDayCalculation
+		dataType: int64
+		formatString: 0
+		lineageTag: 20223594-7ea4-4c98-876a-7af6b9c5a8b4
+		summarizeBy: sum
+		sourceColumn: TargetDayCalculation
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetDayCalculationRank
+		dataType: int64
+		formatString: 0
+		lineageTag: 46561641-4803-4794-8266-30591f1ab067
+		summarizeBy: sum
+		sourceColumn: TargetDayCalculationRank
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyTargetDays
+		dataType: int64
+		formatString: 0
+		lineageTag: fd261a4c-0aa1-4bfd-8ec2-d7d06fb3104b
+		summarizeBy: sum
+		sourceColumn: MonthlyTargetDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYearMonth
+		dataType: string
+		lineageTag: 1e026cb9-5f0c-4fff-ae16-c6d229d1e60c
+		summarizeBy: none
+		sourceColumn: FiscalYearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year to Yesterday' = ```
+			
+			    IF( [Date] <= (TODAY() - 1),
+			        "Year to Date",
+			        "All")
+			```
+		displayFolder: 1 - Measures
+		lineageTag: 482dc158-7aeb-4226-8a0f-4227766533f3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current and Previous Years' = ```
+			
+			    VAR CurrentYear = YEAR( TODAY() )
+			    RETURN
+			
+			    IF( [FiscalYear] <= CurrentYear, 1, 0)
+			```
+		formatString: 0
+		displayFolder: 1 - Measures
+		lineageTag: 632f3782-bba6-40c2-a404-588d6f0c145a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year to Date' =
+			
+			// Measure to calculate the Year to date production. This will filter the date selection.
+			    IF( [Date] <= (TODAY()),
+			        "Year to Date",
+			        "All")
+		displayFolder: 1 - Measures
+		lineageTag: 9ce8df00-9a1e-407c-8bf1-0121a869cff5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkingDaysOfTheMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: c8313f09-b19a-462a-ac2d-96f7f77235b9
+		summarizeBy: sum
+		sourceColumn: WorkingDaysOfTheMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstDateFiscalMonth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c178676c-d080-449e-b147-89cb137a2d66
+		summarizeBy: none
+		sourceColumn: FirstDateFiscalMonth
+
+		variation Variation
+			isDefault
+			relationship: fb9c0d66-5c22-46dc-be2b-0c315d92cc75
+			defaultHierarchy: LocalDateTable_11faa27a-1fff-41f7-807d-f514a0444a6f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column LastDateFiscalMonth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 80c17c3a-efa3-4682-99bd-539aede375c5
+		summarizeBy: none
+		sourceColumn: LastDateFiscalMonth
+
+		variation Variation
+			isDefault
+			relationship: e83b935d-f94d-4b58-af13-f9dd62716422
+			defaultHierarchy: LocalDateTable_b74cd82f-e34e-40ed-9768-2d763e740521.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column LastDayRank
+		dataType: int64
+		formatString: 0
+		lineageTag: 342e8bf6-e569-45de-a13b-d004de74b949
+		summarizeBy: sum
+		sourceColumn: LastDayRank
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearWeek = ```
+			
+			    CONCATENATE( [Year], [WeekOfYear] )
+			```
+		lineageTag: f8e2ccc0-d4c1-4365-8734-baf0a6023882
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate_JDE_Format = m
+		mode: import
+		queryGroup: 'New Date Granularity'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"3b422568-1fb3-41db-8596-7807be8f722e" = Workspaces{[workspaceId="3b422568-1fb3-41db-8596-7807be8f722e"]}[Data],
+				    #"8e198c59-3c89-43c2-8488-66f71eb59d1e" = #"3b422568-1fb3-41db-8596-7807be8f722e"{[dataflowId="8e198c59-3c89-43c2-8488-66f71eb59d1e"]}[Data],
+				    DimDate_JDE_Format_ = #"8e198c59-3c89-43c2-8488-66f71eb59d1e"{[entity="DimDate_JDE_Format",version=""]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(DimDate_JDE_Format_,{{"Date", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "FiscalYearMonth", each Number.ToText([FiscalYear]) & Number.ToText([FiscalMonth])),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"FiscalYearMonth", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+

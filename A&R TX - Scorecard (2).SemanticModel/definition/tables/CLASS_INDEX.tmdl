@@ -1,0 +1,90 @@
+table CLASS_INDEX
+	lineageTag: 9513ec36-dfc9-4f64-9920-e835b18618fb
+
+	measure 'Icon Coding - Budget Icon' = ```
+			
+			    "FlagHigh"
+			```
+		lineageTag: 0e85bba4-6d37-4d53-ba50-2551e124ac93
+
+	column Family
+		dataType: string
+		lineageTag: 76379787-9510-42c0-a72a-37bc0a10f7f5
+		summarizeBy: none
+		sourceColumn: Family
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductType
+		dataType: string
+		lineageTag: 1ed25430-3b63-43df-b5fd-c6d86066e60b
+		summarizeBy: none
+		sourceColumn: ProductType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Class
+		dataType: string
+		lineageTag: 3f30aaca-023d-41a3-9766-84e6f69c7943
+		summarizeBy: none
+		sourceColumn: Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinanceFamily
+		dataType: string
+		lineageTag: d130f2a4-470a-4875-87c1-14ffe2771ddf
+		summarizeBy: none
+		sourceColumn: FinanceFamily
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClassKey
+		dataType: string
+		lineageTag: c74cb301-8ac1-47da-99a3-19a5b8cfc332
+		summarizeBy: none
+		sourceColumn: ClassKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: a3a3250e-a76b-4714-a8b1-e075e3637538
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Description'
+		dataType: string
+		lineageTag: 94e1fab9-48b9-4636-b905-9d9d2a61ba11
+		summarizeBy: none
+		sourceColumn: Item Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CLASS_INDEX = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"3b422568-1fb3-41db-8596-7807be8f722e" = Workspaces{[workspaceId="3b422568-1fb3-41db-8596-7807be8f722e"]}[Data],
+				    #"ba13407b-fd9a-4ea0-a25c-6bde1003d2d3" = #"3b422568-1fb3-41db-8596-7807be8f722e"{[dataflowId="ba13407b-fd9a-4ea0-a25c-6bde1003d2d3"]}[Data],
+				    JDE_SKUs_ = #"ba13407b-fd9a-4ea0-a25c-6bde1003d2d3"{[entity="DimClass",version=""]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(JDE_SKUs_,{"ProductType", "JDE Family", "Low Level Code"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns"),
+				    #"Merged Queries" = Table.NestedJoin(#"Removed Duplicates", {"SKU"}, CLASS_INDEX_DICTIONARY, {"ProductName"}, "CLASS_INDEX_DICTIONARY", JoinKind.LeftOuter),
+				    #"Expanded CLASS_INDEX" = Table.ExpandTableColumn(#"Merged Queries", "CLASS_INDEX_DICTIONARY", {"Family", "ProductType", "ProductName", "Class", "FinanceFamily", "ClassKey"}, {"Family", "ProductType", "ProductName", "Class", "FinanceFamily", "ClassKey"}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Expanded CLASS_INDEX",{"ProductName"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Columns1",null,"00 Subassemblies & RM",Replacer.ReplaceValue,{"FinanceFamily"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value",null,"Subassemblies & RM",Replacer.ReplaceValue,{"Class"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1",null,"Subassemblies & RM",Replacer.ReplaceValue,{"Family"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value2",{{"SKU", "ProductName"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "2ffb558d4d32ed56e8e0",
+  "position": {
+    "x": 196.17055510860823,
+    "y": 54.677862672668674,
+    "z": 22000,
+    "height": 230,
+    "width": 550,
+    "tabOrder": 29000
+  },
+  "visualGroup": {
+    "displayName": "Absorption Table",
+    "groupMode": "ScaleMode"
+  }
+}

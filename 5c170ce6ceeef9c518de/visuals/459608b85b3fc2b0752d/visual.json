@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "459608b85b3fc2b0752d",
+  "position": {
+    "x": 9.4885100074128985,
+    "y": 109.11786508524833,
+    "z": 7000,
+    "height": 94.885100074128985,
+    "width": 158.4581171237954,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "To have the most accurate information, a type of budget and a year should always be selected.",
+                    "textStyle": {
+                      "fontFamily": "Calibri"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

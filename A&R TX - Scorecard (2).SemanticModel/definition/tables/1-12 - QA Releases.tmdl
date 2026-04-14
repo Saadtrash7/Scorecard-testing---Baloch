@@ -1,0 +1,153 @@
+table '1-12 - QA Releases'
+	lineageTag: 2bc558ef-05f5-44f5-99bb-3f5d718ed56f
+
+	measure 'Absolute QA Released Measure' = ```
+			
+			    SUM([Absolute QA Released])
+			```
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: e126eeaa-a331-4f6f-9b3d-1a9e8e507480
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Color Coding- QA - BUDG' = ```
+			
+			-- Green and red color coding.
+			    /*IF( [Absolute QA Released Measure] >= SUM('1-2 - Ops Budget'[Volumes_Budget]), 
+			        "#9CD49B",
+			        "#FF8C80"
+			    )*/
+			
+			-- Green, red and yellow color coding.
+			IF( [QA Releases Budget] <= 0, "#9CD49B",
+			    IF( [QA Volume Performance - BUDG] >= 1,
+			        "#9CD49B",
+			        IF( [QA Volume Performance - BUDG] >= .98 && [QA Volume Performance - BUDG] < 1,
+			                "#FFD966",
+			                "#FF8C80"
+			        )
+			
+			    )
+			)
+			```
+		displayFolder: 2 - Color Coding
+		lineageTag: 7f68f9e2-e199-4bce-a932-fe89118c04a7
+
+	measure 'Icon Coding - BUDG - QA' = ```
+			
+			    IF( [Absolute QA Released Measure] >= SUM('1-2 - Ops Budget'[Volumes_Budget]), 
+			        "CircleHigh",
+			        "CircleLow"
+			    )
+			```
+		displayFolder: 2 - Color Coding
+		lineageTag: f62d43fd-5b40-4c00-ab90-1c7138df92f8
+
+	measure 'Schedule Attainment - QA - BUDG' = ```
+			
+			
+			   DIVIDE( [Absolute QA Released Measure] , SUM( '1-2 - Ops Budget'[Volumes_Budget] ))
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 - Measures
+		lineageTag: d0630005-a409-4f66-95b8-972f50dec74a
+
+	measure 'QA Volume Performance - BUDG' =
+			
+			/* ORIGINAL MEASURE
+			    DIVIDE(
+			         [Absolute QA Released Measure],
+			         [Volumes Budget]
+			    )
+			    */
+			
+			        DIVIDE(
+			         [Absolute QA Released Measure],
+			         [QA Releases Budget]
+			    )
+		formatString: 0%;-0%;0%
+		displayFolder: 1 - Measures
+		lineageTag: 7261439c-05a8-4708-8b5c-5213b01e2a24
+
+	column Container
+		dataType: string
+		lineageTag: 88e19e9c-83f6-4c2c-b6d3-ff525ea46264
+		summarizeBy: none
+		sourceColumn: Container
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Commodity Class'
+		dataType: string
+		lineageTag: f8d20298-8f1f-4dee-81ac-b903835e787d
+		summarizeBy: none
+		sourceColumn: Commodity Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: c70a31e2-a4db-40c0-ae30-408b4e9ce329
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantity Released'
+		dataType: double
+		lineageTag: 0ede2538-d186-4e63-9bbd-7009902c0fd9
+		summarizeBy: sum
+		sourceColumn: Quantity Released
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Absolute QA Released' = ```
+			
+			    ABS('1-12 - QA Releases'[Quantity Released])
+			```
+		lineageTag: 0c08809a-901a-4b20-8e37-ce42459abc63
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReleaseDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 821ab993-c331-4df2-932e-07934659ed5e
+		summarizeBy: none
+		sourceColumn: ReleaseDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition '1-12 - QA Releases' = m
+		mode: import
+		queryGroup: '1 - Finance & Reliability'
+		source =
+				let
+				    Source = Sql.Database("AWSBFPNVA1053.jnj.com", "JDE_PRODUCTION", [Query="SELECT DISTINCT #(lf)RTRIM(A.ILLOTN) AS [Container], #(lf)MIN( A.ILTRDJ ) OVER ( PARTITION BY A.ILLOTN ) AS [Transaction Date - Julian],#(lf)MIN( CONCAT(A.ILTRDJ, A.ILTDAY) ) OVER ( PARTITION BY A.ILLOTN ) AS [DateTime - Julian]#(lf)FROM [PRODDTA].[F4111] A#(lf)WHERE ILMCU = '        TX01'#(lf)AND A.ILDCT = 'IZ'#(lf)AND A.ILTRDJ >= 123001#(lf)AND A.ILLITM <> ''#(lf)AND ILTRQT > 0"]),
+				    #"Filtered Rows2" = Table.SelectRows(Source, each not Text.Contains([Container], "SAM")),
+				    // This join is to get the quantity of the first transaction of the IZ transactions table.
+				    #"Merged Queries All IZ Transactions" = Table.NestedJoin(#"Filtered Rows2", {"Container", "DateTime - Julian"}, #"All IZ Transactions", {"Container", "DateTime - Julian"}, "QA Releases", JoinKind.LeftOuter),
+				    #"Expanded QA Releases" = Table.ExpandTableColumn(#"Merged Queries All IZ Transactions", "QA Releases", {"Category", "Commodity Class", "JDE Class", "ProductName", "Quantity Released", "Transaction Date", "Transaction Type"}, {"Category", "Commodity Class", "JDE Class", "ProductName", "Quantity Released", "Transaction Date", "Transaction Type"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Expanded QA Releases", each ([Category] = "FG01")),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Filtered Rows",{"Container", "Commodity Class", "JDE Class", "Category", "ProductName", "Quantity Released", "Transaction Date", "Transaction Date - Julian", "DateTime - Julian"}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Reordered Columns", each [Quantity Released] > 5),
+				    #"Appended Query" = Table.Combine({#"Filtered Rows1", #"QA Sample Release"}),
+				
+				    #"Changed Type" = Table.TransformColumnTypes(#"Appended Query",{"Transaction Date", type date}),
+				    #"Reordered Columns 2" = Table.ReorderColumns(#"Changed Type",{"Container", "ProductName", "Transaction Date"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns 2",{{"Transaction Date", "ReleaseDate"}, {"Quantity Released", "Quantity Released"}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns", {"Container"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Removed Duplicates",{"Quantity Released", "ProductName", "Container", "Commodity Class", "ReleaseDate"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_ResultType = Exception
+

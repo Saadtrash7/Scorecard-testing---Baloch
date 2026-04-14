@@ -1,0 +1,48 @@
+table 'Date Parameters - Numeric'
+	lineageTag: 88b6029a-563f-4ee0-99fe-6c0459b7f9a4
+
+	column 'Date Parameters - Numeric'
+		lineageTag: 29625464-512f-4e14-ab9c-c85d7cc4cf90
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Date Parameters - Numeric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Date Parameters - Numeric Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Parameters - Numeric Fields'
+		isHidden
+		lineageTag: ab36ced0-5975-46f2-b526-dbac85da6924
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Date Parameters - Numeric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Parameters - Numeric Order'
+		isHidden
+		formatString: 0
+		lineageTag: 5deb3871-5e0a-4f7c-9e07-3cdb9f87109e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Date Parameters - Numeric' = calculated
+		mode: import
+		source =
+				{
+				    ("Fiscal Month", NAMEOF('DimDate_JDE_Format'[FiscalMonth]), 0),
+				    ("Week", NAMEOF('DimDate_JDE_Format'[WeekOfYear]), 1)
+				}
+
+	annotation PBI_Id = 1870637a31444ce49c874dbe7a0c5753
+

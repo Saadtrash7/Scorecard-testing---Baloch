@@ -1,0 +1,182 @@
+table '2 - HeadCount_Budget'
+	lineageTag: 0175663f-1440-45b4-97e4-aad453a19ead
+	sourceLineageTag: de45a796-4a7b-4ad1-bf2d-2b1077df2f22
+
+	measure 'Headcount Budget' = EXTERNALMEASURE("Headcount Budget", DOUBLE, "DirectQuery to AS - A&R TX - Headcount")
+		formatString: 0
+		lineageTag: 233553e2-d102-4189-988e-7b0bbee35084
+		sourceLineageTag: 56431641-a7ba-46d8-aeba-85176911efd0
+		dataCategory: Uncategorized
+
+	measure 'HeadCount Variance' = EXTERNALMEASURE("HeadCount Variance", DOUBLE, "DirectQuery to AS - A&R TX - Headcount")
+		formatString: 0
+		lineageTag: 2055dba0-d17b-48bf-b99c-95f83db72d86
+		sourceLineageTag: c4158ca2-eeea-47ce-9898-7c30fba24e4a
+		dataCategory: Uncategorized
+
+	measure 'HeadCount Variance Avg' = EXTERNALMEASURE("HeadCount Variance Avg", DOUBLE, "DirectQuery to AS - A&R TX - Headcount")
+		lineageTag: 7d1f0aef-4b4e-4ad5-8fce-a044ebf0595e
+		sourceLineageTag: e204c131-1c72-459d-9b55-e65be6185b17
+		dataCategory: Uncategorized
+
+	column Pillar
+		dataType: string
+		lineageTag: 98de47b2-797a-4938-abbd-f5315cf22e10
+		sourceLineageTag: c06294e1-f0d5-40c1-8d12-1286e6aabc37
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Pillar
+
+		annotation SummarizationSetBy = User
+
+	column Site
+		dataType: string
+		lineageTag: eae4934c-0fe2-4605-9bbc-d8446f7b3a46
+		sourceLineageTag: 433c86a7-c04c-4d14-bf3c-bd5a619b7594
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: double
+		lineageTag: 1d194af9-72a7-4fc7-bd19-f35cdff65413
+		sourceLineageTag: eaf8b213-9a8b-428e-8a8d-defd68d4ed82
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Budget
+		dataType: string
+		lineageTag: 3f1efc78-7219-4074-9aea-60c90b601dde
+		sourceLineageTag: 5f6f3735-e327-4027-8905-9eee74dd4c32
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Budget
+
+		annotation SummarizationSetBy = User
+
+	column 'Correct CC Name'
+		dataType: string
+		lineageTag: e862fdc8-0678-4044-b529-963029e1de1e
+		sourceLineageTag: 546734ea-8376-454c-be6f-7b97e9459e05
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Correct CC Name
+
+		annotation SummarizationSetBy = User
+
+	column Department
+		dataType: string
+		lineageTag: 3c629f8a-2481-4cd3-8a08-f1946e250091
+		sourceLineageTag: d2214b02-c8b4-4b5e-8d77-b0021a7c15ab
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = User
+
+	column Position
+		dataType: string
+		lineageTag: 9bbe9340-f482-4634-bd7d-b1a2bf36dfd9
+		sourceLineageTag: 290d9470-63fa-4eb8-8593-672a0d7259eb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = User
+
+	column 'Correct Type'
+		dataType: string
+		lineageTag: 9b6779ed-04e0-4cd5-9747-5814109e86d5
+		sourceLineageTag: ac65d067-513a-4e51-8841-c74fe4af73e0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Correct Type
+
+		annotation SummarizationSetBy = User
+
+	column 'Correct Classification'
+		dataType: string
+		lineageTag: d08428e3-d04e-44d9-ac92-11ce01c5c595
+		sourceLineageTag: f6f5e6fc-2908-4664-87a2-ead397093009
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Correct Classification
+
+		annotation SummarizationSetBy = User
+
+	column 'Cost Center'
+		dataType: string
+		lineageTag: c005ab14-e6f6-489a-8a55-b8a34975df7b
+		sourceLineageTag: d1f85269-9c1e-48b1-9d92-03299639f4b1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Cost Center
+
+		annotation SummarizationSetBy = User
+
+	column WWID
+		dataType: string
+		lineageTag: 4a584060-921b-4f3d-8030-8bc5d44aee72
+		sourceLineageTag: f0a3a164-a5ef-43e1-b757-933e2167de9b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: WWID
+
+		annotation SummarizationSetBy = User
+
+	column 'First Name'
+		dataType: string
+		lineageTag: 8497a59c-495b-4126-b5ea-7443eb1fc4e4
+		sourceLineageTag: b7db696c-8a71-402a-a626-3b61fe4a0d33
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: First Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Last Name'
+		dataType: string
+		lineageTag: 68c860bb-9cee-415b-966e-096bd6faf43b
+		sourceLineageTag: c24d08a9-e604-4204-bee1-1444746425c4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Last Name
+
+		annotation SummarizationSetBy = User
+
+	column HeadCount
+		dataType: double
+		formatString: 0
+		lineageTag: 838ef603-56a1-4e4a-b484-da3cd460607b
+		sourceLineageTag: cc54c44f-4c23-4b0a-9431-3c1b628ec207
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: HeadCount
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column IndexKey
+		dataType: string
+		lineageTag: 269d1012-9147-4987-b901-85414688f7c2
+		sourceLineageTag: 8cbcbcef-fb81-42a6-80d7-69107b3f2894
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: IndexKey
+
+		annotation SummarizationSetBy = User
+
+	partition '2 - HeadCount_Budget' = entity
+		mode: directQuery
+		source
+			entityName: 2 - HeadCount_Budget
+			expressionSource: 'DirectQuery to AS - A&R TX - Headcount'
+

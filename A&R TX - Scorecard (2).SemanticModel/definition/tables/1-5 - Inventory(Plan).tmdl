@@ -1,0 +1,152 @@
+table '1-5 - Inventory(Plan)'
+	lineageTag: 9fb18b82-d79b-45e4-9768-22ffac420858
+	sourceLineageTag: fe17841b-aaa2-46ff-b568-0560005463ea
+
+	measure 'Inventory Target2' = 102000
+		formatString: #,0
+		lineageTag: 61b5135e-b053-41d3-a17c-bd5b8dce6762
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Color Coding - Inventory2' = ```
+			
+			    IF( SUM( '1-5 - Inventory(Plan)'[Qty on Hand]) > [Inventory Target2],
+			        "#9CD49B",
+			        "#FF8C80" )
+			```
+		lineageTag: 8eef339a-6661-4b17-a3e3-520686d091b2
+
+		changedProperty = Name
+
+	column '2nd Item Number'
+		dataType: string
+		lineageTag: 883c704c-46ce-49bf-8e7b-4a8893c0cc57
+		sourceLineageTag: e4bc0ff9-3372-4e03-abde-d0c8f2339f57
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: 2nd Item Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Qty on Hand'
+		dataType: double
+		formatString: #,0
+		lineageTag: cfe04d9d-8aa2-4c81-9497-156d1c298da4
+		sourceLineageTag: f2103363-0669-4586-8f0a-57795ffe1bc3
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Qty on Hand
+
+		annotation SummarizationSetBy = User
+
+	column 'Amount - Unit Cost'
+		dataType: double
+		lineageTag: 55c167ae-8616-450a-9b59-bc8d4828a0b3
+		sourceLineageTag: bc7f247c-fbe8-4b6c-9a71-ee80f647435d
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Amount - Unit Cost
+
+		annotation SummarizationSetBy = User
+
+	column 'Quantity - Accounting Cost'
+		dataType: double
+		lineageTag: b5a934bd-78d3-42f2-9263-71b2b26f16b2
+		sourceLineageTag: 8f4c896f-a06f-43f9-b683-3204b1da3f1c
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Quantity - Accounting Cost
+
+		annotation SummarizationSetBy = User
+
+	column 'Commodity Class'
+		dataType: string
+		lineageTag: ae470dab-ff70-4538-980d-a8ca7c82318d
+		sourceLineageTag: c654a951-0b1d-4117-a514-737f06379fdd
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Commodity Class
+
+		annotation SummarizationSetBy = User
+
+	column 'Commodity Sub Class'
+		dataType: string
+		lineageTag: 98e06a03-69f0-455d-b516-0655a7ba32d3
+		sourceLineageTag: d1937c2f-d871-4d83-b28a-a29cc9716963
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Commodity Sub Class
+
+		annotation SummarizationSetBy = User
+
+	column 'Master Planning Family'
+		dataType: string
+		lineageTag: b04dd7f6-522b-4081-bed5-616c26e1a7ed
+		sourceLineageTag: b873e1dc-b30e-4b86-bceb-4ce7210d1314
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Master Planning Family
+
+		annotation SummarizationSetBy = User
+
+	column 'Qty Total Cost'
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: b11371c9-e06b-4962-b90b-800aec4e9f3f
+		sourceLineageTag: 0771c267-8691-4e70-8887-07ca369fb2a3
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Qty Total Cost
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = User
+
+	column 'Status Loc'
+		dataType: string
+		lineageTag: cef262ff-da18-4b0f-81f9-e2bace1ccf3c
+		sourceLineageTag: a1287d5e-6448-4638-95ab-516f261518d7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Status Loc
+
+		annotation SummarizationSetBy = User
+
+	column 'Location Loc'
+		dataType: string
+		lineageTag: 0c75a706-4801-4456-8fd1-ee348ce985f8
+		sourceLineageTag: bd4d9aeb-54e4-40f1-b200-5616c61480d6
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Location Loc
+
+		annotation SummarizationSetBy = User
+
+	column Budget = "Current"
+		lineageTag: 2de2a913-d56d-4105-9471-7213e5df3869
+		summarizeBy: none
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lot Number'
+		dataType: string
+		lineageTag: a55d9176-5918-48b9-9434-79fd85478f75
+		sourceLineageTag: 5dda629a-af21-41aa-ab06-4569798a9aab
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Lot Number
+
+		annotation SummarizationSetBy = User
+
+	partition '1-5 - Inventory(Plan)' = entity
+		mode: directQuery
+		source
+			entityName: 6 - Inventory
+			expressionSource: 'DirectQuery to AS - A&R TX - Plan 2'
+
+	changedProperty = Name
+

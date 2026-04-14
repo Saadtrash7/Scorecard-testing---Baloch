@@ -1,0 +1,297 @@
+table '5 - Weekly Headcount & OTIF'
+	lineageTag: d1999226-53f4-479c-bbca-58e11c59cfb1
+
+	measure 'Last Selected Week - HC' =
+			
+			// This measure is used to display the last selected and available week of the HeadCount Validation.
+			    VAR SelectedYear = SELECTEDVALUE( 'DimDate_JDE_Format'[FiscalYear] ) // Measure to select the current year.
+			    VAR LastSelWeek = MAX( 'DimDate_JDE_Format'[WeekOfYear] ) // Last Selected Week of the Date Dimension.
+			    VAR MaxAvailableWeek = CALCULATE( MAX( '5 - Weekly Headcount & OTIF'[Week] ), NOT ( ISBLANK('5 - Weekly Headcount & OTIF'[ACT OPS HC ]) ), '5 - Weekly Headcount & OTIF'[Year] = SelectedYear ) // Max week with data of the headcount table.
+			
+			    RETURN
+			    // If there's no data on the last selected week, it will display the last week with data.
+			    IF( MaxAvailableWeek > LastSelWeek,
+			        LastSelWeek,
+			        MaxAvailableWeek
+			    )
+		formatString: 0
+		displayFolder: 1 - Headcount
+		lineageTag: 917c35ce-6fb0-46b8-a3a5-2f202b8df5d9
+
+	measure 'Weekly Headcount' =
+			
+			// This measure is used to display the last selected and available week of the HeadCount Validation.
+			    VAR SelectedYear = SELECTEDVALUE( 'DimDate_JDE_Format'[FiscalYear] ) // Measure to select the current year.
+			    VAR LastSelWeek = MAX( 'DimDate_JDE_Format'[WeekOfYear] ) // Last Selected Week of the Date Dimension.
+			    VAR MaxAvailableWeek = CALCULATE( MAX( '5 - Weekly Headcount & OTIF'[Week] ), NOT ( ISBLANK('5 - Weekly Headcount & OTIF'[ACT OPS HC ]) ), '5 - Weekly Headcount & OTIF'[Year] = SelectedYear ) // Max week with data of the headcount table.
+			
+			        // If there's no data on the last selected week, it will display the last week with data.
+			
+			    VAR WeekToDisplay =     IF( MaxAvailableWeek > LastSelWeek,
+			                                LastSelWeek,
+			                                MaxAvailableWeek
+			                            )
+			    RETURN
+			
+			// This measure will display the week data based on the last available week.
+			    CALCULATE( MAX( '5 - Weekly Headcount & OTIF'[ACT OPS HC ] ), '5 - Weekly Headcount & OTIF'[Week] = WeekToDisplay, '5 - Weekly Headcount & OTIF'[Year] = SelectedYear )
+			    //WeekToDisplay
+		formatString: 0
+		displayFolder: 1 - Headcount
+		lineageTag: d4c85485-0ac3-4349-8fe3-ab1408422e8f
+
+	measure 'Weekly OTIF-A' =
+			
+			// This measure is used to display the last selected and available week of the HeadCount Validation.
+			    VAR SelectedYear = SELECTEDVALUE( 'DimDate_JDE_Format'[FiscalYear] ) // Measure to select the current year.
+			    VAR LastSelWeek = MAX( 'DimDate_JDE_Format'[WeekOfYear] ) // Last Selected Week of the Date Dimension.
+			    VAR MaxAvailableWeek = CALCULATE( MAX( '5 - Weekly Headcount & OTIF'[Week] ), NOT ( ISBLANK('5 - Weekly Headcount & OTIF'[OTIF-A]) ), '5 - Weekly Headcount & OTIF'[Year] = SelectedYear ) // Max week with data of the headcount table.
+			
+			        // If there's no data on the last selected week, it will display the last week with data.
+			
+			    VAR WeekToDisplay =     IF( MaxAvailableWeek > LastSelWeek,
+			                                LastSelWeek,
+			                                MaxAvailableWeek
+			                            )
+			    RETURN
+			
+			// This measure will display the week data based on the last available week.
+			    CALCULATE( MAX( '5 - Weekly Headcount & OTIF'[OTIF-A] ), '5 - Weekly Headcount & OTIF'[Week] = WeekToDisplay, '5 - Weekly Headcount & OTIF'[Year] = SelectedYear )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2 - OTIF
+		lineageTag: 4108ac2d-f1c9-4756-835a-08b923fdb8fc
+
+	measure 'Weekly Headcount Variance' = ```
+			
+			   [Weekly Headcount] - [Weekly Headcount - Target]
+			```
+		formatString: 0
+		displayFolder: 1 - Headcount
+		lineageTag: a847e797-8ea1-4271-92be-e9c76a75412d
+
+	measure 'Color Coding - Weekly Headcount' = ```
+			
+			
+			 --IF( [HeadCount Variance] <= 0, "#9CD49B",  "#FF8C80" )
+			
+			-- Green, red and yellow color coding.
+			
+			    IF( [Weekly HeadCount Variance] <= 1,
+			        "#9CD49B",
+			        IF( [Weekly HeadCount Variance] >= .98 && [Weekly HeadCount Variance] < 1,
+			                "#FFD966",
+			                "#FF8C80"
+			        )
+			
+			    )
+			```
+		displayFolder: 1 - Headcount
+		lineageTag: 9a2a76e1-7fbc-4ef5-bf83-e7fd350d9b55
+
+	measure 'Weekly OTIF-S' =
+			
+			// This measure is used to display the last selected and available week of the HeadCount Validation.
+			    VAR SelectedYear = SELECTEDVALUE( 'DimDate_JDE_Format'[FiscalYear] ) // Measure to select the current year.
+			    VAR LastSelWeek = MAX( 'DimDate_JDE_Format'[WeekOfYear] ) // Last Selected Week of the Date Dimension.
+			    VAR MaxAvailableWeek = CALCULATE( MAX( '5 - Weekly Headcount & OTIF'[Week] ), NOT ( ISBLANK('5 - Weekly Headcount & OTIF'[OTIF-S]) ), '5 - Weekly Headcount & OTIF'[Year] = SelectedYear ) // Max week with data of the headcount table.
+			
+			        // If there's no data on the last selected week, it will display the last week with data.
+			
+			    VAR WeekToDisplay =     IF( MaxAvailableWeek > LastSelWeek,
+			                                LastSelWeek,
+			                                MaxAvailableWeek
+			                            )
+			    RETURN
+			
+			// This measure will display the week data based on the last available week.
+			    CALCULATE( MAX( '5 - Weekly Headcount & OTIF'[OTIF-S] ), '5 - Weekly Headcount & OTIF'[Week] = WeekToDisplay, '5 - Weekly Headcount & OTIF'[Year] = SelectedYear )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2 - OTIF
+		lineageTag: 4d1fb4ef-a6ab-4d2b-b7d4-e3b9e59b558a
+
+	measure 'Last Selected Week - OTIF' =
+			
+			// This measure is used to display the last selected and available week of the HeadCount Validation.
+			    VAR SelectedYear = SELECTEDVALUE( 'DimDate_JDE_Format'[FiscalYear] ) // Measure to select the current year.
+			    VAR LastSelWeek = MAX( 'DimDate_JDE_Format'[WeekOfYear] ) // Last Selected Week of the Date Dimension.
+			    VAR MaxAvailableWeek = CALCULATE( MAX( '5 - Weekly Headcount & OTIF'[Week] ), NOT ( ISBLANK('5 - Weekly Headcount & OTIF'[OTIF-A]) ), '5 - Weekly Headcount & OTIF'[Year] = SelectedYear ) // Max week with data of the headcount table.
+			
+			        // If there's no data on the last selected week, it will display the last week with data.
+			
+			    VAR WeekToDisplay =     IF( MaxAvailableWeek > LastSelWeek,
+			                                LastSelWeek,
+			                                MaxAvailableWeek
+			                            )
+			    RETURN
+			
+			WeekToDisplay
+		formatString: 0
+		displayFolder: 2 - OTIF
+		lineageTag: 7cbe673d-2906-4c9a-8286-9453c6f10fcd
+
+	measure 'OTIF Target' = .97
+		formatString: 0%;-0%;0%
+		lineageTag: 356b51b4-f6f0-4fbd-bcc0-962d30c93933
+
+	measure 'Color Coding - OTIF-A' =
+			
+			
+			VAR OtifA_Performance = [Weekly OTIF-A] / [OTIF Target]
+			RETURN
+			
+			    IF( OtifA_Performance >= 1,
+			        "#9CD49B",
+			        IF( OtifA_Performance >= .98 && OtifA_Performance < 1,
+			                "#FFD966",
+			                "#FF8C80"
+			        )
+			
+			    )
+		lineageTag: 5d8d8e99-441b-4cf4-b07a-471e4dbb0103
+
+	measure 'Color Coding - OTIF-S' =
+			
+			
+			VAR OtifA_Performance = [Weekly OTIF-S] / [OTIF Target]
+			RETURN
+			
+			    IF( OtifA_Performance >= 1,
+			        "#9CD49B",
+			        IF( OtifA_Performance >= .98 && OtifA_Performance < 1,
+			                "#FFD966",
+			                "#FF8C80"
+			        )
+			
+			    )
+		lineageTag: 53a7fec5-abf9-4011-a72e-d1c647c4cbce
+
+	measure 'Weekly Headcount - Target' =
+			
+			// This measure is used to display the last selected and available week of the HeadCount Validation.
+			    VAR SelectedYear = SELECTEDVALUE( 'DimDate_JDE_Format'[FiscalYear] ) // Measure to select the current year.
+			    VAR LastSelWeek = MAX( 'DimDate_JDE_Format'[WeekOfYear] ) // Last Selected Week of the Date Dimension.
+			    VAR MaxAvailableWeek = CALCULATE( MAX( '5 - Weekly Headcount & OTIF'[Week] ), NOT ( ISBLANK('5 - Weekly Headcount & OTIF'[ACT OPS HC ]) ), '5 - Weekly Headcount & OTIF'[Year] = SelectedYear ) // Max week with data of the headcount table.
+			
+			        // If there's no data on the last selected week, it will display the last week with data.
+			
+			    VAR WeekToDisplay =     IF( MaxAvailableWeek > LastSelWeek,
+			                                LastSelWeek,
+			                                MaxAvailableWeek
+			                            )
+			    RETURN
+			
+			// This measure will display the week data based on the last available week.
+			    CALCULATE( MAX( '5 - Weekly Headcount & OTIF'[LSP OPS HC] ), '5 - Weekly Headcount & OTIF'[Week] = WeekToDisplay, '5 - Weekly Headcount & OTIF'[Year] = SelectedYear )
+		formatString: 0
+		lineageTag: 4fbe1bfe-079e-4dd5-9691-ebec6ad95585
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: fee266b9-cdc2-41e6-8797-dca1b1f88621
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: 0281e2ea-440f-42f4-875e-80c0f5008271
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LSP OPS HC'
+		dataType: int64
+		formatString: 0
+		displayFolder: 1 - Headcount
+		lineageTag: d6863a14-5726-4a92-931a-c30be98ed7b8
+		summarizeBy: none
+		sourceColumn: LSP OPS HC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ACT OPS HC '
+		dataType: int64
+		formatString: 0
+		displayFolder: 1 - Headcount
+		lineageTag: 4679c223-ac5b-4887-a001-6ce6d94adf3b
+		summarizeBy: none
+		sourceColumn: "ACT OPS HC "
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_Week
+		dataType: string
+		lineageTag: d8f9d79e-8a1f-490d-820d-b0843f7ddca4
+		summarizeBy: none
+		sourceColumn: Year_Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekly OTIF -A  (LD) LIFR TGT'
+		dataType: double
+		displayFolder: 2 - OTIF
+		lineageTag: 1ce7a4f6-8c57-4443-8824-a7e07804d4dd
+		summarizeBy: none
+		sourceColumn: Weekly OTIF -A  (LD) LIFR TGT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Weekly OTIF -S (LD) BUY TGT'
+		dataType: double
+		displayFolder: 2 - OTIF
+		lineageTag: 7c8d5180-29eb-445e-bef1-bebd268b96c5
+		summarizeBy: none
+		sourceColumn: Weekly OTIF -S (LD) BUY TGT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OTIF-A
+		dataType: double
+		displayFolder: 2 - OTIF
+		lineageTag: 14cb7852-0a4f-4154-8c17-832113af8a44
+		summarizeBy: none
+		sourceColumn: OTIF-A
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OTIF-S
+		dataType: double
+		displayFolder: 2 - OTIF
+		lineageTag: 33861727-759a-4dc2-a465-72d7619431a5
+		summarizeBy: none
+		sourceColumn: OTIF-S
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition '5 - Weekly Headcount & OTIF' = m
+		mode: import
+		queryGroup: '4 - Manual Input'
+		source =
+				let
+				    Source = SharePoint.Files("https://jnj.sharepoint.com/teams/RawMaterialAnalysis/", [ApiVersion = 15]),
+				    #"HC_OTIF xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Scorecard_Input/" = Source{[Name="HC_OTIF.xlsx",#"Folder Path"="https://jnj.sharepoint.com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_High_Level_Analytics/Scorecard_Input/"]}[Content],
+				    #"Imported Excel Workbook" = Excel.Workbook(#"HC_OTIF xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Scorecard_Input/"),
+				    HC_Sheet = #"Imported Excel Workbook"{[Item="HC",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(HC_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Year", Int64.Type}, {"Week", Int64.Type}, {"LSP OPS HC", Int64.Type}, {"ACT OPS HC ", Int64.Type}, {"Weekly OTIF -A  (LD) LIFR TGT", type number}, {"Weekly OTIF -S (LD) BUY TGT", type number}, {"Weekly ACT OTIF -A  (LD) LIFR (TX)", type number}, {"Weekly ACT OTIF -S (LD) BUY (TX)", type number}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Weekly ACT OTIF -A  (LD) LIFR (TX)", "OTIF-A"}, {"Weekly ACT OTIF -S (LD) BUY (TX)", "OTIF-S"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Year_Week", each Number.ToText([Year]) & Number.ToText([Week]))
+				in
+				    #"Added Custom"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,321 @@
+expression ReliefRateTable =
+		/*
+		let
+		    Source = Excel.Workbook(Web.Contents("https://jnj.sharepoint.com/teams/RawMaterialAnalysis/Shared%20Documents/Relief/ReliefRate.xlsx"), null, true),
+		    ReliefRateTable_Table = Source{[Item="ReliefRateTable",Kind="Table"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(ReliefRateTable_Table,{{"Item", type text}, {"Description", type text}, {"Relief Rate", type number}})
+		in
+		    #"Changed Type"
+		*/
+		
+		let
+		   Source = SharePoint.Files("https://jnj.sharepoint.com/teams/RawMaterialAnalysis", [ApiVersion = 15]),
+		    #"Filtered Rows" = Table.SelectRows(Source, each ([Name] = "ReliefRate.xlsx")),
+		    #"ReliefRate xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_Financial_Workspace/Relief/" = #"Filtered Rows"{[Name="ReliefRate.xlsx",#"Folder Path"="https://jnj.sharepoint.com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_Financial_Workspace/Relief/"]}[Content],
+		    #"Imported Excel Workbook" = Excel.Workbook(#"ReliefRate xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_Financial_Workspace/Relief/"),
+		    ReliefRateTable_Table = #"Imported Excel Workbook"{[Item="ReliefRateTable",Kind="Table"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(ReliefRateTable_Table,{{"Item", type text}, {"Description", type text}, {"Relief Rate", type number}})
+		in
+		    #"Changed Type"
+	lineageTag: b55dfc9e-9baa-47a0-8a8f-01eb819b6642
+	queryGroup: '1 - Finance & Reliability'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression JDE_SKUs =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"3b422568-1fb3-41db-8596-7807be8f722e" = Workspaces{[workspaceId="3b422568-1fb3-41db-8596-7807be8f722e"]}[Data],
+		    #"ba13407b-fd9a-4ea0-a25c-6bde1003d2d3" = #"3b422568-1fb3-41db-8596-7807be8f722e"{[dataflowId="ba13407b-fd9a-4ea0-a25c-6bde1003d2d3"]}[Data],
+		    JDE_SKUs_ = #"ba13407b-fd9a-4ea0-a25c-6bde1003d2d3"{[entity="JDE_SKUs",version=""]}[Data],
+		    #"Removed Columns" = Table.RemoveColumns(JDE_SKUs_,{"ProductType", "JDE Family", "Low Level Code"}),
+		    #"Removed Duplicates" = Table.Distinct(#"Removed Columns"),
+		    #"Merged Queries" = Table.NestedJoin(#"Removed Duplicates", {"SKU"}, CLASS_INDEX, {"ProductName"}, "CLASS_INDEX", JoinKind.LeftOuter),
+		    #"Expanded CLASS_INDEX" = Table.ExpandTableColumn(#"Merged Queries", "CLASS_INDEX", {"Family", "ProductType", "ProductName", "Class", "FinanceFamily", "ClassKey"}, {"Family", "ProductType", "ProductName", "Class", "FinanceFamily", "ClassKey"}),
+		    #"Removed Columns1" = Table.RemoveColumns(#"Expanded CLASS_INDEX",{"ProductName"}),
+		    #"Replaced Value" = Table.ReplaceValue(#"Removed Columns1",null,"00 Subassemblies & RM",Replacer.ReplaceValue,{"FinanceFamily"}),
+		    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value",null,"Subassemblies & RM",Replacer.ReplaceValue,{"Class"}),
+		    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1",null,"Subassemblies & RM",Replacer.ReplaceValue,{"Family"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value2",{{"SKU", "ProductName"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: c54dd429-d06e-4b1e-899e-b0628c3514ca
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression CLASS_INDEX_DICTIONARY =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"3b422568-1fb3-41db-8596-7807be8f722e" = Workspaces{[workspaceId="3b422568-1fb3-41db-8596-7807be8f722e"]}[Data],
+		    #"ba13407b-fd9a-4ea0-a25c-6bde1003d2d3" = #"3b422568-1fb3-41db-8596-7807be8f722e"{[dataflowId="ba13407b-fd9a-4ea0-a25c-6bde1003d2d3"]}[Data],
+		    CLASS_INDEX_ = #"ba13407b-fd9a-4ea0-a25c-6bde1003d2d3"{[entity="CLASS_INDEX",version=""]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(CLASS_INDEX_,{{"Family", type text}, {"ProductType", type text}, {"ProductName", type any}, {"Class", type text}, {"FinanceFamily", type text}}),
+		    #"Added Custom" = Table.AddColumn(#"Changed Type", "ClassKey", each [Family]&"-"&[Class]),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"ProductName", type text}}),
+		    #"Replaced Errors" = Table.ReplaceErrorValues(#"Changed Type1", {{"FinanceFamily", "Assign Family"}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Replaced Errors", each ([ProductName] <> null and [ProductName] <> "") and ([Family] <> null and [Family] <> "Acc")),
+		    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows")
+		in
+		    #"Removed Duplicates"
+	lineageTag: 8605a525-f29d-4eaf-88a8-ccbc39a8b709
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression '1-7 Starting Quantities' =
+		let
+		    Source = Sql.Database("MNTUSIVMP21", "MES_Exchange_Database", [Query="SELECT DISTINCT DC.Container, DC.Start_Qty, DC.Current_Qty#(lf)FROM DimContainer DC#(lf)#(tab)LEFT JOIN DimProduct DP ON DC.ProductId = DP.ProductId#(lf)WHERE YEAR( [StartDate] ) >= 2022#(lf)AND DP.ProductFamilyName IN ('EXP', 'GEL', 'SAL', 'SIZ')#(lf)AND [Start_Qty] IS NOT NULL AND [Start_Qty] > 0#(lf)AND LEN(DC.Container) = 7"])
+		in
+		    Source
+	lineageTag: 581bd214-b98a-4504-b98e-83fd2569149d
+	queryGroup: '1 - Finance & Reliability'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression AnnualizedRates =
+		/*
+		let
+		    Source = Excel.Workbook(Web.Contents("https://jnj.sharepoint.com/teams/RawMaterialAnalysis/Shared%20Documents/Relief/Annualized_Rates.xlsx"), null, true),
+		    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"Year", Int64.Type}, {"Month", Int64.Type}, {"Annualized_Rate", type number}, {"Budget", type text}})
+		in
+		    #"Changed Type"
+		*/
+		
+		
+		let
+		   Source = SharePoint.Files("https://jnj.sharepoint.com/teams/RawMaterialAnalysis", [ApiVersion = 15]),
+		    #"Filtered Rows" = Table.SelectRows(Source, each ([Name] = "Annualized_Rates.xlsx")),
+		    #"Annualized_Rates xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_Financial_Workspace/Relief/" = #"Filtered Rows"{[Name="Annualized_Rates.xlsx",#"Folder Path"="https://jnj.sharepoint.com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_Financial_Workspace/Relief/"]}[Content],
+		    #"Imported Excel Workbook" = Excel.Workbook(#"Annualized_Rates xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_Financial_Workspace/Relief/"),
+		    Table1_Table = #"Imported Excel Workbook"{[Item="Table1",Kind="Table"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"Year", Int64.Type}, {"Month", Int64.Type}, {"Annualized_Rate", type number}, {"Budget", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 76f95af7-2d1d-4ced-bedc-01b7f0ea4036
+	queryGroup: 'New Date Granularity'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression '1-5 - Latest Estimate' =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"3b422568-1fb3-41db-8596-7807be8f722e" = Workspaces{[workspaceId="3b422568-1fb3-41db-8596-7807be8f722e"]}[Data],
+		    #"ba13407b-fd9a-4ea0-a25c-6bde1003d2d3" = #"3b422568-1fb3-41db-8596-7807be8f722e"{[dataflowId="ba13407b-fd9a-4ea0-a25c-6bde1003d2d3"]}[Data],
+		    #"Latest Estimate_" = #"ba13407b-fd9a-4ea0-a25c-6bde1003d2d3"{[entity="Latest Estimate",version=""]}[Data],
+		    #"Removed Columns" = Table.RemoveColumns(#"Latest Estimate_",{"Date", "Month"}),
+		    #"Added Custom" = Table.AddColumn(#"Removed Columns", "Budget", each "LSP"),
+		    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"Month Name", "FiscalMonthName"}, {"Amount", "Value"}}),
+		    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"Family", "Subclass", "SKU", "Manu Family", "Year", "Budget", "FiscalMonthName", "Value"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Reordered Columns",{{"Year", Int64.Type}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([Value] <> "0")),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows",{{"Value", type number}}),
+		    #"Appended Query" = Table.Combine({#"Changed Type1", #"1 - 5 - 1 - Latest Estimate Actualized"})
+		in
+		    #"Appended Query"
+	lineageTag: c60e1fec-9fcc-4613-8e49-cd3620c456e2
+	queryGroup: '1 - Finance & Reliability'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'All IZ Transactions' =
+		let
+		    Source = Sql.Database("AWSBFPNVA1053.jnj.com", "JDE_PRODUCTION", [Query="-- ALL IZ TRANSACTIONS#(lf)SELECT DISTINCT#(lf)#(tab)RTRIM(LedgerItem.ILLOTN) AS [Container],#(lf)#(tab)Item.IMPRP1 AS [Commodity Class],#(lf)#(tab)RTRIM(Item.IMPRP4) AS [JDE Class],#(lf)#(tab)Item.IMGLPT AS [Category],#(lf)#(tab)RTRIM(ILLITM) AS [ProductName],#(lf)#(tab)ILLITM,#(lf)#(tab)Item.IMDSC1 AS [Item Description],#(lf)#(tab)LedgerItem.ILTRQT / 10000  AS [Quantity Released],#(lf)#(tab)CAST(DATEADD(DAY, LedgerItem.ILTRDJ % 1000 - 1, DATEADD(YEAR, CAST(LedgerItem.ILTRDJ / 1000 AS INT), '01-01-1900')) AS DATE) AS [Transaction Date],#(lf)#(tab)LedgerItem.ILTRDJ AS [TransactionDate_Julian],#(lf)#(tab)ILTDAY Time,#(lf)CONCAT( LedgerItem.ILTRDJ, LedgerItem.ILTDAY ) AS [DateTime - Julian],#(lf)ILDCT AS [Transaction Type]#(lf)#(lf)FROM [PRODDTA].[F4111] LedgerItem#(lf)#(tab)LEFT JOIN [PRODDTA].[F4101] Item ON LedgerItem.ILLITM = Item.IMLITM#(lf)#(lf)WHERE LedgerItem.ILMCU = '        TX01'#(lf)AND LedgerItem.ILDCT = 'IZ'#(lf)AND LedgerItem.ILTRDJ >= 123001#(lf)AND LedgerItem.ILLITM <> ''#(lf)#(lf)"]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Time", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 1effa648-0a01-4e14-af9b-618af9b0cf2f
+	queryGroup: '1 - Finance & Reliability'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'QA Sample Release' =
+		let
+		    Source = Sql.Database("AWSBFPNVA1053.jnj.com", "JDE_PRODUCTION", [Query="SELECT DISTINCT #(lf)RTRIM(A.ILLOTN) AS [Container], #(lf)MIN( A.ILTRDJ ) OVER ( PARTITION BY A.ILLOTN ) AS [Transaction Date - Julian],#(lf)MIN( CONCAT(A.ILTRDJ, A.ILTDAY) ) OVER ( PARTITION BY A.ILLOTN ) AS [DateTime - Julian]#(lf)FROM [PRODDTA].[F4111] A#(lf)WHERE ILMCU = '        TX01'#(lf)AND A.ILDCT = 'I6'#(lf)AND A.ILTRDJ >= 123001#(lf)AND A.ILLITM <> ''#(lf)AND ILTRQT > 0"]),
+		    // This join is to get the quantity of the first transaction of the I6 transactions table.
+		    #"Merged Queries All I6 Transactions" = Table.NestedJoin(Source, {"Container", "DateTime - Julian"}, #"All I6 Transactions", {"Container", "DateTime - Julian"}, "QA Releases", JoinKind.LeftOuter),
+		    #"Expanded QA Releases" = Table.ExpandTableColumn(#"Merged Queries All I6 Transactions", "QA Releases", {"Category", "Commodity Class", "JDE Class", "ProductName", "Quantity Released", "Transaction Date", "Transaction Type"}, {"Category", "Commodity Class", "JDE Class", "ProductName", "Quantity Released", "Transaction Date", "Transaction Type"}),
+		    #"Filtered Rows" = Table.SelectRows(#"Expanded QA Releases", each ([Category] = "FG01")),
+		    #"Reordered Columns" = Table.ReorderColumns(#"Filtered Rows",{"Container", "Commodity Class", "JDE Class", "Category", "ProductName", "Quantity Released", "Transaction Date", "Transaction Date - Julian", "DateTime - Julian"}),
+		    #"Filtered Rows1" = Table.SelectRows(#"Reordered Columns", each [Quantity Released] > 5)
+		in
+		    #"Filtered Rows1"
+	lineageTag: 770b5686-5a6e-45ea-908e-ab9deb1b9a6c
+	queryGroup: '1 - Finance & Reliability'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'All I6 Transactions' =
+		let
+		    Source = Sql.Database("AWSBFPNVA1053.jnj.com", "JDE_PRODUCTION", [Query="SELECT DISTINCT#(lf)#(tab)RTRIM(LedgerItem.ILLOTN) AS [Container],#(lf)#(tab)Item.IMPRP1 AS [Commodity Class],#(lf)#(tab)RTRIM(Item.IMPRP4) AS [JDE Class],#(lf)#(tab)Item.IMGLPT AS [Category],#(lf)#(tab)RTRIM(ILLITM) AS [ProductName],#(lf)#(tab)ILLITM,#(lf)#(tab)Item.IMDSC1 AS [Item Description],#(lf)#(tab)(LedgerItem.ILTRQT / 10000) * (1) AS [Quantity Released],#(lf)#(tab)CAST(DATEADD(DAY, LedgerItem.ILTRDJ % 1000 - 1, DATEADD(YEAR, CAST(LedgerItem.ILTRDJ / 1000 AS INT), '01-01-1900')) AS DATE) AS [Transaction Date],#(lf)#(tab)LedgerItem.ILTRDJ AS [TransactionDate_Julian],#(lf)#(tab)ILTDAY Time,#(lf)#(tab)CONCAT( LedgerItem.ILTRDJ, LedgerItem.ILTDAY ) AS [DateTime - Julian],#(lf)#(tab)ILDCT AS [Transaction Type]#(lf)--INTO #df#(lf)FROM [PRODDTA].[F4111] LedgerItem#(lf)#(tab)LEFT JOIN [PRODDTA].[F4101] Item ON LedgerItem.ILLITM = Item.IMLITM#(lf)#(lf)WHERE LedgerItem.ILMCU = '        TX01'#(lf)AND LedgerItem.ILDCT = 'I6' #(lf)AND LedgerItem.ILTRDJ >= 123001#(lf)AND LedgerItem.ILLITM <> ''#(lf)AND LedgerItem.ILTRQT > 0"]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Time", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 03f3cd6e-e5ab-4a44-8f98-9ee1de9e750e
+	queryGroup: '1 - Finance & Reliability'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'DirectQuery to AS - A&R TX - Plan' =
+		let
+		    Source = AnalysisServices.Database("powerbi://api.powerbi.com/v1.0/myorg/A%26R%20TX%20-%20KPI%20Workspace", "A&R TX - Plan"),
+		    Cubes = Table.Combine(Source[Data]),
+		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
+		in
+		    Cube
+	lineageTag: 92888e6e-07ee-4ada-afb0-416abdcc986c
+
+	annotation PBI_IncludeFutureArtifacts = True
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"88a49991-696d-4683-9be8-182c29e8aabc"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"96275de0-1376-435d-9c53-cc74f4a251b6"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"65a2bb90-bbc5-4209-9501-a902f725db3c"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"c6c4c035-3436-4f75-92e6-4f31eaafc1bd"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"85fff911-a8c2-4612-b4ea-6fdaae02d8c2"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"bed4e641-8322-49f2-ab60-e43f5c3afd55"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"2ee64557-125c-4fc0-b041-adb69b8e6c6a"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"0ab8c28f-8a00-4c4d-976b-e86123784b4d"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"c16b18c7-1d7e-4333-933d-3565c95bf30b"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"cea28fc7-c62d-4e1d-b9df-73480e0a40c1"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"fe17841b-aaa2-46ff-b568-0560005463ea"}},"objectType":"Table"}]
+
+expression 'DirectQuery to AS - A&R TX - Plan 2' =
+		let
+		    Source = AnalysisServices.Database("powerbi://api.powerbi.com/v1.0/myorg/A%26R%20TX%20-%20KPI%20Workspace", "A&R TX - Plan"),
+		    Cubes = Table.Combine(Source[Data]),
+		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
+		in
+		    Cube
+	lineageTag: 1cbf50c3-da19-4e47-b465-69bca8a199ff
+
+	annotation PBI_IncludeFutureArtifacts = True
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"88a49991-696d-4683-9be8-182c29e8aabc"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"96275de0-1376-435d-9c53-cc74f4a251b6"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"65a2bb90-bbc5-4209-9501-a902f725db3c"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"c6c4c035-3436-4f75-92e6-4f31eaafc1bd"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"85fff911-a8c2-4612-b4ea-6fdaae02d8c2"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"bed4e641-8322-49f2-ab60-e43f5c3afd55"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"2ee64557-125c-4fc0-b041-adb69b8e6c6a"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"af1ffbca-974a-43fc-9a5f-2fb8bbd460b1"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"0ab8c28f-8a00-4c4d-976b-e86123784b4d"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"c16b18c7-1d7e-4333-933d-3565c95bf30b"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"cea28fc7-c62d-4e1d-b9df-73480e0a40c1"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"5fe1675b-8e20-486d-9f7f-1d6bc1a5052d"}},"objectType":"Table"}]
+
+expression 'DirectQuery to AS - A&R TX - Shell Fab' =
+		let
+		    Source = AnalysisServices.Database("powerbi://api.powerbi.com/v1.0/myorg/A%26R%20TX%20-%20KPI%20Workspace", "A&R TX - Shell Fab"),
+		    Cubes = Table.Combine(Source[Data]),
+		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
+		in
+		    Cube
+	lineageTag: 25591211-4fec-497a-9118-91a329da3928
+
+	annotation PBI_IncludeFutureArtifacts = True
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"ad11ca53-48a9-4ff2-910b-008ec76f4725"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"94f0d980-01f3-4ae8-a2f3-f97982647451"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"458c64de-e979-433f-b580-4ce7ed5bf703"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"079449bd-f7dc-4328-ab32-2b8621268f29"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"42acc95a-65e2-4b2b-a84d-8ff8d4bc3ae0"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"ff5067d9-0ff5-4d8d-afce-65c90953293b"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"bf5dc707-1323-43fb-b631-22b04d64d72f"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"2a1244fb-0139-41c1-bc0c-4f82c663f337"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"4e9c4fa5-cb9a-4a40-9931-c5158dfaab6e"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"3719fbc7-a8fa-475e-a9c7-587571dd48f9"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"c8ca58a9-60ba-4ab3-9dbd-fecbf17b1b2b"}},"objectType":"Table"}]
+
+expression '1-9 Yield Targets - Shell Fab' =
+		/*
+		let
+		   Source = Excel.Workbook(Web.Contents("https://jnj.sharepoint.com/teams/RawMaterialAnalysis/Shared%20Documents/Tier%20Files/TARGETS.xlsx"), null, true),
+		    YIELD_TARGETS_Sheet = Source{[Item="SHELL_FAB",Kind="Table"]}[Data],
+		    #"Removed Columns" = Table.RemoveColumns(YIELD_TARGETS_Sheet,{"DailyOutput", "DailyDownTime"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"YieldTarget", "YieldTarget_Fam"}, {"SpraySystem", "Family"}}),
+		    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "YieldTarget_Overall", each null)
+		in
+		    #"Added Custom"
+		    */
+		
+		let
+		   Source = SharePoint.Files("https://jnj.sharepoint.com/teams/RawMaterialAnalysis", [ApiVersion = 15]),
+		    #"Filtered Rows" = Table.SelectRows(Source, each ([Name] = "TARGETS.xlsx")),
+		    #"TARGETS xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_KPI_Workspace/01_Operations_Master_Data/" = #"Filtered Rows"{[Name="TARGETS.xlsx",#"Folder Path"="https://jnj.sharepoint.com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_KPI_Workspace/01_Operations_Master_Data/"]}[Content],
+		    #"Imported Excel Workbook" = Excel.Workbook(#"TARGETS xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_KPI_Workspace/01_Operations_Master_Data/"),
+		    SHELL_FAB_Table = #"Imported Excel Workbook"{[Item="SHELL_FAB",Kind="Table"]}[Data],
+		    #"Removed Columns" = Table.RemoveColumns(SHELL_FAB_Table,{"DailyOutput", "DailyDownTime"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"YieldTarget", "YieldTarget_Fam"}, {"SpraySystem", "Family"}}),
+		    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "YieldTarget_Overall", each null)
+		in
+		    #"Added Custom"
+	lineageTag: e2f21d94-ea5f-49d7-a040-a46f3e2d73d2
+	queryGroup: '1 - Finance & Reliability'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Headcount Sharepoint' =
+		let
+		    Source = SharePoint.Files("https://jnj.sharepoint.com/teams/RawMaterialAnalysis/", [ApiVersion = 15]),
+		    #"HC_OTIF xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Scorecard_Input/" = Source{[Name="HC_OTIF.xlsx",#"Folder Path"="https://jnj.sharepoint.com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_High_Level_Analytics/Scorecard_Input/"]}[Content],
+		    #"Imported Excel Workbook" = Excel.Workbook(#"HC_OTIF xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Scorecard_Input/"),
+		    HC_Sheet = #"Imported Excel Workbook"{[Item="HC",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(HC_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Year", Int64.Type}, {"Week", Int64.Type}, {"BP OPS HC ", Int64.Type}, {"JU OPS HC ", Int64.Type}, {"NU OPS HC ", Int64.Type}, {"LSP OPS HC", Int64.Type}, {"ACT OPS HC ", Int64.Type}, {"Weekly OTIF -A  (LD) LIFR TGT", type number}, {"Weekly OTIF -S (LD) BUY TGT", type number}, {"Weekly ACT OTIF -A  (LD) LIFR (TX)", type number}, {"Weekly ACT OTIF -S (LD) BUY (TX)", type number}}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Weekly ACT OTIF -A  (LD) LIFR (TX)", "OTIF-A"}, {"Weekly ACT OTIF -S (LD) BUY (TX)", "OTIF-S"}}),
+		    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Year_Week", each Number.ToText([Year]) & Number.ToText([Week]))
+		in
+		    #"Added Custom"
+	lineageTag: f5635c54-760c-42e8-8884-634977d4f61b
+	queryGroup: '4 - Manual Input'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+
+expression 'DirectQuery to AS - A&R TX - Yield' =
+		let
+		    Source = AnalysisServices.Database("powerbi://api.powerbi.com/v1.0/myorg/A%26R%20TX%20-%20KPI%20Workspace", "A&R TX - Yield"),
+		    Cubes = Table.Combine(Source[Data]),
+		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
+		in
+		    Cube
+	lineageTag: 9da54db6-9d0a-4591-b7f7-92f55ec05469
+
+	annotation PBI_IncludeFutureArtifacts = True
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"9dcfeaa0-96f2-41f9-a07c-4a13dddad80f"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"dd380b5f-ac3d-4674-b731-134dc2833119"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"28f34921-98b6-44d1-a8be-d9b171485f7c"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"996de01d-aab2-4959-a17e-3d961d3b50d7"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"89cf84e4-b134-47eb-a651-0246a4ba25dc"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"4f7a133b-bb3f-4e7b-882e-e4c19ee3b171"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"96e1b497-af3a-4b0d-868b-0024502abf89"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"1e231036-5ef4-4318-8d3e-f91b2912bb74"}},"objectType":"Table"}]
+
+expression 'DirectQuery to AS - A&R TX - Headcount' =
+		let
+		    Source = AnalysisServices.Database("powerbi://api.powerbi.com/v1.0/myorg/A%26R%20TX%20-%20High%20Level%20Analytics", "A&R TX - Headcount"),
+		    Cubes = Table.Combine(Source[Data]),
+		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
+		in
+		    Cube
+	lineageTag: bf8b2f5a-57dd-41f7-846f-be8b03f94435
+
+	annotation PBI_IncludeFutureArtifacts = True
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"87298f3d-9943-4d2c-861e-a1d768b60015"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"f0ba28d9-14dc-48f4-a94b-bf69962f267f"}},"objectType":"Table"}]
+
+expression '1 - 5 - 1 - Latest Estimate Actualized' =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"3b422568-1fb3-41db-8596-7807be8f722e" = Workspaces{[workspaceId="3b422568-1fb3-41db-8596-7807be8f722e"]}[Data],
+		    #"ba13407b-fd9a-4ea0-a25c-6bde1003d2d3" = #"3b422568-1fb3-41db-8596-7807be8f722e"{[dataflowId="ba13407b-fd9a-4ea0-a25c-6bde1003d2d3"]}[Data],
+		    #"Latest Estimate Actualized_" = #"ba13407b-fd9a-4ea0-a25c-6bde1003d2d3"{[entity="Latest Estimate Actualized",version=""]}[Data]
+		in
+		    #"Latest Estimate Actualized_"
+	lineageTag: b332bb6d-a587-41bd-8f99-61333ba75ada
+	queryGroup: '1 - Finance & Reliability'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'DirectQuery to AS - A&R TX - MUV' =
+		let
+		    Source = AnalysisServices.Database("powerbi://api.powerbi.com/v1.0/myorg/A%26R%20TX%20-%20Financial%20Workspace", "A&R TX - MUV"),
+		    Cubes = Table.Combine(Source[Data]),
+		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
+		in
+		    Cube
+	lineageTag: 5a66012d-3909-4010-8b64-f5211c35a226
+
+	annotation PBI_IncludeFutureArtifacts = True
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"2d4dec5c-d230-4193-8eea-193b183262c7"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"5b6f0a01-c590-494b-a978-94c5a202af1c"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"cf9fe90e-544d-4d82-851c-ac17e50bd8af"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"caad57ec-97ab-47be-9343-195442429c02"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"04e79605-11ac-449a-82e4-5b0b4fc89277"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"91381e26-c100-49b1-a77c-ecfd8fcf0853"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"8d6e898c-9d13-403a-b162-bc1386e0038a"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"6766a698-bb80-4ea8-95be-042d551f12e9"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"5fd64e3b-b066-479e-b4a4-9a1478f22980"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"7d12884b-8d20-476a-bb80-ec38d36f4618"}},"objectType":"Table"}]
+

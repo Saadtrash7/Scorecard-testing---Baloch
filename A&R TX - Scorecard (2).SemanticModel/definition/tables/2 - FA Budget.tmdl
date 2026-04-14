@@ -1,0 +1,329 @@
+table '2 - FA Budget'
+	lineageTag: d51aa930-3477-4783-b8fd-8c070fd9e6ad
+	sourceLineageTag: 5e121b08-4746-4cda-b03e-d5c81adb2996
+
+	measure 'ColorCoding - Output' = EXTERNALMEASURE("ColorCoding - Output", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 2 - Color Coding
+		lineageTag: 540ae5aa-f260-4b00-8f87-c29007e35dbe
+		sourceLineageTag: c9d013ec-5455-4a78-b700-16c1b187a075
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'FG Variance Bar' = EXTERNALMEASURE("FG Variance Bar", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: fa7f18b2-50a7-42bd-8451-34360d2d3b1e
+		sourceLineageTag: 739d68a3-0d20-4a1d-b4e8-04975d876312
+		dataCategory: Uncategorized
+
+	measure 'FG Variance' = EXTERNALMEASURE("FG Variance", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: 8feeeb80-b89f-4e43-a7d2-76eec04eb6a0
+		sourceLineageTag: 3be2d961-8efc-4153-9c72-e0d426707262
+		dataCategory: Uncategorized
+
+	measure TotalRelief_Budget = EXTERNALMEASURE("TotalRelief_Budget", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: b6b7d605-25f0-40be-94ff-1155bc344c9a
+		sourceLineageTag: 983f1731-c6be-4336-9c18-a1ce9248f846
+		dataCategory: Uncategorized
+
+	measure 'ColorCoding - Relief' = EXTERNALMEASURE("ColorCoding - Relief", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 2 - Color Coding
+		lineageTag: beeed3a4-ae25-461d-a614-8c89a0b86d53
+		sourceLineageTag: 59b00cac-b033-4d33-99c6-96592c692011
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Cumulative Actual Budget' = EXTERNALMEASURE("Cumulative Actual Budget", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 1 - Measures
+		lineageTag: 7c90cf6a-5b1e-4c65-a20b-d0b741a43b4f
+		sourceLineageTag: a1942ccc-831d-4db4-9037-66568277e9e5
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cumulative Relief Budget' = EXTERNALMEASURE("Cumulative Relief Budget", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 1 - Measures
+		lineageTag: 44ea2396-f2ed-49f3-9161-6b29180a5979
+		sourceLineageTag: 7c23ebb7-280d-4745-9e3b-1b9ec6ca6a86
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Volumes_Budget_Measure = EXTERNALMEASURE("Volumes_Budget_Measure", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: a4304cac-523b-4654-9566-a91133470a00
+		sourceLineageTag: 314ddfc7-83fc-4578-b8e8-54999f55b03a
+		dataCategory: Uncategorized
+
+	measure 'Budget %' = EXTERNALMEASURE("Budget %", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 1 - Measures
+		lineageTag: 11ab7f1c-21dd-4fa4-a54c-546d741185fc
+		sourceLineageTag: bae40a45-c66d-446f-9b2b-5d267d2390c7
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volumes_Budget - FG' = EXTERNALMEASURE("Volumes_Budget - FG", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: f2ecbba7-2d2d-4775-83ff-ddeeb68e48dd
+		sourceLineageTag: b6bd5e42-fdea-472d-b3da-f77b0c986438
+		dataCategory: Uncategorized
+
+	measure 'Volumes_Budget - Shells' = EXTERNALMEASURE("Volumes_Budget - Shells", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: c2be859a-9259-44f8-b891-63c680d6d875
+		sourceLineageTag: 98bdf1a9-a37e-46f6-bbb1-5862d208b94a
+		dataCategory: Uncategorized
+
+	measure 'ColorCoding - Output FG' = EXTERNALMEASURE("ColorCoding - Output FG", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 2 - Color Coding
+		lineageTag: 31235f49-a2ab-4e05-81b7-b8b9d00002c7
+		sourceLineageTag: a4fff77e-f6f7-450f-bef8-202d1c0d4787
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'ColorCoding - Output SHELLS' = EXTERNALMEASURE("ColorCoding - Output SHELLS", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 2 - Color Coding
+		lineageTag: 400c46ae-de6e-4c36-acfa-0a46a31d841c
+		sourceLineageTag: a0d2bec5-f8b9-4ace-8473-7d41f1ef38a0
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Icon Coding - Budget Icon 4' = EXTERNALMEASURE("Icon Coding - Budget Icon", STRING, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 2 - Color Coding
+		lineageTag: 918e05de-de04-4872-b389-dfa6ea170f31
+		sourceLineageTag: b0c1ac6f-effc-48bd-af05-afed35b0f7d9
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Relief Budget Coefficient' = EXTERNALMEASURE("Relief Budget Coefficient", DOUBLE, "DirectQuery to AS - A&R TX - MUV")
+		displayFolder: 1 - Measures
+		lineageTag: 28bb5c20-8105-44cd-b7a3-7d65adf89a1b
+		sourceLineageTag: cd9a8443-21e9-4d4d-8ff8-e8f8f5cfc61e
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Family
+		dataType: string
+		lineageTag: 426f5a4b-6879-4e75-9c02-f89e98f99528
+		sourceLineageTag: df77d6f8-023c-4248-a5c7-790e54130b1c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Family
+
+		annotation SummarizationSetBy = User
+
+	column Subclass
+		dataType: string
+		lineageTag: 53efaf01-7dd0-4370-aa51-02de64b0e72e
+		sourceLineageTag: 7aedd275-eaa0-4853-a427-c64241570d16
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Subclass
+
+		annotation SummarizationSetBy = User
+
+	column SKU
+		dataType: string
+		lineageTag: 30ed565a-da45-4d44-b2e2-6c188b3bcc58
+		sourceLineageTag: 06f47420-7f08-4b9b-b9a4-c7909bc6ee2d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = User
+
+	column 'Manu Family'
+		dataType: string
+		lineageTag: b61f3d1d-7b40-4f6f-8a69-87d51631afd9
+		sourceLineageTag: 5e6c2928-0b1e-458f-9369-89529850e2a0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Manu Family
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fc945e4-9b99-4555-a6cb-312494db8fb1
+		sourceLineageTag: 16aa1cfc-4002-484c-80f8-a36f36ea62bc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Budget
+		dataType: string
+		lineageTag: d821cee3-cc56-4443-bf12-78bdb9c6dd6e
+		sourceLineageTag: 39e914f7-f380-469f-8ff1-d7a784445621
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Budget
+		sortByColumn: 'Budget Index'
+
+		annotation SummarizationSetBy = User
+
+	column Value
+		dataType: double
+		lineageTag: de25a542-1173-48ff-a291-e9cff76fb32f
+		sourceLineageTag: f1bd08cf-338a-4e29-831e-4646ebfaa519
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Fiscal Month Year'
+		dataType: string
+		lineageTag: 28dd6745-adf1-4467-9548-6e1484842a5c
+		sourceLineageTag: c9094127-b02f-4d34-82e3-b2c36f5bc582
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Fiscal Month Year
+
+		annotation SummarizationSetBy = User
+
+	column FiscalMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 7453a882-d34b-4eee-af84-2200ed6dd349
+		sourceLineageTag: 029785b0-a610-46f8-bb53-d51783ea6a59
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: FiscalMonth
+
+		annotation SummarizationSetBy = User
+
+	column Relief_Budget
+		dataType: double
+		formatString: #,0.000000
+		lineageTag: 44022398-4606-48a4-96b9-1af60d776951
+		sourceLineageTag: 6fe145bd-3455-4247-ba2a-78d4291e81ce
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Relief_Budget
+
+		annotation SummarizationSetBy = User
+
+	column Annualized_Rate
+		dataType: string
+		lineageTag: 843bd12c-36db-4361-88cc-cd02c8326207
+		sourceLineageTag: 14f73b21-b779-4c16-b8b6-5b7d4e75ffeb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Annualized_Rate
+
+		annotation SummarizationSetBy = User
+
+	column 'DimDate.WeekOfYear'
+		dataType: int64
+		formatString: 0
+		lineageTag: e31e1289-2a7f-4c43-9154-3c13dce2dc01
+		sourceLineageTag: d8b4fd95-625a-4120-8608-d4b8091daab4
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: DimDate.WeekOfYear
+
+		annotation SummarizationSetBy = User
+
+	column MonthlyTargetDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f6ff223-a38c-48c5-b8fc-7776e6fb0229
+		sourceLineageTag: af6a696a-c1ff-4665-82a2-fa8f64a164c6
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: MonthlyTargetDays
+
+		annotation SummarizationSetBy = User
+
+	column ReliefRate
+		dataType: double
+		lineageTag: ba78f72f-fd7b-4f54-b114-e5bdcdc5cb17
+		sourceLineageTag: 17354ba5-c563-4644-be6b-11dfd7f9aea9
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: ReliefRate
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4a49dfa1-4a52-46dd-995b-3577317494c2
+		sourceLineageTag: cfaff479-fb74-41c4-9c3f-2da0ae49b0c3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column FiscalMonthName
+		dataType: string
+		lineageTag: cb32f261-5394-4432-a906-fcdd768aa022
+		sourceLineageTag: f2516130-4d90-4818-a8fe-6d7ee0640aa3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: FiscalMonthName
+		sortByColumn: FiscalMonth
+
+		annotation SummarizationSetBy = User
+
+	column Volumes_Budget
+		dataType: double
+		formatString: #,0
+		lineageTag: 47a773a7-9fde-4adb-9313-9dc079d3d0b5
+		sourceLineageTag: d042a743-17e8-43b5-bb69-5803234c90cf
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Volumes_Budget
+
+		annotation SummarizationSetBy = User
+
+	column 'Budget Index'
+		dataType: string
+		lineageTag: 91cdfbed-93f6-4956-b1ff-4a7f4fc3a1a4
+		sourceLineageTag: 3ce781a2-cfa3-4331-a59f-6f4c6e13e913
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Budget Index
+
+		annotation SummarizationSetBy = User
+
+	column 'Relief Coeficient'
+		dataType: double
+		lineageTag: 3587de7a-6a90-406e-b91a-5be3bbf92105
+		sourceLineageTag: 1d683bf1-e92e-4805-88d4-896f8659bc23
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Relief Coeficient
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition '2 - FA Budget' = entity
+		mode: directQuery
+		source
+			entityName: 2 - FA Budget
+			expressionSource: 'DirectQuery to AS - A&R TX - MUV'
+

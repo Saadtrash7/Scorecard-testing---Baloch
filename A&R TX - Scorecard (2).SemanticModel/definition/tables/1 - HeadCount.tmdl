@@ -1,0 +1,277 @@
+table '1 - HeadCount'
+	lineageTag: 3bc13b27-55a0-41ba-b4b4-cf460628b49b
+	sourceLineageTag: 959d6ff2-9fe7-4fdd-9eb7-e4472e186046
+
+	measure 'Headcount Avg' = EXTERNALMEASURE("Headcount Avg", DOUBLE, "DirectQuery to AS - A&R TX - Headcount")
+		formatString: #,0
+		lineageTag: a59eb79b-8158-4e80-bfad-cb9fa3bf538a
+		sourceLineageTag: c72707c4-557a-41c0-8a54-d452e183d56f
+		dataCategory: Uncategorized
+
+	measure 'Color Coding - HeadCount' = EXTERNALMEASURE("Color Coding - HeadCount", STRING, "DirectQuery to AS - A&R TX - Headcount")
+		lineageTag: 89ee045f-8305-421a-8dcf-1277bca8ebec
+		sourceLineageTag: 71fc37a5-daa9-42ea-8e56-08f86c49685f
+		dataCategory: Uncategorized
+
+	measure 'Headcount - Current' = EXTERNALMEASURE("Headcount - Current", DOUBLE, "DirectQuery to AS - A&R TX - Headcount")
+		formatString: 0
+		lineageTag: e9e2362a-59d9-40db-9738-6ad684467548
+		sourceLineageTag: ada030b4-2b14-4686-b05a-c4d2f00b9043
+		dataCategory: Uncategorized
+
+	measure PreviousHeadcount = EXTERNALMEASURE("PreviousHeadcount", DOUBLE, "DirectQuery to AS - A&R TX - Headcount")
+		formatString: 0
+		lineageTag: 5ce0f55d-422f-4490-9583-5c35689e3fd3
+		sourceLineageTag: 19a8787a-6431-4735-b5d0-3506c57b01b0
+		dataCategory: Uncategorized
+
+	measure 'Headcount - Last Month Available' = EXTERNALMEASURE("Headcount - Last Month Available", DOUBLE, "DirectQuery to AS - A&R TX - Headcount")
+		formatString: 0
+		lineageTag: e7485759-134d-4b47-9c8b-9b88257801ea
+		sourceLineageTag: cabe4ea6-a765-440b-bc5d-2e75233b6ca9
+		dataCategory: Uncategorized
+
+	measure 'Color Coding - HeadCount LMA' = EXTERNALMEASURE("Color Coding - HeadCount LMA", STRING, "DirectQuery to AS - A&R TX - Headcount")
+		lineageTag: 74bde3c8-d043-44bd-80c5-25b1a01efff4
+		sourceLineageTag: 78712946-8219-4e75-8f07-766704eaff19
+		dataCategory: Uncategorized
+
+	measure 'Headcount Performance 2' = ```
+			
+			    DIVIDE (
+			            [Headcount - Last Month Available],
+			            SUM( '2 - HeadCount_Budget'[HeadCount] )
+			    )
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: eda0eb0f-71dd-4f49-97e2-0746a86a440b
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Headcount - Displayed Month' = ```
+			
+			// VARIABLES TO SELECT THE LAST AVAILABLE WEEK OF THE HEADCOUNT. THE PURPOSE OF THIS METRIC IS TO DISPLAY HEADCOUNT EVEN WHEN A THERE ARE NOT AVAILABLE HEADCOUNT WEEKS IN THE CURRENT FILTER SELECTION.
+			
+			VAR MaxYear_HC_Available = MAX( '1 - HeadCount'[Year] ) // LAST AVAILABLE YEAR FROM THE HEADCOUNT TABLE.
+			VAR MaxMonth_HC_Available = MAX( '1 - HeadCount'[Month] ) // LAST AVAILABLE MONTH FROM THE HEADCOUNT TABLE.
+			VAR MaxWeek_HC_Available = CALCULATE( MAX( 'DimDate_JDE_Format'[WeekOfYear] ) , ALL('DimDate_JDE_Format'[WeekOfYear]),'DimDate_JDE_Format'[FiscalYear] = MaxYear_HC_Available, 'DimDate_JDE_Format'[FiscalMonth] = MaxMonth_HC_Available ) // CALCULATING THE LAST WEEK AVAILABLE OF HEADCOUNT, TO DO THIS, WE NEED TO CALCULATE FROM THE DATE DIMENSION.
+			
+			// VARIABLES TO CALCULATE THE MIN SELECTED WEEK, AND LAST SELECTED WEEK.
+			VAR MinSelectedWeek = MIN( 'DimDate_JDE_Format'[WeekOfYear] )
+			VAR MaxSelectedWeek = MAX( 'DimDate_JDE_Format'[WeekOfYear] )
+			
+			//FUNCTION TO DISPLAY THE LAST AVAILABLE WEEK WHEN IT IS NOT ON THE SELECTION RANGE.
+			VAR Week_To_Display = IF( MinSelectedWeek > MaxWeek_HC_Available || MaxSelectedWeek > MaxWeek_HC_Available, MaxWeek_HC_Available, MaxSelectedWeek ) 
+			
+			// CALCULATION OF THE LAST MONTH
+			VAR LastSelectedMonth = CALCULATE( MAX( 'DimDate_JDE_Format'[FiscalMonthName] ) , 'DimDate_JDE_Format'[WeekOfYear] = Week_To_Display )
+			 
+			RETURN
+			// MONTH CALCULATION
+			LastSelectedMonth
+			```
+		lineageTag: 5090c806-5609-4fdb-8daf-7234d7aaa459
+
+		changedProperty = Name
+
+	column Pillar
+		dataType: string
+		lineageTag: 25167448-34c7-45ed-8b80-9282f76993ba
+		sourceLineageTag: e7c1c9aa-6660-4eff-91a9-f5add9d4d696
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Pillar
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5054916f-a416-473f-a26e-8511f3de8e25
+		sourceLineageTag: e146cefe-9e35-4f7c-9e35-ebc50fc139e5
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Site
+		dataType: string
+		lineageTag: 7e85786f-378d-49c7-a3f5-37902548e415
+		sourceLineageTag: a21b9fec-029f-4ee5-98bb-3fb5a35c4fea
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = User
+
+	column 'Previous Month'
+		dataType: string
+		lineageTag: c641d858-0eb5-46ef-b789-da3add66359d
+		sourceLineageTag: b7065d96-977d-4507-b9f8-dc38729dda06
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Previous Month
+
+		annotation SummarizationSetBy = User
+
+	column 'Current Month'
+		dataType: string
+		lineageTag: 96594c32-163d-4c0e-9e87-8e52ecbd2577
+		sourceLineageTag: 8d8b4f37-f3cb-4877-a6ab-ebdba79e27dd
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Current Month
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: f0fe032c-9ceb-4d7f-a1e8-b92f15be47bc
+		sourceLineageTag: c25b180a-7f21-407e-a099-6eaa235ef2b9
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column WWID
+		dataType: string
+		lineageTag: 9d4929fb-3448-4205-8483-12565cc45205
+		sourceLineageTag: ec986383-f7d4-48b1-b65c-db036f359ce5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: WWID
+
+		annotation SummarizationSetBy = User
+
+	column 'First Name'
+		dataType: string
+		lineageTag: 9bbe643a-a948-4921-899c-594624139092
+		sourceLineageTag: e18916f2-a479-4b94-a60c-7a2a508dc253
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: First Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Last Name'
+		dataType: string
+		lineageTag: a202de05-cb87-4eb1-8755-1632eb7f0662
+		sourceLineageTag: 619a30df-34c1-43ef-8412-8ed36f41107d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Last Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Correct Type'
+		dataType: string
+		lineageTag: 92a6ef5a-d2e3-4e7c-b0e6-276320ec5782
+		sourceLineageTag: b05b97a9-2f5a-451e-b5f4-b9a3203b01d1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Correct Type
+
+		annotation SummarizationSetBy = User
+
+	column 'Correct Classification'
+		dataType: string
+		lineageTag: 0ea1436c-3af5-425a-81c1-da466687af16
+		sourceLineageTag: 7a1b0ec0-2f21-459b-96f9-f217acdeb387
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Correct Classification
+
+		annotation SummarizationSetBy = User
+
+	column Position
+		dataType: string
+		lineageTag: d55374c8-10f7-4b11-8b57-c56fb7c0fb5f
+		sourceLineageTag: cbf7b621-0124-4154-a1fe-16e734d8eb0a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = User
+
+	column HeadCount
+		dataType: double
+		lineageTag: f536efa4-37a7-4a7a-941f-b7c694ea97c9
+		sourceLineageTag: 49f563a2-90ff-46c6-8685-61eaad01e963
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: HeadCount
+
+		annotation SummarizationSetBy = User
+
+	column 'Correct CC Name'
+		dataType: string
+		lineageTag: 30813b06-6502-4f34-a789-6fa1f7185b81
+		sourceLineageTag: 5ecfe9cb-de60-4670-aeb0-9fccc0219ca4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Correct CC Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Cost Center'
+		dataType: string
+		lineageTag: 1a7f75a5-a777-4b6a-8c5a-86f91bcc7c48
+		sourceLineageTag: 60f758ef-69d0-4709-b6ba-9bfc70bf9087
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Cost Center
+
+		annotation SummarizationSetBy = User
+
+	column Department
+		dataType: string
+		lineageTag: cdc87a3d-1677-4920-bbac-775381270ae2
+		sourceLineageTag: 37a0ad6a-014c-4609-99a5-3e33041e6084
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = User
+
+	column Month_Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 514f5d12-1392-41fb-b504-06b2d8f46da2
+		sourceLineageTag: 7d3bed06-8859-422a-ba8b-1a11d83d3b61
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Month_Year
+
+		annotation SummarizationSetBy = User
+
+	column Index_Key
+		dataType: string
+		lineageTag: 194eadc3-8f1e-4841-9cae-39ddb93bc77c
+		sourceLineageTag: 11efc1e6-02d1-4d7b-a67b-05654417d2cb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Index_Key
+
+		annotation SummarizationSetBy = User
+
+	column Cycle/Month
+		dataType: string
+		lineageTag: ec5878a4-17fb-44a6-92fe-8d43a919b1ce
+		sourceLineageTag: 62810207-aa33-4a92-aec0-91ac843902a8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Cycle/Month
+
+		annotation SummarizationSetBy = User
+
+	partition '1 - HeadCount' = entity
+		mode: directQuery
+		source
+			entityName: 1 - HeadCount
+			expressionSource: 'DirectQuery to AS - A&R TX - Headcount'
+

@@ -1,0 +1,99 @@
+table '1-9 Yield Targets'
+	lineageTag: 0ccf76c9-b5eb-420b-8e08-dbb10d416f1e
+
+	measure 'Yield Target - Family' = ```
+			
+			// Measures that selects the yield target based on family, or overall.
+			    VAR FamilySelection = SELECTEDVALUE( 'CLASS_INDEX'[Family] )
+			RETURN
+			    IF( ISBLANK( FamilySelection ),
+			        MAX( '1-9 Yield Targets'[YieldTarget_Overall] ),
+			        SELECTEDVALUE( '1-9 Yield Targets'[YieldTarget_Fam] )
+			    )
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 - Measures
+		lineageTag: 06553341-e23b-422d-bd3b-46e455b4fd5e
+
+	measure 'Color Coding - Yield' = ```
+			
+			
+			 /*
+			    IF( [Yield] >= [Yield Target - Family],
+			            "#9CD49B",
+			            "#FF8C80"
+			    )
+			
+			*/
+			    
+			    IF([Yield_FromDashboard] < ( 0.98 * [Yield Target - Family] ),
+			        "#FF8C80",
+			        IF([Yield_FromDashboard] >= ( 0.98 * [Yield Target - Family] ) && [Yield_FromDashboard] <=( 1 * [Yield Target - Family] ),
+			            "#FFD966",
+			            "#9CD49B"
+			        )
+			    )
+			```
+		lineageTag: 78cd6658-db56-4971-907a-0363eaefd106
+
+	column Family
+		dataType: string
+		lineageTag: bb234e7f-f9b5-4ae8-abcd-0a9339d3c7e2
+		summarizeBy: none
+		sourceColumn: Family
+
+		annotation SummarizationSetBy = Automatic
+
+	column YieldTarget_Fam
+		dataType: double
+		formatString: 0.000
+		lineageTag: 56cdd498-2504-43f5-8b54-572348cf3516
+		summarizeBy: none
+		sourceColumn: YieldTarget_Fam
+
+		annotation SummarizationSetBy = Automatic
+
+	column YieldTarget_Overall
+		dataType: double
+		lineageTag: 6dcf0092-c675-433b-af65-b12d33c60c0e
+		summarizeBy: none
+		sourceColumn: YieldTarget_Overall
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition '1-9 Yield Targets' = m
+		mode: import
+		queryGroup: '1 - Finance & Reliability'
+		source =
+				/*
+				let
+				   Source = Excel.Workbook(Web.Contents("https://jnj.sharepoint.com/teams/RawMaterialAnalysis/Shared%20Documents/Tier%20Files/TARGETS.xlsx"), null, true),
+				    YIELD_TARGETS_Sheet = Source{[Item="YIELD_TARGETS",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(YIELD_TARGETS_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Family", type text}, {"YieldTarget_Fam", type number}, {"YieldTarget_Overall", type number}}),
+				    #"Appended Query" = Table.Combine({#"Changed Type", #"1-9 Yield Targets - Shell Fab"})
+				in
+				    #"Appended Query"
+				    */
+				
+				let
+				   Source = SharePoint.Files("https://jnj.sharepoint.com/teams/RawMaterialAnalysis", [ApiVersion = 15]),
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Name] = "TARGETS.xlsx")),
+				    #"TARGETS xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_KPI_Workspace/01_Operations_Master_Data/" = #"Filtered Rows"{[Name="TARGETS.xlsx",#"Folder Path"="https://jnj.sharepoint.com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_KPI_Workspace/01_Operations_Master_Data/"]}[Content],
+				    #"Imported Excel Workbook" = Excel.Workbook(#"TARGETS xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_KPI_Workspace/01_Operations_Master_Data/"),
+				    YIELD_TARGETS_Sheet = #"Imported Excel Workbook"{[Item="YIELD_TARGETS",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(YIELD_TARGETS_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Family", type text}, {"YieldTarget_Fam", type number}, {"YieldTarget_Overall", type number}}),
+				    #"Appended Query" = Table.Combine({#"Changed Type", #"1-9 Yield Targets - Shell Fab"})
+				in
+				    #"Appended Query"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

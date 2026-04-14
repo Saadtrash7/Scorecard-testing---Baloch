@@ -1,0 +1,346 @@
+table View_TX_BI_Defects
+	lineageTag: 44340cb9-c2e8-4720-8eac-bddccb1360ba
+	sourceLineageTag: 4a6e654e-f4a5-4709-9ff6-b326beaea84e
+
+	measure '01 - Defects Ref New' = EXTERNALMEASURE("01 - Defects Ref New", DOUBLE, "DirectQuery to AS - A&R TX - Yield")
+		formatString: #,0
+		lineageTag: 871ec55f-4024-4b60-8ad2-f907813efbc5
+		sourceLineageTag: d486e20c-fd3a-4c9d-a85a-371494abf995
+		dataCategory: Uncategorized
+
+	measure '1.1 - Defects Posititive Ref New' = EXTERNALMEASURE("1.1 - Defects Posititive Ref New", DOUBLE, "DirectQuery to AS - A&R TX - Yield")
+		formatString: #,0
+		lineageTag: 9ba4a052-64a4-48ef-975f-5de39364ae2a
+		sourceLineageTag: e3af05e9-daa7-496c-b578-883bb29dda67
+		dataCategory: Uncategorized
+
+	column Prod_Family
+		dataType: string
+		lineageTag: f1ee88c1-2697-4131-aab3-c684e01c2e59
+		sourceLineageTag: 6c004e5b-662c-413c-8039-d4a7cbd11842
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Prod_Family
+
+		annotation SummarizationSetBy = User
+
+	column Prod_Type
+		dataType: string
+		lineageTag: 13ca6697-ef78-4780-928d-a68eab3e841d
+		sourceLineageTag: 90c49a92-ace4-4157-8c0e-926193a1984f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Prod_Type
+
+		annotation SummarizationSetBy = User
+
+	column 'Reported Container'
+		dataType: string
+		lineageTag: dc252d80-ad9f-4f18-874a-c9f6117fd8ee
+		sourceLineageTag: e0c8ab49-67cd-4402-ae7d-546462ab1afe
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Reported Container
+
+		annotation SummarizationSetBy = User
+
+	column Product
+		dataType: string
+		lineageTag: 89fef5fc-e944-4457-bdc3-64734603a67b
+		sourceLineageTag: 06872083-d798-4fa7-84c5-2185bf9028a0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = User
+
+	column StartQty
+		dataType: double
+		formatString: #,0
+		lineageTag: 2c5146b6-7b4c-4e7e-966c-6feb13f42379
+		sourceLineageTag: 43268047-735e-4e9b-a21e-56b78f4d1d02
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: StartQty
+
+		annotation SummarizationSetBy = User
+
+	column ContainerQty
+		dataType: double
+		lineageTag: 58722d0b-5a1d-4e5a-aa3e-51bcd9f716d0
+		sourceLineageTag: 168d6b63-a9be-4133-8a93-73973f178f41
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: ContainerQty
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Operation
+		dataType: string
+		lineageTag: 4e541764-f8d7-434b-a38a-0b01f2aff688
+		sourceLineageTag: 2057dab3-6564-4ed1-bb20-fa4bf25031eb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Operation
+
+		annotation SummarizationSetBy = User
+
+	column WorkCenter
+		dataType: string
+		lineageTag: 5a4dfe6c-6ed3-48b8-88b2-221add5997bd
+		sourceLineageTag: 63026220-26b4-417c-9484-1e4fa4d55543
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: WorkCenter
+
+		annotation SummarizationSetBy = User
+
+	column DefTxnDate
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 65785817-fa93-42b4-8c0e-355d48ea5718
+		sourceLineageTag: 3537ef0b-d73d-4f11-9af9-bbb6ec4be33f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: DefTxnDate
+
+		variation Variation
+			isDefault
+			relationship: 12d9c3f6-b196-4112-8705-e072fa933da2
+			defaultHierarchy: LocalDateTable_72bf5be2-dae9-4abd-8095-08d987d07fc8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'DefTxnDate - Relationship'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: fd1cd52d-cbcf-4dfd-b836-c9003b416d37
+		sourceLineageTag: c751048d-1088-4383-aae1-2adbc1b3ab51
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: DefTxnDate - Relationship
+
+		variation Variation
+			isDefault
+			relationship: 85e0b269-834c-4bbb-a988-bfe5bb3200dd
+			defaultHierarchy: LocalDateTable_ac662654-bb08-43b3-b0f3-f5ff7c884c70.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column DefectQty
+		dataType: double
+		formatString: #,0
+		lineageTag: 140ea699-a69f-46de-81e1-7e5e239d5e73
+		sourceLineageTag: 86399fc1-4cce-4416-ba6c-a126b4efc9d7
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: DefectQty
+
+		annotation SummarizationSetBy = User
+
+	column Defects_Positive
+		dataType: double
+		formatString: #,0
+		lineageTag: 3104b286-a6c4-4aa3-953d-a913f2c0d06f
+		sourceLineageTag: cc101241-e184-4360-9ebd-d352622034e3
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Defects_Positive
+
+		annotation SummarizationSetBy = User
+
+	column EmployeeName
+		dataType: string
+		lineageTag: d7e1fbec-1f1b-480e-9b55-bb52f21cafa7
+		sourceLineageTag: f489176b-1485-490d-9be6-a81dc4150195
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: EmployeeName
+
+		annotation SummarizationSetBy = User
+
+	column LossReasonName
+		dataType: string
+		lineageTag: d038707f-e3aa-4336-86a1-619e1fd0699e
+		sourceLineageTag: 71738255-1e43-48e9-beb7-524c7338f8aa
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: LossReasonName
+
+		annotation SummarizationSetBy = User
+
+	column LossReasonDescription
+		dataType: string
+		lineageTag: fe335bc2-8ed0-42e7-8337-f07201d167c7
+		sourceLineageTag: f0abb9ac-d87f-4426-ab70-b2055894f254
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: LossReasonDescription
+
+		annotation SummarizationSetBy = User
+
+	column Comments
+		dataType: string
+		lineageTag: 1af5fd73-fef6-4580-8f60-3c1ca0589666
+		sourceLineageTag: e6922289-cd3a-4c22-9162-efd7a71b4a5f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Comments
+
+		annotation SummarizationSetBy = User
+
+	column Workflow
+		dataType: string
+		lineageTag: 24f9d60d-fbe4-496e-9493-389cfa3685a2
+		sourceLineageTag: 69c2ebe3-d11d-4904-abe6-ceead1655a97
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Workflow
+
+		annotation SummarizationSetBy = User
+
+	column BonusReasonName
+		dataType: string
+		lineageTag: 81445ef6-2747-4e0e-998f-951966f03c97
+		sourceLineageTag: b7cf3669-1b3f-45b8-9945-88f721849f1b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: BonusReasonName
+
+		annotation SummarizationSetBy = User
+
+	column Description
+		dataType: string
+		lineageTag: ba43f353-fd66-42f9-8b63-2a754a87879f
+		sourceLineageTag: b4a83953-57d2-4340-9204-1945e34d779e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = User
+
+	column 'MES System'
+		dataType: string
+		lineageTag: 5d2bd276-1f24-4cfd-a4cf-f8890788b18f
+		sourceLineageTag: 8abaccdd-d8a8-47ff-a444-200b12c292bc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: MES System
+
+		annotation SummarizationSetBy = User
+
+	column Family
+		dataType: string
+		lineageTag: 3078df65-08e7-4e9c-9dea-ae4b43d7724b
+		sourceLineageTag: 9604e54a-7fb7-4861-8982-9a9e0553a7fc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Family
+
+		annotation SummarizationSetBy = User
+
+	column ProductType
+		dataType: string
+		lineageTag: 2c6f54a4-f581-4b58-8386-b2b39b28f61d
+		sourceLineageTag: e7a9aab5-1bc1-4d1d-956d-54bca627c417
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: ProductType
+
+		annotation SummarizationSetBy = User
+
+	column 'Completion Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1ab231b3-92b9-40eb-8668-33caf494ceec
+		sourceLineageTag: 7da015bd-f3e0-4a13-8221-5e50e5727148
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Completion Date
+
+		variation Variation
+			isDefault
+			relationship: de5867ec-bbd2-4e18-9465-9af410b31336
+			defaultHierarchy: LocalDateTable_aa7e67d1-9d47-4b90-91a8-eaed666badea.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Completion Date - Relationship'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cebafbd8-6072-4630-b2fd-6cdb2bbf1abd
+		sourceLineageTag: dcf4f34d-98d8-44ec-b308-fa863ea1f732
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Completion Date - Relationship
+
+		annotation SummarizationSetBy = User
+
+	column 'Final Container'
+		dataType: string
+		lineageTag: adac6a22-cf3d-43c6-842d-36b67bce419b
+		sourceLineageTag: a2b73854-b3e3-488c-8381-2297fe64cb4a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Final Container
+
+		annotation SummarizationSetBy = User
+
+	column 'Container Type'
+		dataType: string
+		lineageTag: 9c7e8da9-4baf-4335-abee-771b2df46560
+		sourceLineageTag: 8ef17ef4-d3ff-4444-b2dc-ef649f385683
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Container Type
+
+		annotation SummarizationSetBy = User
+
+	column PrimaryContainerValue
+		dataType: string
+		lineageTag: f7d4960d-3007-49fc-9eb9-2cddfae3bcac
+		sourceLineageTag: a310e3ba-8f68-45f6-93e6-5a6a8831fb10
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: PrimaryContainerValue
+
+		annotation SummarizationSetBy = User
+
+	column Container_Second
+		dataType: string
+		lineageTag: 7e69641f-1f3c-472b-b46f-e692105f9fa9
+		sourceLineageTag: f41091b3-632f-40cc-ae8e-25b61561d56f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Container_Second
+
+		annotation SummarizationSetBy = User
+
+	column AttributeName
+		dataType: string
+		lineageTag: a87a8dff-49ad-48ff-9337-481df5fae9a5
+		sourceLineageTag: 34d1b955-eb61-402e-a0e9-cafd30985e73
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: AttributeName
+
+		annotation SummarizationSetBy = User
+
+	column 'Product New'
+		dataType: string
+		lineageTag: 2f4f6be5-db33-48e2-9f6a-b203843b3e96
+		sourceLineageTag: 5d143176-9321-460f-8226-0a867e780943
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Product New
+
+		annotation SummarizationSetBy = User
+
+	partition View_TX_BI_Defects = entity
+		mode: directQuery
+		source
+			entityName: View_TX_BI_Defects
+			expressionSource: 'DirectQuery to AS - A&R TX - Yield'
+

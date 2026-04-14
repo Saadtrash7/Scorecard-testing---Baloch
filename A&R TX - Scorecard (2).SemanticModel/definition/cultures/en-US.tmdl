@@ -1,0 +1,6729 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "3.5.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "budget_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "BudgetTypes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "budget type": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "BudgetTypes": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "budget category": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "budget genre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "budget manner": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "budget variety": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "budget brand": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "budget class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "budget kind": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "budget style": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "budget form": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "budget grouping": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "budget_type.budget_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "BudgetTypes",
+			          "ConceptualProperty": "BudgetType"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "budget type": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "budget type name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "BudgetType": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "budget category": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "budget genre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "budget manner": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "budget variety": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "budget brand": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "budget class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "budget kind": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "budget style": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "budget form": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "budget grouping": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "Budget": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ],
+			      "NameType": "Name"
+			    },
+			    "budget_type.budget_index": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "BudgetTypes",
+			          "ConceptualProperty": "BudgetIndex"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "budget index": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "BudgetIndex": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "account index": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "cost index": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "finance index": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "budget directory": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "budget catalogue": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "budget catalog": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "budget guide": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "budget file": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "budget key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "budget table": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "1 - finished goods & leiden shell": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "1 finished goods & leiden shell": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell.container": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "ConceptualProperty": "Container"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "container": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ampule": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "vessel": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "flask": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "ampoule": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "bottle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "basin": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "washbasin": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "bowl": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "dish": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell.category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "ConceptualProperty": "Category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "category": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "classification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "grouping": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "kind": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell.status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "ConceptualProperty": "Status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "status": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "importance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "prestige": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "prominence": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "condition": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "grade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "level": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "position": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell.product_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "ConceptualProperty": "ProductName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "product name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ProductName": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "product": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "artifact": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "product nickname": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "product title": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "product label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "product tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "item": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "merchandise": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "produce": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "artifact name": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "item name": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell.item_description": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "ConceptualProperty": "Item Description"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "item description": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "description": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "item appearance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "item descriptor": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "item explanation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "item specification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "appearance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "descriptor": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "explanation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "specification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "item account": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "item overview": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell.order_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "ConceptualProperty": "Order Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "order date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "order moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "order period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.order_date.variation.date_hierarchy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Order Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "order date hierarchy": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date hierarchy": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.order_date.variation.date_hierarchy.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Order Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "order year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "order date year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "order date yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "order yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "order moment year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "order period year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.order_date.variation.date_hierarchy.quarter": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Order Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Quarter"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "order quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "order date quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "order date qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.846
+			          }
+			        },
+			        {
+			          "order qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.833
+			          }
+			        },
+			        {
+			          "qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.818
+			          }
+			        },
+			        {
+			          "order moment quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "order period quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.order_date.variation.date_hierarchy.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Order Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "order month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "order date month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "order date mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "order mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "order moment month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "order period month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.order_date.variation.date_hierarchy.day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Order Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "order day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "order date day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "order moment day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "order period day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.v1___Output1__output": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "ConceptualProperty": "1 - Output"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "1 - output": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "1 output": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "output": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "1 - production": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "1 - productivity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "1 production": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "1 productivity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "1 - yield": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "1 - harvest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "1 - crop": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "production": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "productivity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "1 yield": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell.completion_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "ConceptualProperty": "Completion Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "completion date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "completion moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "completion period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.completion_date.variation.date_hierarchy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Completion Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "completion date hierarchy": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date hierarchy": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Completion Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "completion year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion date year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion date yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "completion yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "completion moment year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "completion period year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.quarter": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Completion Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Quarter"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "completion quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion date quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion date qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.846
+			          }
+			        },
+			        {
+			          "completion qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.833
+			          }
+			        },
+			        {
+			          "qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.818
+			          }
+			        },
+			        {
+			          "completion moment quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "completion period quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Completion Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "completion month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion date month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion date mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "completion mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "completion moment month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "completion period month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Completion Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "completion day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion date day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion moment day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "completion period day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.completion_date__relationship": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "ConceptualProperty": "Completion Date - Relationship"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "completion date - relationship": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "completion date relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "date relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "completion moment - relationship": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "completion moment relationship": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "moment relationship": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "completion period - relationship": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "completion period relationship": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "period relationship": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "completion date - association": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "completion date - connection": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "completion date - affiliation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "completion date - rapport": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Completion Date - Relationship",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "completion date hierarchy - relationship": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date hierarchy": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "completion date hierarchy relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "hierarchy relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "date hierarchy relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Completion Date - Relationship",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "completion year - relationship": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion date - relationship year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion year relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "year relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "completion date relationship year": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "relationship year": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "date relationship year": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "completion date - relationship yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "completion date relationship yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "date relationship yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "relationship yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "completion moment - relationship year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "completion yr - relationship": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "completion moment relationship year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "completion yr relationship": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "moment relationship year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.quarter": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Completion Date - Relationship",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Quarter"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "completion quarter - relationship": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion date - relationship quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion quarter relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "quarter relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "completion date relationship quarter": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "relationship quarter": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "date relationship quarter": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "completion date - relationship qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.867
+			          }
+			        },
+			        {
+			          "completion date relationship qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.857
+			          }
+			        },
+			        {
+			          "date relationship qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.846
+			          }
+			        },
+			        {
+			          "relationship qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.833
+			          }
+			        },
+			        {
+			          "qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.818
+			          }
+			        },
+			        {
+			          "completion qtr - relationship": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.686
+			          }
+			        },
+			        {
+			          "completion qtr relationship": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.677
+			          }
+			        },
+			        {
+			          "qtr relationship": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.667
+			          }
+			        },
+			        {
+			          "completion moment - relationship quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "completion moment relationship quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Completion Date - Relationship",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "completion month - relationship": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion date - relationship month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion month relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "month relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "completion date relationship month": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "relationship month": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "date relationship month": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "completion date - relationship mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "completion date relationship mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "date relationship mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "relationship mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "completion moment - relationship month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "completion mth - relationship": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "completion moment relationship month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "completion mth relationship": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "moment relationship month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "VariationSource": "Completion Date - Relationship",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "completion day - relationship": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion date - relationship day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "completion day relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "day relationship": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "completion date relationship day": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "relationship day": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "date relationship day": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "completion moment - relationship day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "completion moment relationship day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "moment relationship day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "completion period - relationship day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "completion period relationship day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "period relationship day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "completion day - association": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "completion day - connection": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "completion day - affiliation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "completion day - rapport": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "finished_goods__leiden_shell.color_coding_volume": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "ConceptualProperty": "Color Coding - FG - BUDG"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "color coding volume": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "volume": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "coding volume": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "color coding capacity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "color coding size": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "color coding bulk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "coding capacity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "coding size": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "coding bulk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "color coding tome": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "capacity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "size": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "bulk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-2 - Ops Budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2 - ops budget": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "2 - op budget": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "2 ops budget": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "2 op budget": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.7566
+			          }
+			        },
+			        {
+			          "ops budget": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "op budget": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.7566
+			          }
+			        },
+			        {
+			          "2 - op account": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "2 - op cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "2 - op finance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "2 op account": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "2 op cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "2 op finance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "op account": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "op cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "op finance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget.family": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-2 - Ops Budget",
+			          "ConceptualProperty": "Family"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "family": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "domestic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "household": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "personal": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "intimate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "private": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "clan": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "person": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "kinfolk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget.subclass": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-2 - Ops Budget",
+			          "ConceptualProperty": "Subclass"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "subclass": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget.sku": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-2 - Ops Budget",
+			          "ConceptualProperty": "SKU"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sku": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget.manu_family": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-2 - Ops Budget",
+			          "ConceptualProperty": "Manu Family"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "manu family": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "manu clan": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "manu person": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "manu kinfolk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "manu dynasty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.451
+			          }
+			        },
+			        {
+			          "manu lineage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.451
+			          }
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-2 - Ops Budget",
+			          "ConceptualProperty": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "v2___Ops_Budget2__ops_budget.budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-2 - Ops Budget",
+			          "ConceptualProperty": "Budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "budget": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "account": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "finance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget.fiscal_month_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-2 - Ops Budget",
+			          "ConceptualProperty": "FiscalMonthName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fiscal month name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "FiscalMonthName": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "fiscal month nickname": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "fiscal month title": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "fiscal month label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "fiscal month tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "fisc month name": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.615
+			          }
+			        },
+			        {
+			          "fiscal mth name": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget.fiscal_month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-2 - Ops Budget",
+			          "ConceptualProperty": "FiscalMonth"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fiscal month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "FiscalMonth": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "fiscal mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "fisc month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget.value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-2 - Ops Budget",
+			          "ConceptualProperty": "Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "value": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "charge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "importance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "significance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "usefulness": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "consequence": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "use": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget.relief_budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-2 - Ops Budget",
+			          "ConceptualProperty": "Relief Budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "relief budget": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "relief account": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "relief cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "relief finance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "Absorption Target ($)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "v3___Relief3__relief": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-3 - Relief"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "3 - relief": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "3 relief": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "relief": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "3 - liberation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "3 liberation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "3 - respite": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "3 - release": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "3 - reprieve": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "3 - break": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "3 - help": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "liberation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "3 respite": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "3 release": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "v3___Relief3__relief.year_month_week_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-3 - Relief",
+			          "ConceptualProperty": "YearMonthWeekId"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "year month week id": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "YearMonthWeekId": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "month week": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "year month week": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "week id": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "month week id": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "year month week identification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "year month week identity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "year month week identifier": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "month week identification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "month week identity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "month week identifier": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "week identification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "week identity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "week identifier": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "year month week credential": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        }
+			      ]
+			    },
+			    "v3___Relief3__relief.relief_amount": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-3 - Relief",
+			          "ConceptualProperty": "Relief Amount"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "relief amount": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "relief quantity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "relief volume": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "relief expanse": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "relief extent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "relief sum": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "relief total": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "relief aggregate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "table2__dimdate.fiscalmonthname": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "2 - DimDate",
+			          "ConceptualProperty": "FiscalMonthName"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table2__dimdate.weekofyear": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "2 - DimDate",
+			          "ConceptualProperty": "WeekOfYear"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table12__ops_budget.volumes_budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-2 - Ops Budget",
+			          "ConceptualProperty": "Volumes Budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Production Target (Units)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table12__ops_budget.qa_releases_budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-2 - Ops Budget",
+			          "ConceptualProperty": "QA Releases Budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Released Target (Units)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table13__relief.relief_performance__budg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-3 - Relief",
+			          "ConceptualProperty": "Relief Performance - BUDG"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Actual vs Target (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table112__qa_releases.absolute_qa_released_measure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-12 - QA Releases",
+			          "ConceptualProperty": "Absolute QA Released Measure"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Finished Devices Released (Units)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table112__qa_releases.qa_volume_performance__budg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-12 - QA Releases",
+			          "ConceptualProperty": "QA Volume Performance - BUDG"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "FDR Performance (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table11__finished_goods__leiden_shells.volume_performance__budg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells",
+			          "ConceptualProperty": "Volume Performance - BUDG"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "FDP Performance (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table5__weekly_headcount__otif.otif_target": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "5 - Weekly Headcount & OTIF",
+			          "ConceptualProperty": "OTIF Target"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "OTIF Target (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table5__weekly_headcount__otif.weekly_otifa": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "5 - Weekly Headcount & OTIF",
+			          "ConceptualProperty": "Weekly OTIF-A"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Weekly OTIF-A (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table5__weekly_headcount__otif.weekly_headcount": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "5 - Weekly Headcount & OTIF",
+			          "ConceptualProperty": "Weekly Headcount"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Weekly Headcount (Heads)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table14__backorder_plan.backorder_target": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-4 - BackOrder (Plan)",
+			          "ConceptualProperty": "Backorder Target"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Backorder Target": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table14__backorder_plan.current_backorder_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-4 - BackOrder (Plan)",
+			          "ConceptualProperty": "Current Backorder Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Backorder Value ($)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table14__backorder_plan.current_backorder_units": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-4 - BackOrder (Plan)",
+			          "ConceptualProperty": "Current Backorder Units"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Backorder (Units)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table14__backorder_plan.backorder_sku": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-4 - BackOrder (Plan)",
+			          "ConceptualProperty": "Backorder SKU"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Backorder SKU's": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table15__inventoryplan.inventory_target2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-5 - Inventory(Plan)",
+			          "ConceptualProperty": "Inventory Target2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Inventory Target FG (Units)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table19_yield_targets.yield_target__family": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1-9 Yield Targets",
+			          "ConceptualProperty": "Yield Target - Family"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yield Target (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table1__13__yield.yield_fromdashboard": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1 - 13 - Yield",
+			          "ConceptualProperty": "Yield_FromDashboard"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yield (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Yield": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table4__linearity_report_shell_fab.equipmentno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "4 - Linearity Report (Shell Fab)",
+			          "ConceptualProperty": "EquipmentNo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Equipment": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table4__linearity_report_shell_fab.yield_target__shell_fab": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "4 - Linearity Report (Shell Fab)",
+			          "ConceptualProperty": "Yield Target - Shell Fab"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yield Target (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table4__linearity_report_shell_fab.yield__shell_fab": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "4 - Linearity Report (Shell Fab)",
+			          "ConceptualProperty": "Yield - Shell Fab"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yield": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table1__headcount.headcount__last_month_available_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1 - HeadCount",
+			          "ConceptualProperty": "Headcount - Last Month Available"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Monthly Headcount (Heads)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table1__headcount.headcount_performance_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1 - HeadCount",
+			          "ConceptualProperty": "Headcount Performance 2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Headcount Performance (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimdate_jde_format.fiscalmonthname": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimDate_JDE_Format",
+			          "ConceptualProperty": "FiscalMonthName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fiscal Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimdate_jde_format.weekofyear": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimDate_JDE_Format",
+			          "ConceptualProperty": "WeekOfYear"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Week": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "date_parameters__numeric.date_parameters__numeric": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Date Parameters - Numeric",
+			          "ConceptualProperty": "Date Parameters - Numeric"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dimdate_jde_format.fiscalmonth": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimDate_JDE_Format",
+			          "ConceptualProperty": "FiscalMonth"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fiscal Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "make_actions.tooltip": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "MAKE_Actions",
+			          "ConceptualProperty": "Tooltip"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hover Over": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table5__weekly_headcount__otif.weekly_headcount__target": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "5 - Weekly Headcount & OTIF",
+			          "ConceptualProperty": "Weekly Headcount - Target"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Target (Heads)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table1__muv.ytd_bp": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1 - MUV",
+			          "ConceptualProperty": "YTD BP"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "MUV Target ($)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table1__muv.ytd_actual": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1 - MUV",
+			          "ConceptualProperty": "YTD Actual"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "MUV Actuals ($)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table1__muv.ytd_variance": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "1 - MUV",
+			          "ConceptualProperty": "YTD (Variance)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Actuals vs Targets ($)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "v3___Relief3__relief_has_year_month_week_id": {
+			      "Binding": {
+			        "ConceptualEntity": "1-3 - Relief"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v3___Relief3__relief": {
+			          "Target": {
+			            "Entity": "v3___Relief3__relief"
+			          }
+			        },
+			        "v3___Relief3__relief.year_month_week_id": {
+			          "Target": {
+			            "Entity": "v3___Relief3__relief.year_month_week_id"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v3___Relief3__relief"
+			            },
+			            "Object": {
+			              "Role": "v3___Relief3__relief.year_month_week_id"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing3__reliefs_have_year_month_week_ids"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_relief_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.relief_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.relief_budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.relief_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_relief_budget"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_relief_rate": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.relief_rate": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.relief_rate"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.relief_rate"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_relief_rates"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_volumes_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.volumes_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.volumes_budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.volumes_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_volumes_budgets"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_factor_for_weekly_target": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.factor_for_weekly_target": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.factor_for_weekly_target"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.factor_for_weekly_target"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_factor_for_weekly_target"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_week_of_year": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.week_of_year": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.week_of_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.week_of_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_week_of_year"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_value": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.value": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.value"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.value"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_values"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_fiscal_month": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.fiscal_month": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.fiscal_month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.fiscal_month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_fiscal_months"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_fiscal_month_name": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.fiscal_month_name": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.fiscal_month_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.fiscal_month_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_fiscal_month_names"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_year": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.year": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_years"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_MPS_relief_rate": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.MPS_relief_rate": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.MPS_relief_rate"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.MPS_relief_rate"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_MPS_relief_rates"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_total": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.total": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.total"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.total"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_totals"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_manu_family": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.manu_family": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.manu_family"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.manu_family"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_manu_families"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_sku": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.sku": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.sku"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_skus"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_subclass": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.subclass": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.subclass"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.subclass"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_subclasses"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_family": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "v2___Ops_Budget2__ops_budget.family": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget.family"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget.family"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_families"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_schedule_attainment": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.schedule_attainment": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.schedule_attainment"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.schedule_attainment"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_schedule_attainment"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_color_coding__LE": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.color_coding__LE": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.color_coding__LE"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.color_coding__LE"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_color_coding__LE"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_color_coding_volume": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.color_coding_volume": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.color_coding_volume"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.color_coding_volume"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_color_coding_volume"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_fiscal_year": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.fiscal_year": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.fiscal_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.fiscal_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_fiscal_years"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_fiscal_month_name": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.fiscal_month_name": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.fiscal_month_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.fiscal_month_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_fiscal_month_names"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_fiscal_month": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.fiscal_month": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.fiscal_month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.fiscal_month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_fiscal_months"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_week_of_year": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.week_of_year": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.week_of_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.week_of_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_week_of_year"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_completion_date__relationship": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.completion_date__relationship": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date__relationship"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.completion_date__relationship"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_completion_date__relationships"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_location": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.location": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.location"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.location"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_locations"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_planner": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.planner": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.planner"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.planner"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_planners"
+			        },
+			        {
+			          "Verb": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.planner"
+			            },
+			            "Verbs": [
+			              {
+			                "plan": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.75,
+			          "ID": "planners_plan_1__finished_goods__leiden_shells"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.planner"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "planners_have_1__finished_goods__leiden_shells"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_business_unit": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.business_unit": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.business_unit"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.business_unit"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_business_units"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_completion_date": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.completion_date": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.completion_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_completion_dates"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_transaction_quantity": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.transaction_quantity": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.transaction_quantity"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.transaction_quantity"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_transaction_quantities"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_v1___Output1__output": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.v1___Output1__output": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.v1___Output1__output"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.v1___Output1__output"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_1__outputs"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_quantity_ordered": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.quantity_ordered": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.quantity_ordered"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.quantity_ordered"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_quantity_ordered"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_order_date": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.order_date": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.order_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.order_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_order_dates"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_item_description": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.item_description": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.item_description"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.item_description"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_item_descriptions"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_product_name": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.product_name": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.product_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.product_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_product_names"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_status": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.status": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.status"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.status"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_statuses"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_type": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.type": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.type"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.type"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_types"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_category": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.category": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.category"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.category"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_categories"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_JDE_class": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.JDE_class": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.JDE_class"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.JDE_class"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_JDE_classes"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_product_type": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.product_type": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.product_type"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.product_type"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_product_types"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_family": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.family": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.family"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.family"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_families"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_container": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.container": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.container"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.container"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_containers"
+			        },
+			        {
+			          "Verb": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.container"
+			            },
+			            "Verbs": [
+			              {
+			                "contain": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.75,
+			          "ID": "containers_contain_1__finished_goods__leiden_shells"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.container"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "containers_have_1__finished_goods__leiden_shells"
+			        }
+			      ]
+			    },
+			    "budget_type_has_budget_index": {
+			      "Binding": {
+			        "ConceptualEntity": "BudgetTypes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "budget_type": {
+			          "Target": {
+			            "Entity": "budget_type"
+			          }
+			        },
+			        "budget_type.budget_index": {
+			          "Target": {
+			            "Entity": "budget_type.budget_index"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "budget_type"
+			            },
+			            "Object": {
+			              "Role": "budget_type.budget_index"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budget_types_have_budget_indices"
+			        }
+			      ]
+			    },
+			    "budget_type_has_budget_type": {
+			      "Binding": {
+			        "ConceptualEntity": "BudgetTypes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "budget_type": {
+			          "Target": {
+			            "Entity": "budget_type"
+			          }
+			        },
+			        "budget_type.budget_type": {
+			          "Target": {
+			            "Entity": "budget_type.budget_type"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "budget_type"
+			            },
+			            "Object": {
+			              "Role": "budget_type.budget_type"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budget_types_have_budget_types"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "budget_type"
+			            },
+			            "Name": {
+			              "Role": "budget_type.budget_type"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budget_types_are_names_IDs_of_budget_types"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_in_location": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.location": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.location"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "Where": {
+			          "Role": "finished_goods__leiden_shell.location"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.location"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_are_in_locations"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_is_ordered_on_order_date": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "finished_goods__leiden_shell.order_date": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.order_date"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "When": {
+			          "Role": "finished_goods__leiden_shell.order_date"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Verb": {
+			            "Verbs": [
+			              {
+			                "order": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.9,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_are_ordered_on_order_dates"
+			        }
+			      ]
+			    },
+			    "v3___Relief3__relief_has_relief_amount": {
+			      "Binding": {
+			        "ConceptualEntity": "1-3 - Relief"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v3___Relief3__relief": {
+			          "Target": {
+			            "Entity": "v3___Relief3__relief"
+			          }
+			        },
+			        "v3___Relief3__relief.relief_amount": {
+			          "Target": {
+			            "Entity": "v3___Relief3__relief.relief_amount"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v3___Relief3__relief"
+			            },
+			            "Object": {
+			              "Role": "v3___Relief3__relief.relief_amount"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing3__reliefs_have_relief_amounts"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_has_dim_year_month_week": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell"
+			          }
+			        },
+			        "dim_year_month_week": {
+			          "Target": {
+			            "Entity": "dim_year_month_week"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell"
+			            },
+			            "Object": {
+			              "Role": "dim_year_month_week"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing1__finished_goods__leiden_shells_have_dim_year_month_weeks"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_year_month_week"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_year_month_weeks_have_1__finished_goods__leiden_shells"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_dim_year_month_week": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "dim_year_month_week": {
+			          "Target": {
+			            "Entity": "dim_year_month_week"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "dim_year_month_week"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_dim_year_month_weeks"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_year_month_week"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_year_month_weeks_have_2__ops_budgets"
+			        }
+			      ]
+			    },
+			    "v2___Ops_Budget2__ops_budget_has_budget_type": {
+			      "Binding": {
+			        "ConceptualEntity": "1-2 - Ops Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v2___Ops_Budget2__ops_budget": {
+			          "Target": {
+			            "Entity": "v2___Ops_Budget2__ops_budget"
+			          }
+			        },
+			        "budget_type": {
+			          "Target": {
+			            "Entity": "budget_type"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            },
+			            "Object": {
+			              "Role": "budget_type"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing2__ops_budgets_have_budget_types"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "budget_type"
+			            },
+			            "Object": {
+			              "Role": "v2___Ops_Budget2__ops_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budget_types_have_2__ops_budgets"
+			        }
+			      ]
+			    },
+			    "v3___Relief3__relief_has_dim_year_month_week": {
+			      "Binding": {
+			        "ConceptualEntity": "1-3 - Relief"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "v3___Relief3__relief": {
+			          "Target": {
+			            "Entity": "v3___Relief3__relief"
+			          }
+			        },
+			        "dim_year_month_week": {
+			          "Target": {
+			            "Entity": "dim_year_month_week"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "v3___Relief3__relief"
+			            },
+			            "Object": {
+			              "Role": "dim_year_month_week"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing3__reliefs_have_dim_year_month_weeks"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_order_date_has_variation_date_hierarchy": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.order_date": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.order_date"
+			          }
+			        },
+			        "finished_goods__leiden_shell.order_date.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.order_date.variation.date_hierarchy"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.order_date"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.order_date.variation.date_hierarchy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "order_dates_have_order_date_hierarchies"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_order_date_variation_date_hierarchy_has_year": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.order_date.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.order_date.variation.date_hierarchy"
+			          }
+			        },
+			        "finished_goods__leiden_shell.order_date.variation.date_hierarchy.year": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.order_date.variation.date_hierarchy.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.order_date.variation.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.order_date.variation.date_hierarchy.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "order_date_hierarchies_have_order_years"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_order_date_variation_date_hierarchy_has_quarter": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.order_date.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.order_date.variation.date_hierarchy"
+			          }
+			        },
+			        "finished_goods__leiden_shell.order_date.variation.date_hierarchy.quarter": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.order_date.variation.date_hierarchy.quarter"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.order_date.variation.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.order_date.variation.date_hierarchy.quarter"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "order_date_hierarchies_have_order_quarters"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_order_date_variation_date_hierarchy_has_month": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.order_date.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.order_date.variation.date_hierarchy"
+			          }
+			        },
+			        "finished_goods__leiden_shell.order_date.variation.date_hierarchy.month": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.order_date.variation.date_hierarchy.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.order_date.variation.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.order_date.variation.date_hierarchy.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "order_date_hierarchies_have_order_months"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_order_date_variation_date_hierarchy_has_day": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.order_date.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.order_date.variation.date_hierarchy"
+			          }
+			        },
+			        "finished_goods__leiden_shell.order_date.variation.date_hierarchy.day": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.order_date.variation.date_hierarchy.day"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.order_date.variation.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.order_date.variation.date_hierarchy.day"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "order_date_hierarchies_have_order_days"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_completion_date_has_variation_date_hierarchy": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.completion_date": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date"
+			          }
+			        },
+			        "finished_goods__leiden_shell.completion_date.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.completion_date"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "completion_dates_have_completion_date_hierarchies"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_completion_date_variation_date_hierarchy_has_year": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.completion_date.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy"
+			          }
+			        },
+			        "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.year": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "completion_date_hierarchies_have_completion_years"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_completion_date_variation_date_hierarchy_has_quarter": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.completion_date.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy"
+			          }
+			        },
+			        "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.quarter": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.quarter"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.quarter"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "completion_date_hierarchies_have_completion_quarters"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_completion_date_variation_date_hierarchy_has_month": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.completion_date.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy"
+			          }
+			        },
+			        "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.month": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "completion_date_hierarchies_have_completion_months"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_completion_date_variation_date_hierarchy_has_day": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.completion_date.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy"
+			          }
+			        },
+			        "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.day": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.day"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.completion_date.variation.date_hierarchy.day"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "completion_date_hierarchies_have_completion_days"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_completion_date__relationship_has_variation_date_hierarchy": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.completion_date__relationship": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date__relationship"
+			          }
+			        },
+			        "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.completion_date__relationship"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "completion_date__relationships_have_completion_date_hierarchy__relationships"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_completion_date__relationship_variation_date_hierarchy_has_year": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy"
+			          }
+			        },
+			        "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.year": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "completion_date_hierarchy__relationships_have_completion_year__relationships"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_completion_date__relationship_variation_date_hierarchy_has_quarter": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy"
+			          }
+			        },
+			        "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.quarter": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.quarter"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.quarter"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "completion_date_hierarchy__relationships_have_completion_quarter__relationships"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_completion_date__relationship_variation_date_hierarchy_has_month": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy"
+			          }
+			        },
+			        "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.month": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "completion_date_hierarchy__relationships_have_completion_month__relationships"
+			        }
+			      ]
+			    },
+			    "finished_goods__leiden_shell_completion_date__relationship_variation_date_hierarchy_has_day": {
+			      "Binding": {
+			        "ConceptualEntity": "1-1 - Finished Goods & Leiden Shells"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy"
+			          }
+			        },
+			        "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.day": {
+			          "Target": {
+			            "Entity": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.day"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "finished_goods__leiden_shell.completion_date__relationship.variation.date_hierarchy.day"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "completion_date_hierarchy__relationships_have_completion_day__relationships"
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

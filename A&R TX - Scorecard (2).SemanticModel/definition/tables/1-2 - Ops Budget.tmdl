@@ -1,0 +1,334 @@
+table '1-2 - Ops Budget'
+	lineageTag: aa902fc3-3a7c-4b4f-875b-1fe8f98eebe9
+
+	measure 'Relief Budget' = ```
+			
+			    SUMX( '1-2 - Ops Budget', [Volumes_Budget] *'1-2 - Ops Budget'[ReliefRate]*'1-2 - Ops Budget'[Annualized_Rate] )// -- ORIGINAL CALCULATION
+			
+			
+			
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 - Measures
+		lineageTag: ecccef3b-a7ed-4bf0-bd5f-3fe2a0b613a3
+
+	measure 'Volumes Budget' = ```
+			
+			//SUMX( '1-2 - Ops Budget', [Volumes_Budget] *'1-2 - Ops Budget'[ReliefRate] )// -- ORIGINAL CALCULATION
+			
+			SUM( [Volumes_Budget] ) // SECOND ORIGINAL CALCULATION
+			
+			
+			```
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: a78af5b5-e470-4a58-acec-ecada106dbd9
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Volumes Budget - LSP' =
+			
+			//SUMX( '1-2 - Ops Budget', [Volumes_Budget] *'1-2 - Ops Budget'[ReliefRate] )// -- ORIGINAL CALCULATION
+			
+			CALCULATE( SUM( [Volumes_Budget] ), '1-2 - Ops Budget'[Budget] = "LSP", ALL('BudgetTypes'))
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: 74a87ff6-9109-4ff6-b7f4-b86f27c55185
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Volumes Plan Comparison' = ```
+			
+			    DIVIDE(
+			        [Volumes Budget - LSP],
+			        [Volumes Budget]
+			    )
+			```
+		formatString: 0%;-0%;0%
+		displayFolder: 1 - Measures
+		lineageTag: 3d078f19-2298-4569-8e0b-2658edac762f
+
+	measure 'Color Coding - V Plan Comparison' = ```
+			
+			    /*IF( [Plan Comparison] >= 1,
+			        "#9CD49B",
+			        "#FF8C80"
+			    )*/
+			
+			-- Green, yellow and red color coding.
+			        IF( [Volumes Plan Comparison] >= 1,
+			        "#9CD49B",
+			        IF( [Volumes Plan Comparison] >= .98 && [Volumes Plan Comparison] < 1,
+			                "#FFD966",
+			                "#FF8C80"
+			        )
+			
+			    )
+			```
+		displayFolder: 3 - Format
+		lineageTag: e3cc6e1a-8dfa-457d-8dc2-99dfc69ff20e
+
+	measure 'QA Releases Budget' =
+			
+			
+			// Substract 2 Target Days to the Target to display accurate the Release GAP
+			/*
+			    // Original Measure to substract 2 Target Days to the Target to display accurate the Release GAP
+			
+			SUM( [QA Releases Budget - Column] ) - [Special Orders Output]
+			*/
+			
+			// New QA Releases Target without the 2 lag days:
+			
+			[Volumes Budget] - [Special Orders Output]
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: dcf451a7-cab3-402b-9ece-d36c207f00f4
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Max Date' = ```
+			
+			 VAR DateMax = MAX(DimDate_JDE_Format[Date]) - 1
+			 VAR HalfDayTarget = CALCULATE( [QA Releases Budget], 'DimDate_JDE_Format'[Date] = DateMax ) / 2
+			 RETURN
+			
+			CALCULATE( [QA Releases Budget], 'DimDate_JDE_Format'[Date] = DateMax )
+			```
+		displayFolder: 1 - Measures
+		lineageTag: 9395200f-0547-4847-9af2-af250ae77b09
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Family
+		dataType: string
+		lineageTag: 8e8ff495-7448-4cf2-9800-ee843ae59057
+		summarizeBy: none
+		sourceColumn: Family
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subclass
+		dataType: string
+		lineageTag: 2a82a6d8-6f42-4d52-af44-5b4c5e82c51d
+		summarizeBy: none
+		sourceColumn: Subclass
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: de8ed632-a886-4411-98d4-1e6084c6d9b5
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manu Family'
+		dataType: string
+		lineageTag: 733d974e-1f19-4637-820d-9cd077a12b28
+		summarizeBy: none
+		sourceColumn: Manu Family
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f276c82-8b7c-49cf-836c-5aac4d30ffa9
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Budget
+		dataType: string
+		lineageTag: 344d6aaa-20a7-488b-ae82-f9e7534dfc5d
+		summarizeBy: none
+		sourceColumn: Budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalMonthName
+		dataType: string
+		lineageTag: acf31407-0a51-4778-bc79-414ef89652ec
+		summarizeBy: none
+		sourceColumn: FiscalMonthName
+		sortByColumn: FiscalMonth
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: adf2a49b-8bcc-46b0-95b6-76e330a9159d
+		summarizeBy: sum
+		sourceColumn: FiscalMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: 046d4c82-020a-495a-be0e-c590d4cade95
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReliefRate
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2f9b845f-76eb-4f9f-a3ca-469ff249eb35
+		summarizeBy: sum
+		sourceColumn: ReliefRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Annualized_Rate
+		dataType: string
+		lineageTag: ae5a87ea-0171-4524-bc54-47df3f2f8cb0
+		summarizeBy: none
+		sourceColumn: Annualized_Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e9661269-182e-44cd-8aa4-7d0f9abd741c
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'DimDate.WeekOfYear'
+		dataType: int64
+		formatString: 0
+		lineageTag: ae7c82e4-4110-4bea-8f9d-42260222d6f5
+		summarizeBy: sum
+		sourceColumn: DimDate.WeekOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyTargetDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 62e2bd1c-d65e-4ef0-8f27-3fdb35c2ebcf
+		summarizeBy: sum
+		sourceColumn: MonthlyTargetDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Volumes_Budget
+		dataType: double
+		lineageTag: 088939e7-c143-4ec7-bcc1-b7acdfac77cf
+		summarizeBy: sum
+		sourceColumn: Volumes_Budget
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Relief_Budget
+		dataType: double
+		lineageTag: 9369f4e0-2eee-4766-be33-cf181a94a679
+		summarizeBy: sum
+		sourceColumn: Relief_Budget
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Budget Index'
+		dataType: string
+		lineageTag: 91a8047f-1f6b-4ab8-8b51-3d5a1fb22ee5
+		summarizeBy: none
+		sourceColumn: Budget Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget Description' = ```
+			
+			    SWITCH(
+			        TRUE(),
+			        [Budget] = "LSP", "Latest Supply Plan",
+			        [Budget])
+			```
+		displayFolder: 2 - Calculated Columns
+		lineageTag: 67c0a308-3b99-40b8-87eb-09517d8803ed
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'QA Releases Budget - Column' = ```
+			
+			 // Column that calculates the QA releases, it has a lag of two days from the Latest Estimate.
+			    VAR Max_Date = TODAY()// Maximum Date for QA Target, which is Today.
+			    VAR Min_Date = TODAY() - 2// Minimum Date for QA Target, which is 2 days prior to Today.
+			    RETURN
+			
+			    IF( [Date] <= Max_Date && [Date] >= Min_Date, // All the dates in between will be 0, because of the 2 day lag.
+			        0, 
+			        '1-2 - Ops Budget'[Volumes Budget] )
+			```
+		formatString: #,0
+		displayFolder: 2 - Calculated Columns
+		lineageTag: 399fe783-b064-47c3-95c2-22b819c8c772
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	partition '1-2 - Ops Budget' = m
+		mode: import
+		queryGroup: '1 - Finance & Reliability'
+		source = ```
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"3b422568-1fb3-41db-8596-7807be8f722e" = Workspaces{[workspaceId="3b422568-1fb3-41db-8596-7807be8f722e"]}[Data],
+				    #"ba13407b-fd9a-4ea0-a25c-6bde1003d2d3" = #"3b422568-1fb3-41db-8596-7807be8f722e"{[dataflowId="ba13407b-fd9a-4ea0-a25c-6bde1003d2d3"]}[Data],
+				    #"Ops Budget_" = #"ba13407b-fd9a-4ea0-a25c-6bde1003d2d3"{[entity="Ops Budget",version=""]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(#"Ops Budget_",{"Total", "MPSReliefRate"}),
+				    #"Appended Query" = Table.Combine({#"Removed Columns", #"1-5 - Latest Estimate"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Appended Query",{{"Year", Int64.Type}, {"Value", type number}}),
+				    // Merged with the relief rate table, to get the relief rate for each SKU.
+				    #"Merged ReliefRate" = Table.NestedJoin(#"Changed Type", {"SKU", "Year", "Budget"}, ReliefRateTable, {"Item", "Year", "Budget"}, "ReliefRateTable", JoinKind.LeftOuter),
+				    #"Expanded ReliefRateTable" = Table.ExpandTableColumn(#"Merged ReliefRate", "ReliefRateTable", {"Relief Rate"}, {"ReliefRate"}),
+				    // It is merged to annualized rates. The purpose of this merge is to make the budgets equal to the actual production.
+				    #"Merged AnnualizedRates" = Table.NestedJoin(#"Expanded ReliefRateTable", {"Year", "FiscalMonthName", "Budget"}, AnnualizedRates, {"Year", "MonthName", "Budget"}, "AnnualizedRates", JoinKind.LeftOuter),
+				    #"Expanded AnnualizedRates" = Table.ExpandTableColumn(#"Merged AnnualizedRates", "AnnualizedRates", {"Annualized_Rate"}, {"Annualized_Rate"}),
+				    #"Replaced Null of Annualized Rates" = Table.ReplaceValue(#"Expanded AnnualizedRates",
+				each [Annualized_Rate],
+				each if [Family] = "Reclassification" then 1
+				else if [Annualized_Rate] = null then 1 
+				else [Annualized_Rate],
+				Replacer.ReplaceValue,{"Annualized_Rate"}),
+				    // Merged to the DimDate table to get the daily target.
+				    #"Merged DimDate" = Table.NestedJoin(#"Replaced Null of Annualized Rates", {"Year", "FiscalMonthName"}, DimDate_JDE_Format, {"FiscalYear", "FiscalMonthName"}, "Month-Year", JoinKind.LeftOuter),
+				    #"Expanded Month-Year1" = Table.ExpandTableColumn(#"Merged DimDate", "Month-Year", {"Date", "WeekOfYear", "MonthlyTargetDays", "FiscalMonth"}, {"Date", "DimDate.WeekOfYear", "MonthlyTargetDays","FiscalMonth"}),
+				    // Creation of volumes budget based on working days of the month. The monthly amount is divided by the total days.
+				    #"Added Volumes Budget" = Table.AddColumn(#"Expanded Month-Year1", "Volumes_Budget", each if [MonthlyTargetDays] = 0 then 0 else [Value]/([MonthlyTargetDays])),
+				    // This is the official relief amount of the budget.
+				    #"Added Relief Budget" = Table.AddColumn(#"Added Volumes Budget", "Relief_Budget", each [Volumes_Budget]*[ReliefRate]*[Annualized_Rate]),
+				    #"Changed Type ReliefRate" = Table.TransformColumnTypes(#"Added Relief Budget",{{"Volumes_Budget", type number}, {"Relief_Budget", type number}}),
+				    // Column to sort the budgets based on this index.
+				    #"Added Budget Index" = Table.AddColumn(#"Changed Type ReliefRate", "Budget Index", each if [Budget] = "BP" then 1
+				else if [Budget] = "JU" then 2
+				else if [Budget] = "NU" then 3
+				else  4)
+				in
+				    #"Added Budget Index"
+				```
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navigation
+

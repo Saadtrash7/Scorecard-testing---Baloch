@@ -1,0 +1,221 @@
+relationship 2e532343-fdb0-4cd5-8ca1-c2404b1ea591
+	joinOnDateBehavior: datePartOnly
+	fromColumn: '1-1 - Finished Goods & Leiden Shells'.'Order Date'
+	toColumn: LocalDateTable_86f4ba58-c34e-4d1e-8687-d8d273307e81.Date
+
+relationship 943ebf16-bf99-4bb8-8315-b948b24940fe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: '1-1 - Finished Goods & Leiden Shells'.'Completion Date'
+	toColumn: LocalDateTable_a9e37377-ba99-4b38-876e-d516fe4b95cd.Date
+
+relationship 08df8c6d-9ed1-4c69-bf72-d22daf5288cc
+	fromColumn: '1-2 - Ops Budget'.Budget
+	toColumn: BudgetTypes.BudgetType
+
+relationship AutoDetected_4231802a-7ef5-4403-8620-3a1da1e00c81
+	fromColumn: '1-1 - Finished Goods & Leiden Shells'.ProductName
+	toColumn: CLASS_INDEX.ProductName
+
+relationship AutoDetected_77128340-ca6d-4f07-b265-8c8ff125a833
+	fromColumn: '1-12 - QA Releases'.ProductName
+	toColumn: CLASS_INDEX.ProductName
+
+relationship 1884035a-f106-4a4a-b702-97c7a744d9b2
+	fromColumn: '1-2 - Ops Budget'.SKU
+	toColumn: CLASS_INDEX.ProductName
+
+relationship 3d5b393b-b269-43f9-bddf-739f3d5a0cea
+	crossFilteringBehavior: bothDirections
+	fromColumn: CLASS_INDEX.Family
+	toColumn: '1-9 Yield Targets'.Family
+
+relationship a29ad323-2067-47d0-b2f6-5ec548a5b00b
+	fromColumn: '1-2 - Ops Budget'.Date
+	toColumn: DimDate_JDE_Format.Date
+
+relationship 9e941ca0-e122-4738-99cd-f327a0614a57
+	fromColumn: '1-12 - QA Releases'.ReleaseDate
+	toColumn: DimDate_JDE_Format.Date
+
+relationship 4e81f829-db09-476b-8460-2a7c2a0beb5d
+	fromColumn: '1-3 - Relief'.'Date - For G/L'
+	toColumn: DimDate_JDE_Format.Date
+
+relationship c9d59d8e-fe6b-4886-9262-4934862ab914
+	fromColumn: '4 - Linearity Report (Shell Fab)'.IssueDateTime
+	toColumn: LocalDateTable_8aaea28b-7aa0-4d4e-8595-86083664f530.Date
+
+relationship 3cdee4c9-d0a2-43b9-9db5-c92729763c03
+	fromColumn: '4 - Linearity Report (Shell Fab)'.IssueDate
+	toColumn: LocalDateTable_78c2a2a5-7d70-4712-a3d9-b0cb80036dad.Date
+
+relationship 4d9f7484-6f93-4152-ab45-3aab2bd11d02
+	fromColumn: '4 - Linearity Report (Shell Fab)'.ManDate
+	toColumn: LocalDateTable_9069cf29-3d7a-4617-9c8f-a8eadc0c3c9a.Date
+
+relationship 48ed12bd-6059-4537-8599-e3e2d4d71114
+	fromColumn: '4 - Linearity Report (Shell Fab)'.'ManDate - Relationship'
+	toColumn: LocalDateTable_a3d5f91d-1c8c-4e4f-a6a2-828e82843d61.Date
+
+relationship d00ad531-c2ea-4f47-8ebe-858e18e18dfe
+	securityFilteringBehavior: none
+	fromColumn: '4 - Linearity Report (Shell Fab)'.'IssueDate - ShellFab Format'
+	toColumn: DimDate_JDE_Format.Date
+
+relationship 01ac481b-544c-4d89-8a74-dc8aee1bca9d
+	securityFilteringBehavior: none
+	fromColumn: '1-4 - BackOrder (Plan)'.'2nd Item Number'
+	toColumn: CLASS_INDEX.ProductName
+
+relationship fb9c0d66-5c22-46dc-be2b-0c315d92cc75
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate_JDE_Format.FirstDateFiscalMonth
+	toColumn: LocalDateTable_11faa27a-1fff-41f7-807d-f514a0444a6f.Date
+
+relationship e83b935d-f94d-4b58-af13-f9dd62716422
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate_JDE_Format.LastDateFiscalMonth
+	toColumn: LocalDateTable_b74cd82f-e34e-40ed-9768-2d763e740521.Date
+
+relationship cd1c2a18-783f-4da9-9061-8821e36eb666
+	crossFilteringBehavior: bothDirections
+	fromColumn: DimDate_JDE_Format.YearWeek
+	toColumn: '5 - Weekly Headcount & OTIF'.Year_Week
+
+relationship 1f288bfd-7311-4a1a-a1f7-5cd8d1e48851
+	fromColumn: '1-1 - Finished Goods & Leiden Shells'.'Completion Date - Relationship'
+	toColumn: DimDate_JDE_Format.Date
+
+relationship a7a6446b-037f-497a-a5b3-05609d45d985
+	joinOnDateBehavior: datePartOnly
+	fromColumn: '1-1 - Finished Goods & Leiden Shells'.'Completion Date - JDE Calendar'
+	toColumn: LocalDateTable_f0b3d09b-6039-466c-b7de-787cb174e0fa.Date
+
+relationship c8a897b8-7731-4882-8de0-6f9c24b4e3f2
+	fromColumn: '1 - 13 - Yield'.'Order Date'
+	toColumn: LocalDateTable_0e6580e8-d65e-42b6-a3ef-239600cbb2b2.Date
+
+relationship 4f9b331f-6af6-4a06-a19f-264386b11bc3
+	fromColumn: '1 - 13 - Yield'.'Completion Date - Relationship'
+	toColumn: LocalDateTable_5bb83e88-c6ac-4ddd-b33d-316b941e7348.Date
+
+relationship ddb1564b-04ac-4a6f-aac0-5914fe1c35b4
+	securityFilteringBehavior: none
+	fromColumn: '1 - 13 - Yield'.'Completion Date - Relationship'
+	toColumn: DimDate_JDE_Format.Date
+
+relationship b37d3ccd-fc0f-4901-9e5b-47bae5913d05
+	securityFilteringBehavior: none
+	fromColumn: '1 - 13 - Yield'.ProductName
+	toColumn: CLASS_INDEX.ProductName
+
+relationship 9b749987-d38e-44e5-8891-b91fd0dd5b71
+	fromColumn: '1-4 - BackOrder (Plan)'.'Date - Requested'
+	toColumn: LocalDateTable_f251272c-9f31-4bd4-b484-a104f6219767.Date
+
+relationship a961fa1e-4586-48a5-9235-e153d0c31e24
+	fromColumn: '1-4 - BackOrder (Plan)'.'Date - Order/Transaction'
+	toColumn: LocalDateTable_d9720234-e740-4a26-a50a-099827b1b0fe.Date
+
+relationship 677f077d-6821-49e5-a28e-52c5cfc02830
+	fromColumn: '1-4 - BackOrder (Plan)'.'Date - Actual Ship Date'
+	toColumn: LocalDateTable_2ca284e8-1fc5-4fd8-a9a4-da937075f358.Date
+
+relationship c8563a68-4b0c-4401-abca-233ec688ba54
+	fromColumn: '1-4 - BackOrder (Plan)'.'Date - For G/L (and Voucher)'
+	toColumn: LocalDateTable_5684d313-ae25-4c0c-97d9-5094d2ec3f1c.Date
+
+relationship 49aa36c3-cac8-4623-a580-0f64caf1c20c
+	fromColumn: '1-4 - BackOrder (Plan)'.'Date - Promised Delivery'
+	toColumn: LocalDateTable_d2c81467-3ace-405a-b7c7-de9b58bffbf0.Date
+
+relationship a1b4c0e3-cd75-43e9-b6f8-44b0439523a0
+	fromColumn: '1-4 - BackOrder (Plan)'.'Date - Promised Shipment'
+	toColumn: LocalDateTable_77190c56-2bda-4623-8a7f-b23293b38164.Date
+
+relationship c2633f3c-bd17-4a36-a598-0942e4e05ead
+	crossFilteringBehavior: bothDirections
+	fromColumn: '1-4 - BackOrder (Plan)'.'2nd Item Number'
+	toColumn: '7 - 2 Backorder Item'.'2nd Item Number'
+
+relationship 216fddd2-cf2b-42e8-a36b-582e051dc523
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate_JDE_Format.Date
+	toColumn: LocalDateTable_e73c452c-237b-45c9-b142-f613af28d366.Date
+
+relationship c0d40a14-918d-4786-9131-957169b20bcd
+	fromColumn: '1-4 - BackOrder (Plan)'.'Date - Scheduled Pick'
+	toColumn: LocalDateTable_ff7ca1a5-6be2-44ad-bae0-e146434d54ff.Date
+
+relationship df99c97e-782c-4ff5-94c7-29e8b58262f0
+	fromColumn: '1-4 - BackOrder (Plan)'.'Date - Invoice'
+	toColumn: LocalDateTable_7c07a6ed-0fb9-49f0-a8a8-2b8ce80b8103.Date
+
+relationship befa6c14-1509-4e68-b05d-d746a2ffee59
+	fromColumn: '1-4 - BackOrder (Plan)'.'Date - Cancel'
+	toColumn: LocalDateTable_0ae42f12-2662-4edd-873f-e66ad79cf2a7.Date
+
+relationship d993d3c1-37e3-4e67-902e-bf2c81debbfb
+	fromColumn: '1-4 - BackOrder (Plan)'.'Date - Price Effective Date'
+	toColumn: LocalDateTable_8ffb7cd0-cdd7-447d-9cdb-23cb04fddf76.Date
+
+relationship 207adeab-cc21-457b-b910-63fb34f9f7c4
+	fromColumn: '1 - HeadCount'.Index_Key
+	toColumn: Headcount_Index.Index
+
+relationship a4aaa371-37bb-40b1-b4f8-cb2acdf9a323
+	fromColumn: '2 - HeadCount_Budget'.IndexKey
+	toColumn: Headcount_Index.Index
+
+relationship 19059f2b-8071-9948-85e3-2c6394c9f4d9
+	securityFilteringBehavior: none
+	toCardinality: many
+	fromColumn: '2 - HeadCount_Budget'.Year
+	toColumn: DimDate_JDE_Format.FiscalYear
+
+relationship 578e99e4-2509-5304-5282-a5eaf9a555b5
+	securityFilteringBehavior: none
+	toCardinality: many
+	fromColumn: '1 - HeadCount'.Month_Year
+	toColumn: DimDate_JDE_Format.FiscalYearMonth
+
+relationship cfd49901-137b-4655-ac12-29d25c816e02
+	securityFilteringBehavior: none
+	fromColumn: '2 - HeadCount_Budget'.Budget
+	toColumn: BudgetTypes.BudgetType
+
+relationship 79bc94d9-a809-427e-b1e0-4412f25a9f6b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: MAKE_Actions.Date
+	toColumn: LocalDateTable_64dbde9f-e062-414f-96b8-f3aadc915826.Date
+
+relationship 12d9c3f6-b196-4112-8705-e072fa933da2
+	fromColumn: View_TX_BI_Defects.DefTxnDate
+	toColumn: LocalDateTable_72bf5be2-dae9-4abd-8095-08d987d07fc8.Date
+
+relationship 15dbf4ae-ecb2-457d-a123-fd8f7f718415
+	isActive: false
+	fromColumn: View_TX_BI_Defects.'Reported Container'
+	toColumn: '1 - 13 - Yield'.Container
+
+relationship de5867ec-bbd2-4e18-9465-9af410b31336
+	fromColumn: View_TX_BI_Defects.'Completion Date'
+	toColumn: LocalDateTable_aa7e67d1-9d47-4b90-91a8-eaed666badea.Date
+
+relationship 85e0b269-834c-4bbb-a988-bfe5bb3200dd
+	fromColumn: View_TX_BI_Defects.'DefTxnDate - Relationship'
+	toColumn: LocalDateTable_ac662654-bb08-43b3-b0f3-f5ff7c884c70.Date
+
+relationship 9d23fcaa-62d7-4a4d-ab5a-5f5dad6e7557
+	fromColumn: '1 - MUV'.'DateTime - For G/L'
+	toColumn: LocalDateTable_fc715159-b898-4e04-a4d6-82649e3ba9aa.Date
+
+relationship 384e5e4e-d6a1-4e1d-9f1a-a27e1f621fbe
+	fromColumn: '1 - MUV'.'Date Batch'
+	toColumn: LocalDateTable_c0cafdc3-9158-4f0b-acaf-89acd60117a1.Date
+
+relationship cf168513-80d2-3b2a-a662-cb4b2ed85a5e
+	securityFilteringBehavior: none
+	fromColumn: '1 - MUV'.'Date - For G/L'
+	toColumn: DimDate_JDE_Format.Date
+

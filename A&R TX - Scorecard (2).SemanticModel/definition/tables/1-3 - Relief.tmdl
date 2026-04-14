@@ -1,0 +1,152 @@
+table '1-3 - Relief'
+	lineageTag: e84fdf3f-3bb9-4515-8c5b-6b0ba0f9cc8d
+
+	measure 'Color Coding - RELIEF - BUDG' = ```
+			
+			    /*IF( SUM( '1-3 - Relief'[Relief Amount] ) >= [Relief Budget], 
+			        "#9CD49B",
+			        "#FF8C80"
+			    )*/
+			    
+			
+			        -- Green, red and yellow color coding.
+			    IF( [Relief Budget]<= 0, "#9CD49B",
+			    IF( [Relief Performance - BUDG] >= .999,
+			        "#9CD49B",
+			        IF( [Relief Performance - BUDG] >= .98 && [Relief Performance - BUDG] < 1,
+			                "#FFD966",
+			                "#FF8C80"
+			        )
+			
+			    ))
+			```
+		lineageTag: fdfedbe3-0bbd-43e8-b0a6-4d56cc361b70
+
+	measure 'Icon Coding - RELIEF - BUDG' = ```
+			
+			    IF( SUM( '1-3 - Relief'[Relief Amount] ) >= [Relief Budget], 
+			        "CircleHigh",
+			        "CircleLow"
+			    )
+			```
+		lineageTag: cdd87fd5-744a-4045-b0a6-49f186b5749e
+
+	measure 'Relief Performance - BUDG' = ```
+			
+			    DIVIDE(
+			        SUM( '1-3 - Relief'[Relief Amount] ),
+			        [Relief Budget]
+			    )
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: ee15fb5e-40e9-4b1c-96cc-974d5f1c45fa
+
+	column YearMonthWeekId
+		dataType: string
+		lineageTag: e9cc9e78-58f8-416b-98db-85c9820a1156
+		summarizeBy: none
+		sourceColumn: YearMonthWeekId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Relief Amount'
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 488aadaa-e540-48ef-bd36-47533488d965
+		summarizeBy: sum
+		sourceColumn: Relief Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		lineageTag: db258de6-188e-4c73-abeb-3c3ba06c9dbd
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FiscalMonth
+		dataType: double
+		lineageTag: 52e015d9-18d5-460a-b2cd-a82fac74984b
+		summarizeBy: sum
+		sourceColumn: FiscalMonth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Fiscal Year'
+		dataType: double
+		lineageTag: 9e2a4482-563c-449b-8622-6f9f8f1b6eb7
+		summarizeBy: sum
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Date - For G/L'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5a5ff05b-483c-47d5-a6dd-634316f7e6fe
+		summarizeBy: none
+		sourceColumn: Date - For G/L
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Relief Week ID' = ```
+			
+			    CONCATENATE("20",
+			        CONCATENATE([Fiscal Year],
+			            CONCATENATE([FiscalMonth], '1-3 - Relief'[Relief - Week])
+			        )
+			    )
+			```
+		lineageTag: 45f584d0-a969-4eef-a6af-62e5495e39c9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Relief - Week' = ```
+			
+			    WEEKNUM([Date - For G/L], 16)
+			```
+		formatString: 0
+		lineageTag: 9b5d4bce-d3d2-4079-a353-0d40f2a7318f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: a0dc7079-2e97-4195-84a4-c8637bd3ded1
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '1-3 - Relief' = m
+		mode: import
+		queryGroup: '1 - Finance & Reliability'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"eee9f19f-f9e2-4c6a-a2cf-8e337ad07cd9" = Workspaces{[workspaceId="eee9f19f-f9e2-4c6a-a2cf-8e337ad07cd9"]}[Data],
+				    #"92ee3676-324f-4ec9-8952-c62a7f1753c3" = #"eee9f19f-f9e2-4c6a-a2cf-8e337ad07cd9"{[dataflowId="92ee3676-324f-4ec9-8952-c62a7f1753c3"]}[Data],
+				    #"General Ledger Relief_" = #"92ee3676-324f-4ec9-8952-c62a7f1753c3"{[entity="General Ledger Relief - New Week Format",version=""]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(#"General Ledger Relief_",{ "DateTime - For G/L", "Container", "Subledger", "Object Account", "Name - Alpha Explanation", "Item Description", "Date Batch", "Batch Time", "Date Batch TimeStamp"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Columns", "Relief Amount", each [Amount]*-1),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"Relief Amount", type number}, {"YearMonthWeekId", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navigation
+

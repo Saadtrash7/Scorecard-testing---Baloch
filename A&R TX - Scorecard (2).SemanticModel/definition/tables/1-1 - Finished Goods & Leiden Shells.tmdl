@@ -1,0 +1,257 @@
+table '1-1 - Finished Goods & Leiden Shells'
+	lineageTag: d3d7443f-a05e-47da-9eb4-9cfe8d015c3c
+
+	measure 'Color Coding - FG - BUDG' = ```
+			
+			-- Green and red color coding.
+			    /*IF( SUM( '1-1 - Finished Goods & Leiden Shells'[1 - Output]) >= SUM('1-2 - Ops Budget'[Volumes_Budget]), 
+			        "#9CD49B",
+			        "#FF8C80"
+			    )*/
+			
+			-- Green, red and yellow color coding.
+			IF( [Volumes Budget] <= 0 , "#9CD49B",
+			    IF( [Volume Performance - BUDG] >= .999,
+			        "#9CD49B",
+			        IF( [Volume Performance - BUDG] >= .98 && [Volume Performance - BUDG] < 1,
+			                "#FFD966",
+			                "#FF8C80"
+			        )
+			
+			    )
+			)
+			
+			```
+		displayFolder: 2 - Format
+		lineageTag: 68668503-f9c5-4f5c-bb4a-681fe0ab4b33
+
+	measure 'Schedule Attainment Target' = 1
+		formatString: 0%;-0%;0%
+		displayFolder: 1 - Measures
+		lineageTag: 342aed6e-959b-4a7b-84d6-24cc2f71e19a
+
+	measure 'Icon Coding - FG - BUDG' = ```
+			
+			    IF( SUM( '1-1 - Finished Goods & Leiden Shells'[1 - Output]) >= SUM('1-2 - Ops Budget'[Volumes_Budget]), 
+			        "CircleHigh",
+			        "CircleLow"
+			    )
+			```
+		displayFolder: 2 - Format
+		lineageTag: 2413c7a7-52ca-4284-8ab6-cd7558f1299d
+
+	measure 'Volume Performance - BUDG' = ```
+			
+			    DIVIDE(
+			         SUM( '1-1 - Finished Goods & Leiden Shells'[1 - Output] ),
+			         [Volumes Budget]
+			    )
+			```
+		formatString: 0%;-0%;0%
+		displayFolder: 1 - Measures
+		lineageTag: 05bfd540-5607-4148-ad63-712d3f7fbc40
+
+	measure Yield =
+			
+			DIVIDE(
+			    SUM('1-1 - Finished Goods & Leiden Shells'[1 - Output]),
+			    SUM( '1-1 - Finished Goods & Leiden Shells'[Start_Qty])
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 - Measures
+		lineageTag: 289dfa49-6a44-472a-ba14-2b808ebebc31
+
+	measure 'Special Orders Output' = ```
+			
+			// This is the output of the special orders. It needs to be excluded from the Released Target.
+			VAR Order_Output = CALCULATE( SUM('1-1 - Finished Goods & Leiden Shells'[1 - Output]), '1-1 - Finished Goods & Leiden Shells'[Special Order Flag] = "Special Order" )
+			RETURN
+			
+			IF( Order_Output < 0,
+			    0,
+			    Order_Output
+			)
+			
+			```
+		displayFolder: 2 - Format
+		lineageTag: b78e636a-bbe8-4dce-8c91-a292d03dcbe7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Container
+		dataType: string
+		lineageTag: b9a3f92a-1b0e-4c78-9228-efdb5e11bdfe
+		summarizeBy: none
+		sourceColumn: Container
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 0c787a0a-7181-4ed5-9cc9-056e0fad6a12
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: int64
+		formatString: 0
+		lineageTag: 77bab636-5cf9-4db4-a976-ec527cd3656e
+		summarizeBy: sum
+		sourceColumn: Status
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: de1c6766-dd42-4a8a-8e65-0093612626a8
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Description'
+		dataType: string
+		lineageTag: 7ff78bf4-d4d9-409d-8f37-1aac71c84381
+		summarizeBy: none
+		sourceColumn: Item Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: db33b6d2-6bea-48a1-afcf-7e21f231c1cf
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		variation Variation
+			isDefault
+			relationship: 2e532343-fdb0-4cd5-8ca1-c2404b1ea591
+			defaultHierarchy: LocalDateTable_86f4ba58-c34e-4d1e-8687-d8d273307e81.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column '1 - Output'
+		dataType: double
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: 97e84280-a882-4ab1-93bd-25a6788ae452
+		summarizeBy: sum
+		sourceColumn: 1 - Output
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Completion Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6263f2dc-cc54-4310-b273-b52318fa5e4a
+		summarizeBy: none
+		sourceColumn: Completion Date
+
+		variation Variation
+			isDefault
+			relationship: 943ebf16-bf99-4bb8-8315-b948b24940fe
+			defaultHierarchy: LocalDateTable_a9e37377-ba99-4b38-876e-d516fe4b95cd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Completion Date - Relationship'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 43973f74-bb08-4a80-b020-6800425f9e39
+		summarizeBy: none
+		sourceColumn: Completion Date - Relationship
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Start_Qty
+		dataType: double
+		displayFolder: 1 - Measures
+		lineageTag: 377f0c6d-9f14-4ac8-9292-f23ed621508f
+		summarizeBy: sum
+		sourceColumn: Start_Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Reference
+		dataType: string
+		lineageTag: 496166fa-05b4-4f5c-a4aa-28b0b986cbb7
+		summarizeBy: none
+		sourceColumn: Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Special Order Flag'
+		dataType: string
+		lineageTag: a602e5dc-b4c5-4236-a0ba-8aa3b3247201
+		summarizeBy: none
+		sourceColumn: Special Order Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Completion Date - JDE Calendar'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bfa269cb-3939-41f6-a815-5f5668bb0b4a
+		summarizeBy: none
+		sourceColumn: Completion Date - JDE Calendar
+
+		variation Variation
+			isDefault
+			relationship: a7a6446b-037f-497a-a5b3-05609d45d985
+			defaultHierarchy: LocalDateTable_f0b3d09b-6039-466c-b7de-787cb174e0fa.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition '1-1 - Finished Goods & Leiden Shells' = m
+		mode: import
+		queryGroup: '1 - Finance & Reliability'
+		source = ```
+				let
+				 
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"3b422568-1fb3-41db-8596-7807be8f722e" = Workspaces{[workspaceId="3b422568-1fb3-41db-8596-7807be8f722e"]}[Data],
+				    #"37cc2448-908d-45d5-b02b-47f9169209c6" = #"3b422568-1fb3-41db-8596-7807be8f722e"{[dataflowId="37cc2448-908d-45d5-b02b-47f9169209c6"]}[Data],
+				    #"Finished Goods & Leiden Shells_" = #"37cc2448-908d-45d5-b02b-47f9169209c6"{[entity="Inventory Completions IC",version=""]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(#"Finished Goods & Leiden Shells_", each ([Family] <> "RM" and [Family] <> "SAM")),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"Family", "Product Type", "JDE Class", "Type", "Quantity Ordered", "Transaction Quantity", "Business Unit", "Planner", "Location"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Removed Columns",{{"Container", type text}, {"Completion Date - Relationship", type date}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Changed Type2", "Completion Date", "Completion Date - JDE Calendar"),
+				    #"Added Custom1" = Table.AddColumn(#"Duplicated Column", "Special Order Flag", each if (not Text.Contains([Reference], "MESF") and not Text.Contains( [Reference],"                         " ) and not Text.Contains([Reference], "NR") 
+				and not Text.Contains([Reference], "Leiden Shells")
+				and not Text.Contains([Reference], "Samples")
+				and not Text.Contains([Reference], "samples")
+				and not Text.Contains([Reference], "Sample")
+				and not Text.Contains([Reference], "10127")
+				)
+				 
+				then "Special Order"
+				else "Other"),
+				    #"Merged Queries1" = Table.NestedJoin(#"Added Custom1", {"Container"}, #"1-7 Starting Quantities", {"Container"}, "1-7 Starting Quantities", JoinKind.LeftOuter),
+				    #"Expanded 1-7 Starting Quantities" = Table.ExpandTableColumn(#"Merged Queries1", "1-7 Starting Quantities", {"Start_Qty"}, {"1-7 Starting Quantities.Start_Qty"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded 1-7 Starting Quantities",{{"1-7 Starting Quantities.Start_Qty", "Start_Qty"}})
+				in
+				    #"Renamed Columns"
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

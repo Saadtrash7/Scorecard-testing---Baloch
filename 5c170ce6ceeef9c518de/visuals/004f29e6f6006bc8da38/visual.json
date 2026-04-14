@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "004f29e6f6006bc8da38",
+  "position": {
+    "x": 196.17055510860823,
+    "y": 526.72566371681421,
+    "z": 24000,
+    "height": 230.15285599356397,
+    "width": 550,
+    "tabOrder": 31000
+  },
+  "visualGroup": {
+    "displayName": "Shells Table",
+    "groupMode": "ScaleMode"
+  }
+}

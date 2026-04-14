@@ -1,0 +1,36 @@
+table BudgetTypes
+	lineageTag: cf6fb8a0-3dd3-4472-9f77-cea2d6d7bb47
+
+	column BudgetType
+		dataType: string
+		lineageTag: d80d3f2a-b7e7-4086-9d2d-393d4e244c60
+		summarizeBy: none
+		sourceColumn: BudgetType
+		sortByColumn: BudgetIndex
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column BudgetIndex
+		dataType: int64
+		formatString: 0
+		lineageTag: b764800b-3d2f-4da5-93a7-c12c939c2818
+		summarizeBy: sum
+		sourceColumn: BudgetIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BudgetTypes = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcgpQ0lEyVIrViVbyCgUyjcBMPxDTGMz0CQapMIGxdR2TS0oTczKrUlOAwqZKsbEA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [BudgetType = _t, BudgetIndex = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"BudgetType", type text}, {"BudgetIndex", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

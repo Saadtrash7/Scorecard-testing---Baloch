@@ -1,0 +1,71 @@
+table MAKE_Actions
+	lineageTag: 0460733a-260c-4003-8352-da41adb874fc
+
+	measure Tooltip = "Action Log"
+		lineageTag: 3c98888c-85bf-442f-a706-a152a7895b44
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a33d237c-33f8-4ec5-9673-3d2dd36d38b3
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 79bc94d9-a809-427e-b1e0-4412f25a9f6b
+			defaultHierarchy: LocalDateTable_64dbde9f-e062-414f-96b8-f3aadc915826.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Due Date'
+		dataType: string
+		lineageTag: 3ce2866a-ba6b-4b78-9203-e10d7728c054
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Action
+		dataType: string
+		lineageTag: 9ec506a1-b425-406d-8e1b-dbce1168b0ec
+		summarizeBy: none
+		sourceColumn: Action
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 87971102-5158-4b56-987a-9f3759344471
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: 7f56204e-9f52-455c-8820-8a5b42c2b5fc
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MAKE_Actions = m
+		mode: import
+		queryGroup: '4 - Manual Input'
+		source =
+				let
+				    Source = SharePoint.Files("https://jnj.sharepoint.com/teams/RawMaterialAnalysis/", [ApiVersion = 15]),
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Name] = "TX_MAKE_Actions.xlsx")),
+				    #"TX_MAKE_Actions xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_High_Level_Analytics/Action_Log/" = #"Filtered Rows"{[Name="TX_MAKE_Actions.xlsx",#"Folder Path"="https://jnj.sharepoint.com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_High_Level_Analytics/Action_Log/"]}[Content],
+				    #"Imported Excel Workbook" = Excel.Workbook(#"TX_MAKE_Actions xlsx_https://jnj sharepoint com/teams/RawMaterialAnalysis/Shared Documents/Texas/TX_High_Level_Analytics/Action_Log/"),
+				    Action_Table_Table = #"Imported Excel Workbook"{[Item="Action_Table",Kind="Table"]}[Data]
+				in
+				    Action_Table_Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

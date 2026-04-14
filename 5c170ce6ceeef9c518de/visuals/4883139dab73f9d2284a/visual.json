@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "4883139dab73f9d2284a",
+  "position": {
+    "x": 196.17055510860823,
+    "y": 291.93885760257444,
+    "z": 23000,
+    "height": 230.15285599356397,
+    "width": 550,
+    "tabOrder": 30000
+  },
+  "visualGroup": {
+    "displayName": "Finished Devices Table",
+    "groupMode": "ScaleMode"
+  }
+}

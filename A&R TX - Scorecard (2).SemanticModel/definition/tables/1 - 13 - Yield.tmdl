@@ -1,0 +1,394 @@
+table '1 - 13 - Yield'
+	lineageTag: 5ccdffac-a463-410f-bf64-1b5264a0e2f3
+	sourceLineageTag: 4d605e47-682e-4c43-a9f7-fc5e246a7787
+
+	measure Yield_FromDashboard = EXTERNALMEASURE("Yield", DOUBLE, "DirectQuery to AS - A&R TX - Yield")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 - Measures
+		lineageTag: f26ad207-50f1-4014-88a7-db2a753906f2
+		sourceLineageTag: 8c8cb240-4757-4369-85cf-20ea61339cd6
+		dataCategory: Uncategorized
+
+		changedProperty = Name
+
+	measure 'Color Coding - Yield 2' = EXTERNALMEASURE("Color Coding - Yield", STRING, "DirectQuery to AS - A&R TX - Yield")
+		displayFolder: 3 - Format
+		lineageTag: b8bab61f-3305-4208-9eb5-5aba22ea9433
+		sourceLineageTag: c3284d0f-2d93-4bc5-80a3-23ed570a304e
+		dataCategory: Uncategorized
+
+	measure 'Target Coding - Yield' = EXTERNALMEASURE("Target Coding - Yield", DOUBLE, "DirectQuery to AS - A&R TX - Yield")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 - Format
+		lineageTag: 81f01cad-1693-44ab-9445-bfeaedb3c3ca
+		sourceLineageTag: 3b71588d-5ec8-40e2-87c3-8d102f2c32b8
+		dataCategory: Uncategorized
+
+	measure 'Defect Yield Impact - Families NEW JDE' = EXTERNALMEASURE("Defect Yield Impact - Families NEW JDE", DOUBLE, "DirectQuery to AS - A&R TX - Yield")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 - Yield Impact
+		lineageTag: 26585a7e-f00e-46aa-a605-8e886d35ecca
+		sourceLineageTag: 2ef2d135-33b3-49e2-a7b0-09bea91180d5
+		dataCategory: Uncategorized
+
+	measure 'Defect Yield Impact - Operation NEW JDE' = EXTERNALMEASURE("Defect Yield Impact - Operation NEW JDE", DOUBLE, "DirectQuery to AS - A&R TX - Yield")
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: 2 - Yield Impact
+		lineageTag: d5a9dae3-32a6-42bc-9ce4-d488189a2a0c
+		sourceLineageTag: 08554bbb-7370-4fc3-ab2e-2daca4a877ed
+		dataCategory: Uncategorized
+
+	measure 'Defect Yield Impact - Defect Reason NEW JDE' = EXTERNALMEASURE("Defect Yield Impact - Defect Reason NEW JDE", DOUBLE, "DirectQuery to AS - A&R TX - Yield")
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2 - Yield Impact
+		lineageTag: 8221e517-a519-43f9-b683-e4dfc2df22c3
+		sourceLineageTag: bb851f66-0b3f-4b96-a902-51f0a52a401a
+		dataCategory: Uncategorized
+
+	measure 'Rolling Average - NEW JDE' = EXTERNALMEASURE("Rolling Average - NEW JDE", DOUBLE, "DirectQuery to AS - A&R TX - Yield")
+		formatString: 0%;-0%;0%
+		displayFolder: 1 - Measures
+		lineageTag: de2de6e9-eaf2-4a6c-9463-4a28b4ff9ef2
+		sourceLineageTag: ba8b4062-0ce9-421b-a43e-2f7a8f56781e
+		dataCategory: Uncategorized
+
+	measure 'Defect Yield Impact - SKUs NEW JDE' = EXTERNALMEASURE("Defect Yield Impact - SKUs NEW JDE", DOUBLE, "DirectQuery to AS - A&R TX - Yield")
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2 - Yield Impact
+		lineageTag: 63a44c61-74d7-4d1e-8f75-999267246858
+		sourceLineageTag: ed91ff6a-07f6-4e48-9b01-0cbe2a3fd028
+		dataCategory: Uncategorized
+
+	measure '9th Defect Yield Impact - Operation NEW JDE' = EXTERNALMEASURE("9th Defect Yield Impact - Operation NEW JDE", INTEGER, "DirectQuery to AS - A&R TX - Yield")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 - Yield Impact
+		lineageTag: 4db31ffb-b03b-490d-8b7f-b580b84a4291
+		sourceLineageTag: a343a310-aac6-4de9-9053-3a7c9364c4ef
+		dataCategory: Uncategorized
+
+	measure '9th Defect Yield Impact - Defect Reason NEW JDE' = EXTERNALMEASURE("9th Defect Yield Impact - Defect Reason NEW JDE", INTEGER, "DirectQuery to AS - A&R TX - Yield")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 - Yield Impact
+		lineageTag: 182c10d9-306e-462a-902d-2c3da2a8fc31
+		sourceLineageTag: 2929915d-4ded-4545-ab67-a6ba682e78b0
+		dataCategory: Uncategorized
+
+	measure '9th Defect Yield Impact - SKUs NEW JDE' = EXTERNALMEASURE("9th Defect Yield Impact - SKUs NEW JDE", INTEGER, "DirectQuery to AS - A&R TX - Yield")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 - Yield Impact
+		lineageTag: 64826e4b-56be-4954-b5e6-65123e9b4584
+		sourceLineageTag: f9adf5a3-b947-495d-ad9e-1984392a8fe1
+		dataCategory: Uncategorized
+
+	measure 'Defect Test' = EXTERNALMEASURE("Defect Test", INTEGER, "DirectQuery to AS - A&R TX - Yield")
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: a0ed6d17-9a7b-470a-a9c3-d76763d8e5c0
+		sourceLineageTag: 468eb51d-1619-4a3a-bcc0-c038ce74cb47
+		dataCategory: Uncategorized
+
+	measure 'View Defect Yield Impact - Defect Reason NEW JDE' = EXTERNALMEASURE("View Defect Yield Impact - Defect Reason NEW JDE", DOUBLE, "DirectQuery to AS - A&R TX - Yield")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 - Yield Impact
+		lineageTag: d84bd64e-2a3a-46b2-89e0-af5b9f886948
+		sourceLineageTag: 05c02f58-16a1-4ec3-9425-56b5fa9a6ae9
+		dataCategory: Uncategorized
+
+	measure 'View Defect Yield Impact - Operation NEW JDE' = EXTERNALMEASURE("View Defect Yield Impact - Operation NEW JDE", DOUBLE, "DirectQuery to AS - A&R TX - Yield")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 - Yield Impact
+		lineageTag: c02b5ea9-459c-48e8-a46a-299231fee965
+		sourceLineageTag: 0b3c920b-2564-45c7-9d34-06ed5d9f7311
+		dataCategory: Uncategorized
+
+	measure 'View Defect Yield Impact - SKUs NEW JDE' = EXTERNALMEASURE("View Defect Yield Impact - SKUs NEW JDE", DOUBLE, "DirectQuery to AS - A&R TX - Yield")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 - Yield Impact
+		lineageTag: 7dfb3def-283b-4f9f-bb59-9b559382361b
+		sourceLineageTag: c92a4cbf-6205-4e13-b57e-940d9de99ee0
+		dataCategory: Uncategorized
+
+	measure 'MUV Status Color' =
+			
+			VAR Actual = [YTD Actual]
+			VAR Budget = [YTD BP]
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Actual ) && ISBLANK ( Budget ), BLANK (),
+			    Actual < Budget, "#9CD49B",   -- ✅ Green
+			    Actual > Budget, "#FF8C80"   -- 🔴 Red
+			)
+		lineageTag: 800aee9f-0a2a-49e1-ba49-aec3e503a20f
+
+		changedProperty = Name
+
+	column Container_Second
+		dataType: string
+		isNullable: false
+		lineageTag: 2d0fd895-727d-4580-beb9-97320850f412
+		sourceLineageTag: a36a0904-5b20-41df-8cd0-4a5575af6baa
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Container_Second
+
+		annotation SummarizationSetBy = User
+
+	column Family
+		dataType: string
+		lineageTag: c313b82a-dd09-4e42-a11a-bbafe9f4377c
+		sourceLineageTag: bb1c5f53-431e-4ef3-a9fc-5ac8a9ede861
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Family
+
+		annotation SummarizationSetBy = User
+
+	column 'Product Type'
+		dataType: string
+		lineageTag: 37f36743-2896-478a-b247-52817fb2108d
+		sourceLineageTag: 3071e7a9-d031-498b-a387-0b90ba1853dd
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Product Type
+
+		annotation SummarizationSetBy = User
+
+	column 'JDE Class'
+		dataType: string
+		lineageTag: e3fa1ca4-3f8d-44b3-85ef-73b9bf075752
+		sourceLineageTag: a98496c8-164c-40a0-8356-26cf92156590
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: JDE Class
+
+		annotation SummarizationSetBy = User
+
+	column Category
+		dataType: string
+		lineageTag: 81a64114-ac5c-4603-aba2-2a46ed2f5309
+		sourceLineageTag: 963ab22e-92c1-4a76-8a0b-ef0f75b8e942
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = User
+
+	column Type
+		dataType: string
+		lineageTag: d76d01bf-06d0-4458-83bd-e3e177824dde
+		sourceLineageTag: 19a3fa22-054d-4194-8464-eb4fdfcffb46
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: int64
+		formatString: 0
+		lineageTag: 17f8bb44-2309-4c96-9d4c-f83908992869
+		sourceLineageTag: 52aa7626-4c29-46ba-b60d-59aee1280602
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	column ProductName
+		dataType: string
+		lineageTag: 98b320e3-3e8c-46a6-8a2e-ee04c45ca751
+		sourceLineageTag: 17b7f6a2-9dc4-48f9-b65d-754d0ac7d82a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = User
+
+	column 'Item Description'
+		dataType: string
+		lineageTag: 54389862-0e03-4801-863d-65ca3975e705
+		sourceLineageTag: e9f7986d-c6e0-4b5a-9598-eadb8c1345a3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Item Description
+
+		annotation SummarizationSetBy = User
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2ff961a9-9550-48e0-b587-682fa93db66e
+		sourceLineageTag: 0ad58387-7a90-45e2-9076-8bec9973c80a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		variation Variation
+			isDefault
+			relationship: c8a897b8-7731-4882-8de0-6f9c24b4e3f2
+			defaultHierarchy: LocalDateTable_0e6580e8-d65e-42b6-a3ef-239600cbb2b2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Quantity Ordered'
+		dataType: double
+		lineageTag: 83bb7657-6d62-4f0f-a808-cdc4fee7b0b1
+		sourceLineageTag: 559141c5-09fc-47e2-94ae-6ad3849d0712
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Quantity Ordered
+
+		annotation SummarizationSetBy = User
+
+	column '1 - Output'
+		dataType: double
+		formatString: #,0
+		displayFolder: 1 - Measures
+		lineageTag: 8a345ce9-39d0-4b51-b5ba-bd65e1755a5c
+		sourceLineageTag: 5c43b916-f176-4090-89be-c94d59e70e7f
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: 1 - Output
+
+		annotation SummarizationSetBy = User
+
+	column 'Transaction Quantity'
+		dataType: double
+		lineageTag: d3fed08d-180d-40dc-9694-831e94fd24cc
+		sourceLineageTag: a0b7757b-6294-45d9-bef8-f39c7ddaadba
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Transaction Quantity
+
+		annotation SummarizationSetBy = User
+
+	column 'Completion Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d62d8742-e8bf-4f3b-ab4f-31dcca3ddff9
+		sourceLineageTag: f5f35706-f31e-4a54-89c0-9c268916886f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Completion Date
+
+		annotation SummarizationSetBy = User
+
+	column 'Completion Date - Relationship'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d68d9a50-6f0e-4562-b0ef-5c77964b2155
+		sourceLineageTag: 9d4fea8a-13f0-4a0b-b535-e95d8c4e2ce0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Completion Date - Relationship
+
+		variation Variation
+			isDefault
+			relationship: 4f9b331f-6af6-4a06-a19f-264386b11bc3
+			defaultHierarchy: LocalDateTable_5bb83e88-c6ac-4ddd-b33d-316b941e7348.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Business Unit'
+		dataType: string
+		lineageTag: 114cc190-b509-4436-b829-4afce240390b
+		sourceLineageTag: 333abf41-c70a-49cb-814d-d105e142b111
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		annotation SummarizationSetBy = User
+
+	column Planner
+		dataType: string
+		lineageTag: ca296cdf-d0db-4193-9739-83868940f931
+		sourceLineageTag: 7044c0c0-8f3f-4ee2-bb06-43cfa7e00da9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Planner
+
+		annotation SummarizationSetBy = User
+
+	column Location
+		dataType: string
+		lineageTag: 4d272cf8-4d51-4d73-8e98-d49a18a26c82
+		sourceLineageTag: b9ec6ae6-acc9-43ee-ac31-d6f0f69dec44
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = User
+
+	column Start_Qty
+		dataType: double
+		formatString: #,0
+		lineageTag: 63025a94-2628-4dbc-b63b-32a76b039020
+		sourceLineageTag: a96969dd-422b-450a-b3ec-42f5e6b07011
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Start_Qty
+
+		annotation SummarizationSetBy = User
+
+	column Reference
+		dataType: string
+		lineageTag: 4b1cb2f4-78a0-4111-930e-92a42b4dd07f
+		sourceLineageTag: e41c922c-2e54-45ce-a91b-26cd2c171eeb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Reference
+
+		annotation SummarizationSetBy = User
+
+	column Container
+		dataType: string
+		isNullable: false
+		lineageTag: a0d8c391-1b8c-4d8f-a78a-bfc1ab45450c
+		sourceLineageTag: ef2cd7bc-ca42-47b0-97db-46ee454c0028
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Container
+
+		annotation SummarizationSetBy = User
+
+	column Actual_StartQty
+		dataType: double
+		formatString: #,0
+		lineageTag: 05123808-8c6f-425e-b7e1-c643108e7a33
+		sourceLineageTag: 3551d315-2c4e-47fa-83df-5f2c98294bea
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Actual_StartQty
+
+		annotation SummarizationSetBy = User
+
+	column DeviceContainer_First
+		dataType: string
+		lineageTag: 5cd3e81f-5d6b-4888-aa2d-01280f4930f6
+		sourceLineageTag: 27a8d7c9-4fd9-4213-b7c9-8c798875aca0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: DeviceContainer_First
+
+		annotation SummarizationSetBy = User
+
+	column 'EUMDR Flag'
+		dataType: int64
+		formatString: 0
+		lineageTag: 06e44b15-56af-4f01-899d-3757a0601e3b
+		sourceLineageTag: 5242f279-5ee7-469d-a46c-33dd95639e3f
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: EUMDR Flag
+
+		annotation SummarizationSetBy = User
+
+	partition '1 - 13 - Yield' = entity
+		mode: directQuery
+		source
+			entityName: 1 - Finished Goods & Leiden Shells
+			expressionSource: 'DirectQuery to AS - A&R TX - Yield'
+
+	changedProperty = Name
+

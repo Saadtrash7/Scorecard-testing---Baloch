@@ -1,0 +1,120 @@
+table Headcount_Index
+	lineageTag: fc15f17a-2ce8-48e7-bd80-e14ca6341fc7
+	sourceLineageTag: e2b9b621-25a3-4a4a-b89e-fcee36de534c
+
+	measure 'Icon Coding - Budget Icon 3' = EXTERNALMEASURE("Icon Coding - Budget Icon", STRING, "DirectQuery to AS - A&R TX - Headcount")
+		lineageTag: 8d7a1f5e-ec21-4689-8837-286e06dc9bba
+		sourceLineageTag: 0de3caa2-db8f-442c-bfdb-ac2cd3442ebc
+		dataCategory: Uncategorized
+
+	column Pillar
+		dataType: string
+		lineageTag: f17cde01-d16b-421f-86f7-88a3d70ef092
+		sourceLineageTag: 76f1ebd4-b4a4-4d1c-9e18-20d71e53db70
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Pillar
+
+		annotation SummarizationSetBy = User
+
+	column Site
+		dataType: string
+		lineageTag: b5f9a407-242a-45a5-8687-ab0d5f5a5f37
+		sourceLineageTag: 1e69eed5-e2f2-447b-a29c-68aa65ac4613
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = User
+
+	column Area
+		dataType: string
+		lineageTag: f524b94b-7ad3-4224-8565-22ac6970f929
+		sourceLineageTag: e1fde1b5-8472-4656-84ae-665a7662fc92
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = User
+
+	column 'Cost Center'
+		dataType: string
+		lineageTag: 1d719a4f-d9be-43b9-baad-034c20a13f5e
+		sourceLineageTag: 4b1cf32d-7d72-4ac4-9083-7363faabbfad
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Cost Center
+
+		annotation SummarizationSetBy = User
+
+	column Department_Name
+		dataType: string
+		lineageTag: 0d18e248-597b-4af0-9573-81a00e559961
+		sourceLineageTag: 22504bf5-eb20-43dc-982f-c828c5d26477
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Department_Name
+
+		annotation SummarizationSetBy = User
+
+	column Type
+		dataType: string
+		lineageTag: db807b71-c726-4ec5-9b5d-31401f36792f
+		sourceLineageTag: 2e5a102c-ef39-4b58-9e92-63f507076067
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = User
+
+	column Index
+		dataType: string
+		isNullable: false
+		lineageTag: 2c2fa53d-2d43-4f07-a9cf-b9d288743215
+		sourceLineageTag: fce8555c-169d-42e2-b53d-95551d9511f0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = User
+
+	column 'Direct Production Flag'
+		dataType: string
+		lineageTag: 47e7dce3-3cf8-42fe-aae0-b91688c7fc76
+		sourceLineageTag: 7aeba2e3-8c30-4129-a995-e9a56bd8c549
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Direct Production Flag
+
+		annotation SummarizationSetBy = User
+
+	column 'Headcount Group'
+		dataType: string
+		lineageTag: 6dcf8942-9317-4d06-8425-67a85336f503
+		sourceLineageTag: a776e894-337b-408d-88ae-f5823f125ac7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Headcount Group
+		sortByColumn: 'Headcount Group Index'
+
+		annotation SummarizationSetBy = User
+
+	column 'Headcount Group Index'
+		dataType: int64
+		formatString: 0
+		lineageTag: dd6f6d19-6f29-478c-aeb6-cb0c35928bbc
+		sourceLineageTag: 36ae2bb7-3f45-49d8-82ab-adefe9448f90
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Headcount Group Index
+
+		annotation SummarizationSetBy = User
+
+	partition Headcount_Index = entity
+		mode: directQuery
+		source
+			entityName: Index
+			expressionSource: 'DirectQuery to AS - A&R TX - Headcount'
+
+	changedProperty = Name
+

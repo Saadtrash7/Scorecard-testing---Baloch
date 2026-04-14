@@ -1,0 +1,466 @@
+table '1-4 - BackOrder (Plan)'
+	lineageTag: 0a5c8eaa-227c-49a4-8b0c-b16a1e15f28a
+	sourceLineageTag: af1ffbca-974a-43fc-9a5f-2fb8bbd460b1
+
+	measure 'Backorder SKU' = EXTERNALMEASURE("Backorder SKU", INTEGER, "DirectQuery to AS - A&R TX - Plan")
+		formatString: 0
+		displayFolder: 1 - Measures
+		lineageTag: 7c5398b1-07e0-488d-98f9-229521eac05a
+		sourceLineageTag: a25b7319-111e-4a19-9a78-4cf87733e200
+		dataCategory: Uncategorized
+
+	measure 'Current Backorder Units' = EXTERNALMEASURE("Current Backorder Units", DOUBLE, "DirectQuery to AS - A&R TX - Plan")
+		formatString: 0
+		displayFolder: 1 - Measures
+		lineageTag: d2524f98-948d-464e-860d-a3f00011a8b6
+		sourceLineageTag: df16ffa4-313e-48fe-9f4c-5e6af38e06b3
+		dataCategory: Uncategorized
+
+	measure 'Current Backorder Value' = EXTERNALMEASURE("Current Backorder Value", DOUBLE, "DirectQuery to AS - A&R TX - Plan")
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: 1 - Measures
+		lineageTag: fd7a2d46-7758-4757-a2da-d1ffbb52b78a
+		sourceLineageTag: 8a7dbef1-4f6c-4ed0-815a-c37fd1cf89e6
+		dataCategory: Uncategorized
+
+	measure 'Backorder Target' = EXTERNALMEASURE("Backorder Target", INTEGER, "DirectQuery to AS - A&R TX - Plan")
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: 1 - Measures
+		lineageTag: 87f78c82-5a6e-4201-81b4-8dbdb5c0e060
+		sourceLineageTag: 9b2935a0-9237-4ec7-9687-3fbbbf2a73d6
+		dataCategory: Uncategorized
+
+	measure 'Backorder Color Coding' = EXTERNALMEASURE("Backorder Color Coding", STRING, "DirectQuery to AS - A&R TX - Plan")
+		displayFolder: 1 - Measures
+		lineageTag: fd5f550f-b588-4b74-97bc-af9e14f32bf1
+		sourceLineageTag: 32eb0f76-6deb-404d-aabb-a05bf9ece6c4
+		dataCategory: Uncategorized
+
+	measure 'Color Coding Backorder' =
+			
+			IF(  [Current Backorder Value] <= [Backorder Target],
+			        "#9CD49B",
+			        "#FF8C80"
+			    )
+		lineageTag: fb0331f8-9f01-42b9-a7c4-ad017ebf4c53
+
+		changedProperty = Name
+
+	measure 'Color Coding - BO Status' = EXTERNALMEASURE("Color Coding - BO Status", STRING, "DirectQuery to AS - A&R TX - Plan")
+		lineageTag: 1cafe905-72be-483c-8f26-806e5ed3c99c
+		sourceLineageTag: e15fa0fc-3ee7-45cb-b4ab-49091e2e3c29
+		dataCategory: Uncategorized
+
+	column 'Document (Order No Invoice etc.)'
+		dataType: string
+		lineageTag: d16b787b-7374-4034-b22a-29897f63384f
+		sourceLineageTag: 1b7a7076-fb3d-4ec2-8e90-6b0accca3ea1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Document (Order No Invoice etc.)
+
+		annotation SummarizationSetBy = User
+
+	column '2nd Item Number'
+		dataType: string
+		lineageTag: 470dfbe8-4147-4897-85b8-3386e1001f5c
+		sourceLineageTag: 2f5d54bd-d634-40e6-abaa-228a22f78643
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: 2nd Item Number
+
+		annotation SummarizationSetBy = User
+
+	column Location
+		dataType: string
+		lineageTag: a617d325-ce60-4c01-a653-f5902e2e054e
+		sourceLineageTag: 4a80489b-6cd7-4038-ad9d-0df59d709605
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = User
+
+	column 'Units - Qty Backordered/Held'
+		dataType: double
+		formatString: 0
+		displayFolder: 1 - Measures
+		lineageTag: 466b0cf2-bfc8-4734-a4c0-2b8d8db1df34
+		sourceLineageTag: b2044d1a-a4c7-4b6e-8658-a4914578cb82
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Units - Qty Backordered/Held
+
+		annotation SummarizationSetBy = User
+
+	column 'Amount - Price per Unit'
+		dataType: double
+		lineageTag: ef86c05f-55e4-4029-8da4-fe0aae50e12a
+		sourceLineageTag: 593ee2c9-d26c-42bd-b4fc-e0fe1399f699
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Amount - Price per Unit
+
+		annotation SummarizationSetBy = User
+
+	column 'System BackOrder Value'
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 - Calculated Columns
+		lineageTag: f7a02ca6-0853-460a-ab18-dfabac2caddd
+		sourceLineageTag: 87a30401-2d38-4da5-9d78-58471a6688d9
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: System BackOrder Value
+
+		annotation SummarizationSetBy = User
+
+	column 'BackOrder Flag - NEXT Code'
+		dataType: int64
+		formatString: 0
+		displayFolder: 2 - Calculated Columns
+		lineageTag: f5445f49-eda9-41a8-a70e-7e2493f824e1
+		sourceLineageTag: 2753762c-612c-4859-8e0a-f61e958912b0
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: BackOrder Flag - NEXT Code
+
+		annotation SummarizationSetBy = User
+
+	column 'BackOrder Flag Transaction'
+		dataType: int64
+		formatString: 0
+		displayFolder: 2 - Calculated Columns
+		lineageTag: 946faf8d-25fb-4e45-a9de-c81d63af962e
+		sourceLineageTag: 3f27de09-eae3-4a8d-9e27-d5ee6f3042c9
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: BackOrder Flag Transaction
+
+		annotation SummarizationSetBy = User
+
+	column 'Line Number'
+		dataType: double
+		lineageTag: a543db89-0d9c-4251-b147-19364479357b
+		sourceLineageTag: bdb8fa3c-3ca2-4b1a-a80c-264e09313e9d
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Line Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Item Number - Short'
+		dataType: double
+		lineageTag: aa8875a9-d200-47b9-82f8-e3c5faca7d09
+		sourceLineageTag: c3235689-00fb-4325-96af-efce722bb3e0
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Item Number - Short
+
+		annotation SummarizationSetBy = User
+
+	column '3rd Item Number'
+		dataType: string
+		lineageTag: d526385e-7774-494d-bab9-f5a3a3c343b9
+		sourceLineageTag: 2fc887a2-9ea5-48a3-9c41-1415672fd97a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: 3rd Item Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Amount - Extended Price'
+		dataType: double
+		lineageTag: 82cc4a3c-d8b3-48f0-8ee7-45f954147000
+		sourceLineageTag: f77477b9-8ff8-490a-9ff5-6c37b6e0689b
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Amount - Extended Price
+
+		annotation SummarizationSetBy = User
+
+	column 'Amount - Unit Cost'
+		dataType: double
+		lineageTag: a66f152f-142d-42e8-878d-675b3cf3a9ec
+		sourceLineageTag: 10a6d1d1-73ac-469c-9fd1-d3c774faadf7
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Amount - Unit Cost
+
+		annotation SummarizationSetBy = User
+
+	column 'Amount - Extended Cost'
+		dataType: double
+		lineageTag: fac4b00f-92f1-4261-b766-cb24c6afc394
+		sourceLineageTag: 29dba451-5455-4bb0-a5d2-3b3c3afcfa4e
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Amount - Extended Cost
+
+		annotation SummarizationSetBy = User
+
+	column 'Average - Price per Item'
+		dataType: double
+		displayFolder: 2 - Calculated Columns
+		lineageTag: a74f53a7-e5ec-466d-bf24-c65518c08a6a
+		sourceLineageTag: 4948efb3-c134-43a7-983f-4b11537a7584
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Average - Price per Item
+
+		annotation SummarizationSetBy = User
+
+	column 'Amount - Total Price by Item'
+		dataType: double
+		lineageTag: f082046c-e254-4253-b674-eb00913b848f
+		sourceLineageTag: 98029d58-3dcb-4a37-a512-d5c815b302b5
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Amount - Total Price by Item
+
+		annotation SummarizationSetBy = User
+
+	column 'Units - Total Units by Item'
+		dataType: double
+		lineageTag: 7ba27793-a2b7-44b4-bd97-3b6e831defa5
+		sourceLineageTag: 38ea3841-ef77-4add-aee2-801948d67723
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Units - Total Units by Item
+
+		annotation SummarizationSetBy = User
+
+	column 'Date - Requested'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cd14ea5e-a2fc-4ce4-bf55-fe8da21e5bf7
+		sourceLineageTag: ba1e9362-dd38-4d26-8834-24f07e39d107
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date - Requested
+
+		variation Variation
+			isDefault
+			relationship: 9b749987-d38e-44e5-8891-b91fd0dd5b71
+			defaultHierarchy: LocalDateTable_f251272c-9f31-4bd4-b484-a104f6219767.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Date - Order/Transaction'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: eedb6f4d-befc-467a-bf25-1719cf6b5f0a
+		sourceLineageTag: 8e455efa-31b4-4319-ba26-145ee9b2943c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date - Order/Transaction
+
+		variation Variation
+			isDefault
+			relationship: a961fa1e-4586-48a5-9235-e153d0c31e24
+			defaultHierarchy: LocalDateTable_d9720234-e740-4a26-a50a-099827b1b0fe.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Date - Actual Ship Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 08e4daf1-2990-494c-a5d3-28a13ab44509
+		sourceLineageTag: f1a60fb9-100a-4d43-9602-afd44b10e424
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date - Actual Ship Date
+
+		variation Variation
+			isDefault
+			relationship: 677f077d-6821-49e5-a28e-52c5cfc02830
+			defaultHierarchy: LocalDateTable_2ca284e8-1fc5-4fd8-a9a4-da937075f358.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Date - For G/L (and Voucher)'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce639ac0-3d1f-488d-baf1-5ac47fed782f
+		sourceLineageTag: 7d32c938-0275-4277-8d21-099bdf7cc8fd
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date - For G/L (and Voucher)
+
+		variation Variation
+			isDefault
+			relationship: c8563a68-4b0c-4401-abca-233ec688ba54
+			defaultHierarchy: LocalDateTable_5684d313-ae25-4c0c-97d9-5094d2ec3f1c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Date - Promised Delivery'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fa016b5e-1f5a-45f4-bfa6-44ce55ab8dbc
+		sourceLineageTag: e5bf1e7c-df6e-43cc-849e-2d2d01565a96
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date - Promised Delivery
+
+		variation Variation
+			isDefault
+			relationship: 49aa36c3-cac8-4623-a580-0f64caf1c20c
+			defaultHierarchy: LocalDateTable_d2c81467-3ace-405a-b7c7-de9b58bffbf0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Date - Promised Shipment'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 070aa044-0c0b-403a-8b88-9a182658a04c
+		sourceLineageTag: a6a746fb-006c-495f-9495-288c1a2e744e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date - Promised Shipment
+
+		variation Variation
+			isDefault
+			relationship: a1b4c0e3-cd75-43e9-b6f8-44b0439523a0
+			defaultHierarchy: LocalDateTable_77190c56-2bda-4623-8a7f-b23293b38164.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Status Code - Next'
+		dataType: int64
+		formatString: 0
+		lineageTag: c3d9abe9-9236-4802-afbe-d857f2d6b772
+		sourceLineageTag: a84a92b0-203f-42c6-bd1c-63754ca78c72
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Status Code - Next
+
+		annotation SummarizationSetBy = User
+
+	column 'Status Code - Last'
+		dataType: int64
+		formatString: 0
+		lineageTag: fa7988f3-8b64-48b3-a2f0-8883b4db18eb
+		sourceLineageTag: 98de97c0-e28b-427b-99da-d2d3cc3205f8
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Status Code - Last
+
+		annotation SummarizationSetBy = User
+
+	column 'Open Days'
+		dataType: int64
+		formatString: 0
+		displayFolder: 2 - Calculated Columns
+		lineageTag: 00e99648-6ff6-4ed0-a086-4839855c2567
+		sourceLineageTag: 7a94cbc6-7934-419e-8668-8d355ab03715
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Open Days
+
+		annotation SummarizationSetBy = User
+
+	column 'Open Days Bin'
+		dataType: string
+		lineageTag: e21a5f54-4c07-4391-b5fa-4795b6d4f17d
+		sourceLineageTag: 2fc546b6-1b99-461c-a7c4-accc0e50f7db
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Open Days Bin
+		sortByColumn: 'Open Days Bin - Sort'
+
+		annotation SummarizationSetBy = User
+
+	column 'Open Days Bin - Sort'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d15ccd2-9997-4fb9-a3ff-219da7c0ada6
+		sourceLineageTag: 48468c1c-eea9-4ba6-bd62-b29d17999095
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Open Days Bin - Sort
+
+		annotation SummarizationSetBy = User
+
+	column 'Date - Scheduled Pick'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f415ddd3-3810-4234-88a0-067fdab656f0
+		sourceLineageTag: 8d62abbd-fe66-4c84-a050-0ef4f19dd904
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date - Scheduled Pick
+
+		variation Variation
+			isDefault
+			relationship: c0d40a14-918d-4786-9131-957169b20bcd
+			defaultHierarchy: LocalDateTable_ff7ca1a5-6be2-44ad-bae0-e146434d54ff.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Date - Invoice'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c169162b-7d59-48db-a482-56c127c86135
+		sourceLineageTag: 5124f101-a803-4104-9356-e69882d43b2f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date - Invoice
+
+		variation Variation
+			isDefault
+			relationship: df99c97e-782c-4ff5-94c7-29e8b58262f0
+			defaultHierarchy: LocalDateTable_7c07a6ed-0fb9-49f0-a8a8-2b8ce80b8103.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Date - Cancel'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1911307b-3610-4599-b555-93bc074e2da0
+		sourceLineageTag: 28c33760-d5ca-4ce3-86f9-fd6b16859616
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date - Cancel
+
+		variation Variation
+			isDefault
+			relationship: befa6c14-1509-4e68-b05d-d746a2ffee59
+			defaultHierarchy: LocalDateTable_0ae42f12-2662-4edd-873f-e66ad79cf2a7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Date - Price Effective Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8a7c1cc7-7b79-4da7-a266-de7e74ad5b9c
+		sourceLineageTag: 89851b72-b7a6-485e-b440-8bd999db8d55
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date - Price Effective Date
+
+		variation Variation
+			isDefault
+			relationship: d993d3c1-37e3-4e67-902e-bf2c81debbfb
+			defaultHierarchy: LocalDateTable_8ffb7cd0-cdd7-447d-9cdb-23cb04fddf76.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: 8f218159-c636-4ec9-ba92-7cbe1468f074
+		sourceLineageTag: e2496aa5-d010-4b4c-85e7-bcdd616ebc1d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	partition '1-4 - BackOrder (Plan)' = entity
+		mode: directQuery
+		source
+			entityName: 7 - BackOrder
+			expressionSource: 'DirectQuery to AS - A&R TX - Plan'
+
+	changedProperty = Name
+
